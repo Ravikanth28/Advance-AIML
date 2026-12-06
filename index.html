@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U23ADT408 · Advanced Machine Learning Techniques · Student Lab</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<style>
+:root{
+  --bg:#f7f6f2; --panel:#fff; --ink:#1d2430; --muted:#667085; --line:#e6e3dc; --soft:#f3f1ec;
+  --acc:#0f766e; --acc-bg:#e7f4f1; --acc-ink:#134e4a; --blue:#2e44b8; --blue-bg:#eef1fb; --amber:#d97706; --amber-bg:#fdf3e1; --purple:#6d4bc2;
+  --serif:'Source Serif 4',Cambria,Georgia,serif; --sans:'Inter','Segoe UI',system-ui,sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 28px 70px}
+header.top{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+header.top img{width:64px;height:auto}
+.cn{font-family:var(--serif);font-size:1.35em;font-weight:700;line-height:1.2}
+.cs{font-size:.85em;color:var(--muted)}
+.dept{margin-left:auto;font-size:.82em;font-weight:700;padding:7px 10px;background:var(--acc-bg);border-left:3px solid var(--acc);border-radius:6px;max-width:300px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:26px;margin:28px 0 10px;align-items:start}
+.code{font-size:.75em;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-family:var(--serif);font-size:2.4em;line-height:1.15;margin:6px 0 8px}
+.sub{color:var(--muted);margin:0 0 16px}
+.lead{font-size:1.05em;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;text-decoration:none;font-size:.95em}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{filter:brightness(.97)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.prog h3{margin:0 0 6px;font-size:1em}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar span{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .4s}
+.stat{display:flex;justify-content:space-between;font-size:.86em;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 30px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact b{display:block;font-family:var(--serif);font-size:1.6em;color:var(--acc)}
+.fact span{font-size:.84em;color:var(--muted)}
+h2{font-family:var(--serif);font-size:1.5em;margin:34px 0 12px}
+.how{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.84em}
+.how b{display:block;font-size:1.05em;margin-bottom:3px}
+.how i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:.8em;margin-right:6px}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.unit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.unit.bridge{grid-column:1 / -1;background:linear-gradient(0deg,var(--panel),var(--panel)),var(--panel);border-style:dashed}
+.uh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.uid{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:700;font-family:var(--serif)}
+.bridge .uid{background:var(--amber)}
+.uh h3{margin:0;font-size:1.08em;flex:1;min-width:160px}
+.tag{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--blue-bg);color:var(--blue)}
+.tag.k{background:var(--amber-bg);color:#92400e}
+.unote{font-size:.85em;color:var(--muted);margin:6px 0 10px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.bridge .tl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.tl li{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;font-size:.9em;color:var(--muted)}
+.tl li .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75em;border:1px solid var(--line)}
+.tl li.ready{color:var(--ink);font-weight:600}
+.tl li.ready a{text-decoration:none;flex:1}
+.tl li.ready:hover{background:var(--acc-bg)}
+.tl li.ready .n{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tl .st{margin-left:auto;font-size:.75em;font-weight:600;white-space:nowrap}
+.tl .st.soon{color:var(--muted);font-weight:500}
+.tl .st.go{color:var(--acc)}
+.ucount{font-size:.78em;color:var(--muted);margin-top:8px}
+.cos{display:grid;gap:8px}
+.co{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:.92em}
+.co b{flex:none;color:var(--acc);width:42px}
+.co .tag{margin-left:auto;flex:none}
+.books{margin:0;padding-left:20px;font-size:.92em}
+.books li{margin:4px 0}
+.note{font-size:.86em;background:var(--amber-bg);border-left:3px solid var(--amber);padding:10px 14px;border-radius:8px;margin-top:14px}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:.8em;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:860px){.hero,.units{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:repeat(2,1fr)}.bridge .tl{grid-template-columns:1fr}.dept{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/smvec-emblem.png" alt="SMVEC emblem">
+    <div><div class="cn">Sri Manakula Vinayagar Engineering College</div><div class="cs">An Autonomous Institution · Puducherry</div></div>
+    <div class="dept">Department of Artificial Intelligence and Data Science</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="code" id="code"></div>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+      <p class="lead">An interactive lab for the whole syllabus. Each topic teaches the <b>maths first</b>: derivations step by step, graphs you can move, and your own numbers worked out exactly as in the exam. Then you <b>run real Python</b> (NumPy, pandas, matplotlib) in the browser, trace it line by line, practise, and prepare Part A and Part B answers.</p>
+      <div class="btns"><a class="btn pri" id="start" href="lab.html">▶ Open the lab</a><a class="btn" href="lab.html?formulas=1">📐 Formula sheet</a></div>
+    </div>
+    <div class="card prog">
+      <h3>Your progress</h3>
+      <div class="bar"><span id="pbar" style="width:0"></span></div>
+      <div class="stat"><span id="pdone">0 of 0 exercises done</span><span id="ppct">0%</span></div>
+      <div class="stat" style="margin-top:6px"><span id="plast">Not started yet</span></div>
+      <p style="font-size:.8em;color:var(--muted);margin:10px 0 0">Saved in this browser only. Python loads from the internet the first time (about 10 seconds), so keep the connection on.</p>
+    </div>
+  </section>
+
+  <section class="facts" id="facts"></section>
+
+  <h2>How every topic works</h2>
+  <div class="how">
+    <div><b><i>1</i>Learn</b>Slides with the ideas, and derivations you reveal one step at a time.</div>
+    <div><b><i>2</i>Maths lab</b>Move sliders, see curves and tangents, type your own numbers.</div>
+    <div><b><i>3</i>Run and trace</b>Real Python: run it, or watch every variable change line by line.</div>
+    <div><b><i>4</i>Practice</b>Predict the output, then calculate answers that are checked.</div>
+    <div><b><i>5</i>Try it</b>Write code; automatic checks, including real-world problems.</div>
+    <div><b><i>6</i>Exam prep</b>Part A and Part B questions with model answers, CO and K level.</div>
+  </div>
+
+  <h2>Syllabus</h2>
+  <div class="units" id="units"></div>
+
+  <h2>Course outcomes</h2>
+  <div class="cos" id="cos"></div>
+
+  <h2>Textbooks</h2>
+  <ol class="books" id="books"></ol>
+  <div class="note"><b>Unit 0</b> is a bridge unit added by the lab (not in the syllabus): the logarithms, probability, vectors, matrices, derivatives and Python that the five units need.</div>
+
+  <footer><span id="fcode"></span><span>Runs in the browser · no installation · Python by Pyodide</span></footer>
+</div>
+
+<script src="js/course.js?v=12"></script>
+<script src="js/summary.js?v=12"></script>
+<script>
+/* SUMMARY (js/summary.js) lists every ready lesson, so the home page does not download the lessons */
+const LESSONS = Object.keys(SUMMARY).map(n => ({ num: +n, ...SUMMARY[n] }));
+const COS = [
+  ['CO1', 'Understand the concepts of decision learning algorithms.', 'K2'],
+  ['CO2', 'Explore rule-based learning.', 'K2'],
+  ['CO3', 'Acquire knowledge on ensemble learning.', 'K2'],
+  ['CO4', 'Explore and analyse the neural network.', 'K2'],
+  ['CO5', 'Demonstrate the backpropagation neural network.', 'K3'],
+];
+const $ = id => document.getElementById(id);
+$('code').textContent = COURSE.code + ' · Student lab';
+$('title').textContent = COURSE.title;
+$('sub').textContent = COURSE.sub;
+$('fcode').textContent = COURSE.code + ' · ' + COURSE.title;
+$('books').innerHTML = COURSE.books.map(b => `<li>${b}</li>`).join('');
+$('cos').innerHTML = COS.map(([c, t, k]) => `<div class="co"><b>${c}</b><span>${t}</span><span class="tag k">${k}</span></div>`).join('');
+
+(() => {
+  const ready = new Set(LESSONS.map(L => L.num));
+  let prog = {}; try { prog = JSON.parse(localStorage.getItem(COURSE.key + '-v1')) || {}; } catch {}
+  const cnt = o => Object.keys(o || {}).length;
+  let done = 0, all = 0;
+  LESSONS.forEach(L => {
+    all += L.n;
+    const p = prog[L.num] || {}; done += cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit);
+  });
+  const pct = all ? Math.round(done / all * 100) : 0;
+  $('pbar').style.width = pct + '%'; $('ppct').textContent = pct + '%';
+  $('pdone').textContent = `${done} of ${all} exercises done`;
+  let last = NaN; try { last = Number(localStorage.getItem(COURSE.key + '-last')); } catch {}
+  const lastT = COURSE.list.find(t => t.num === last && ready.has(t.num));
+  if (lastT){ $('plast').textContent = `Last opened: Topic ${lastT.num}, ${lastT.name}`; $('start').textContent = `▶ Continue: Topic ${lastT.num}`; $('start').href = `lab.html?topic=${lastT.num}`; }
+  else if (LESSONS.length){ $('start').href = `lab.html?topic=${LESSONS[0].num}`; }
+
+  const nForm = LESSONS.reduce((s, L) => s + (L.formulas || []).length, 0);
+  $('facts').innerHTML = [[COURSE.units.length - 1 + ' + 1', 'syllabus units + a maths bridge unit'], [COURSE.total, 'topics in the lab'], [ready.size, ready.size === 1 ? 'topic ready now' : 'topics ready now'], [nForm, 'formulas on the formula sheet']]
+    .map(([b, s]) => `<div class="fact"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  $('units').innerHTML = COURSE.units.map(u => {
+    const ts = COURSE.list.filter(t => t.unit === u), r = ts.filter(t => ready.has(t.num)).length;
+    return `<div class="unit${u.id === '0' ? ' bridge' : ''}"><div class="uh"><span class="uid">${u.id}</span><h3>${u.id === '0' ? 'Unit 0 · ' : 'Unit ' + u.id + ' · '}${u.name}</h3>${u.co !== '—' ? `<span class="tag">${u.co}</span>` : ''}<span class="tag k">${u.k}</span></div><p class="unote">${u.note}</p>
+      <ul class="tl">${ts.map(t => {
+        if (!ready.has(t.num)) return `<li><span class="n">${t.num}</span><span>${t.name}</span><span class="st soon">soon</span></li>`;
+        const L = LESSONS.find(x => x.num === t.num), p = prog[t.num] || {}, d = cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit), a = L.n;
+        return `<li class="ready"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${t.name}</a><span class="st go">${d ? `${d}/${a} done` : 'Open ▶'}</span></li>`;
+      }).join('')}</ul><div class="ucount">${ts.length} topics · ${r} ready</div></div>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -14,13 +14,18 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 28px 70px}
-header.top{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.wrap{--pad:clamp(16px,3vw,48px);padding:0 var(--pad) 50px}
+header.top{display:flex;align-items:center;gap:18px;margin:0 calc(-1 * var(--pad));padding:14px var(--pad);background:var(--panel);border-bottom:1px solid var(--line)}
 header.top img{width:64px;height:auto}
 .cn{font-family:var(--serif);font-size:1.35em;font-weight:700;line-height:1.2}
 .cs{font-size:.85em;color:var(--muted)}
-.dept{margin-left:auto;font-size:.82em;font-weight:700;padding:7px 10px;background:var(--acc-bg);border-left:3px solid var(--acc);border-radius:6px;max-width:300px}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:26px;margin:28px 0 10px;align-items:start}
+.dept{margin-left:auto;font-size:1.22em;font-weight:700;line-height:1.35;padding:12px 20px;background:var(--acc-bg);border-left:5px solid var(--acc);border-radius:8px;color:var(--acc-ink);white-space:nowrap}
+.tdash{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:.95em;text-decoration:none;white-space:nowrap}
+.tdash:hover{background:var(--soft)}
+@media (max-width:1200px){.dept{white-space:normal;max-width:340px;font-size:1.05em}}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:clamp(20px,3vw,48px);margin:0 calc(-1 * var(--pad));padding:34px var(--pad) 30px;align-items:center;background:linear-gradient(120deg,var(--acc-bg) 0%,#f4f8f6 45%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+.lead{max-width:860px}
+.prog{box-shadow:0 10px 30px rgba(15,118,110,.08)}
 .code{font-size:.75em;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
 h1{font-family:var(--serif);font-size:2.4em;line-height:1.15;margin:6px 0 8px}
 .sub{color:var(--muted);margin:0 0 16px}
@@ -34,7 +39,7 @@ h1{font-family:var(--serif);font-size:2.4em;line-height:1.15;margin:6px 0 8px}
 .bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:8px 0}
 .bar span{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .4s}
 .stat{display:flex;justify-content:space-between;font-size:.86em;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 30px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 8px}
 .fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .fact b{display:block;font-family:var(--serif);font-size:1.6em;color:var(--acc)}
 .fact span{font-size:.84em;color:var(--muted)}
@@ -72,8 +77,17 @@ h2{font-family:var(--serif);font-size:1.5em;margin:34px 0 12px}
 .books{margin:0;padding-left:20px;font-size:.92em}
 .books li{margin:4px 0}
 .note{font-size:.86em;background:var(--amber-bg);border-left:3px solid var(--amber);padding:10px 14px;border-radius:8px;margin-top:14px}
-footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:.8em;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media (max-width:860px){.hero,.units{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:repeat(2,1fr)}.bridge .tl{grid-template-columns:1fr}.dept{display:none}}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.8em;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tl li.locked{opacity:.55}
+.unit.info{background:var(--acc-bg);border-color:#cfe7e1}
+.info .uid{background:var(--panel);font-size:1.1em}
+.steps{margin:10px 0 0;padding-left:20px;font-size:.9em;line-height:1.6}.steps li{margin:4px 0}
+footer a{color:var(--acc);font-weight:600;text-decoration:none}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.two h2{margin-top:34px}
+@media (min-width:1300px){.units{grid-template-columns:repeat(3,minmax(0,1fr))}.bridge .tl{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:2.7em}}
+@media (max-width:1100px){.two{grid-template-columns:1fr}.how{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.hero,.units{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:repeat(2,1fr)}.bridge .tl{grid-template-columns:1fr}.dept{display:none}.tdash{margin-left:auto;padding:8px 10px;font-size:1em;flex:none}.tdash .tl2{display:none}}
 </style>
 </head>
 <body>
@@ -82,6 +96,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
     <img src="assets/smvec-emblem.png" alt="SMVEC emblem">
     <div><div class="cn">Sri Manakula Vinayagar Engineering College</div><div class="cs">An Autonomous Institution · Puducherry</div></div>
     <div class="dept">Department of Artificial Intelligence and Data Science</div>
+    <a class="tdash" href="teacher.html" title="For teachers: see each student's progress (needs the PIN)">👩‍🏫<span class="tl2"> Teacher dashboard</span></a>
   </header>
 
   <section class="hero">
@@ -116,18 +131,20 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
   <h2>Syllabus</h2>
   <div class="units" id="units"></div>
 
+  <div class="two"><div>
   <h2>Course outcomes</h2>
   <div class="cos" id="cos"></div>
-
+  </div><div>
   <h2>Textbooks</h2>
-  <ol class="books" id="books"></ol>
+  <div class="card"><ol class="books" id="books"></ol></div>
   <div class="note"><b>Unit 0</b> is a bridge unit added by the lab (not in the syllabus): the logarithms, probability, vectors, matrices, derivatives and Python that the five units need.</div>
+  </div></div>
 
-  <footer><span id="fcode"></span><span>Runs in the browser · no installation · Python by Pyodide</span></footer>
+  <footer><span id="fcode"></span><span>Runs in the browser · no installation · Python by Pyodide</span><a href="teacher.html">👩‍🏫 Teacher dashboard</a></footer>
 </div>
 
-<script src="js/course.js?v=12"></script>
-<script src="js/summary.js?v=12"></script>
+<script src="js/course.js?v=20"></script>
+<script src="js/summary.js?v=20"></script>
 <script>
 /* SUMMARY (js/summary.js) lists every ready lesson, so the home page does not download the lessons */
 const LESSONS = Object.keys(SUMMARY).map(n => ({ num: +n, ...SUMMARY[n] }));
@@ -157,9 +174,9 @@ $('cos').innerHTML = COS.map(([c, t, k]) => `<div class="co"><b>${c}</b><span>${
   });
   const pct = all ? Math.round(done / all * 100) : 0;
   $('pbar').style.width = pct + '%'; $('ppct').textContent = pct + '%';
-  $('pdone').textContent = `${done} of ${all} exercises done`;
+  $('pdone').textContent = `${done} of ${all} exercises · ${LESSONS.filter(L => ACCESS.done(L.num, prog)).length} of ${LESSONS.length} topics done`;
   let last = NaN; try { last = Number(localStorage.getItem(COURSE.key + '-last')); } catch {}
-  const lastT = COURSE.list.find(t => t.num === last && ready.has(t.num));
+  const lastT = COURSE.list.find(t => t.num === last && ready.has(t.num) && ACCESS.open(t.num, prog));
   if (lastT){ $('plast').textContent = `Last opened: Topic ${lastT.num}, ${lastT.name}`; $('start').textContent = `▶ Continue: Topic ${lastT.num}`; $('start').href = `lab.html?topic=${lastT.num}`; }
   else if (LESSONS.length){ $('start').href = `lab.html?topic=${LESSONS[0].num}`; }
 
@@ -173,9 +190,13 @@ $('cos').innerHTML = COS.map(([c, t, k]) => `<div class="co"><b>${c}</b><span>${
       <ul class="tl">${ts.map(t => {
         if (!ready.has(t.num)) return `<li><span class="n">${t.num}</span><span>${t.name}</span><span class="st soon">soon</span></li>`;
         const L = LESSONS.find(x => x.num === t.num), p = prog[t.num] || {}, d = cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit), a = L.n;
+        if (!ACCESS.open(t.num, prog)) return `<li class="locked" title="Finish the topic before it to open this one"><span class="n">${t.num}</span><span>${t.name}</span><span class="st soon">🔒</span></li>`;
+        if (!ACCESS.isTeacher() && ACCESS.done(t.num, prog)) return `<li class="ready"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${t.name}</a><span class="st go">✓ done</span></li>`;
         return `<li class="ready"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${t.name}</a><span class="st go">${d ? `${d}/${a} done` : 'Open ▶'}</span></li>`;
       }).join('')}</ul><div class="ucount">${ts.length} topics · ${r} ready</div></div>`;
-  }).join('');
+  }).join('') + `<div class="unit info"><div class="uh"><span class="uid">🔓</span><h3>How topics open</h3></div>
+    <ol class="steps"><li>Start with <b>Topic 1</b>. The other topics show 🔒.</li><li>Finish <b>${Math.round(COURSE.doneAt * 100)}%</b> of a topic's exercises (Predict, Calculate, Code). The next topic opens at once.</li><li>A finished topic shows <b>✓ done</b> and stays done, even after Reset.</li><li>Your teacher sees how many topics you finished. Teachers can open every topic with the PIN.</li></ol>
+    ${ACCESS.isTeacher() ? '<div class="ucount">👩‍🏫 Teacher mode is on in this browser: every topic is open.</div>' : ''}</div>`;
 })();
 </script>
 </body>

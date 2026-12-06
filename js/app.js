@@ -230,9 +230,10 @@ function openMath(h, title, kind){
     p._ctl = MK.derive(p.querySelector('.mh-dhost'), st, L2(`${h.steps.length} steps: press the button to see the next one, or Auto play`, `${h.steps.length} steps irukku: button press pannunga, illa Auto play`));
     if (isTg()) setTimeout(() => p._ctl && p._ctl.play(), 600);
   }
-  p.scrollTop = 0; document.body.classList.add('mh-open');
+  p.scrollTop = 0; document.body.classList.remove('fs-open'); document.body.classList.add('mh-open');
 }
-function closeMath(){ document.body.classList.remove('mh-open'); }
+function closeMath(){ const b = document.body.classList; b.remove('mh-open'); if (b.contains('fs-open')) setTimeout(() => { if (!b.contains('mh-open')) b.remove('fs-open'); }, 220); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('mh-open')) closeMath(); });
 
 /* ═════════ editor ═════════ */
 let EDN = 0;
@@ -350,14 +351,11 @@ const ANIMS = {};
 
 /* ═════════ teacher PIN (answer keys) ═════════
    This is a classroom lock, not real security: the page runs in the student's browser.
-   To change the PIN, open the lab, press F12, type  pinHash('your new PIN')  in the Console,
-   and paste the number it prints into TEACHER_PIN_HASH below. The PIN set now is 2580. */
-const TEACHER_PIN_HASH = 2704136006;
-function pinHash(pin){ let h = 2166136261; for (const ch of 'smvec-aids:' + String(pin)){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; }
-const isTeacher = () => { try { return sessionStorage.getItem('ml-lab-teacher') === '1'; } catch { return false; } };
-function askTeacherPin(done){
+   The PIN and its hash live in js/course.js (TEACHER_PIN_HASH). Teacher mode stays on in this browser until "Lock again". */
+const isTeacher = () => ACCESS.isTeacher();
+function askTeacherPin(done, msg){
   if (isTeacher()){ done(); return; }
-  document.body.insertAdjacentHTML('beforeend', `<div class="pinwrap" id="pinwrap"><form class="pinbox" id="pinform"><h3>🔑 Teacher PIN</h3><p>The answer key is for teachers. Enter the PIN to print it.</p><input id="pinin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><div class="pinerr" id="pinerr" hidden>Wrong PIN. Try again.</div><div class="pinbtns"><button type="button" class="btn" id="pincancel">Cancel</button><button type="submit" class="btn pri">Unlock</button></div></form></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="pinwrap" id="pinwrap"><form class="pinbox" id="pinform"><h3>🔑 Teacher PIN</h3><p>${msg || 'The answer key is for teachers. Enter the PIN to print it.'}</p><input id="pinin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><div class="pinerr" id="pinerr" hidden>Wrong PIN. Try again.</div><div class="pinbtns"><button type="button" class="btn" id="pincancel">Cancel</button><button type="submit" class="btn pri">Unlock</button></div></form></div>`);
   const wrap = document.getElementById('pinwrap'), inp = document.getElementById('pinin');
   const close = () => wrap.remove();
   inp.focus();
@@ -365,10 +363,57 @@ function askTeacherPin(done){
   wrap.onclick = e => { if (e.target === wrap) close(); };
   document.getElementById('pinform').onsubmit = e => {
     e.preventDefault();
-    if (pinHash(inp.value.trim()) === TEACHER_PIN_HASH){ try { sessionStorage.setItem('ml-lab-teacher', '1'); } catch {} close(); done(); }
+    if (pinHash(inp.value.trim()) === TEACHER_PIN_HASH){ ACCESS.setTeacher(true); close(); done(); }
     else { document.getElementById('pinerr').hidden = false; inp.value = ''; inp.focus(); }
   };
 }
+function lockAgain(){ ACCESS.setTeacher(false); const op = READY.filter(n => ACCESS.open(n)); openLesson(curLesson && op.includes(curLesson.num) ? curLesson.num : op.pop()); if (!ACCESS.student()) askStudent(false); toast('🔒 Teacher mode is off. Topics follow the student rules again.'); }
+/* ═════════ who is the student (name, register number, section) ═════════ */
+function askStudent(canCancel){
+  const me = ACCESS.student() || {};
+  document.body.insertAdjacentHTML('beforeend', `<div class="pinwrap" id="stwrap"><form class="pinbox stbox" id="stform"><button type="button" class="stx" id="stX" aria-label="Close" title="Close (you can add your name later)">×</button><h3>👋 ${L2('Welcome to the lab', 'Lab-ku vanakkam')}</h3>
+    <p>${L2('Type your details once. Your teacher sees how many topics you finished.', 'Unga details-a oru thadava type pannunga. Neenga evlo topics mudichirukeenga nu teacher paapaanga.')}</p>
+    <label>${L2('Your name', 'Unga peyar')}<input id="stName" maxlength="60" autocomplete="name" value="${esc(me.name || '')}" required></label>
+    <label>${L2('Register number', 'Register number')}<input id="stReg" maxlength="20" autocomplete="off" value="${esc(me.reg || '')}" required></label>
+    <label>${L2('Class / section (e.g. AIDS-A)', 'Class / section (udh. AIDS-A)')}<input id="stSec" maxlength="20" autocomplete="off" value="${esc(me.sec || '')}"></label>
+    <div class="pinerr" id="sterr" hidden></div>
+    <div class="pinbtns">${canCancel ? '<button type="button" class="btn" id="stCancel">Cancel</button>' : '<button type="button" class="linkbtn" id="stTeach">I am a teacher</button>'}<button type="submit" class="btn pri">${L2('Start', 'Start pannunga')}</button></div>
+    ${canCancel ? '' : `<button type="button" class="linkbtn stskip" id="stSkip">${L2('Skip for now: my progress stays only on this computer', 'Ippo skip pannunga: progress indha computer-la mattum irukkum')}</button>`}</form></div>`);
+  const wrap = document.getElementById('stwrap'), f = id => document.getElementById(id);
+  (me.name ? f('stReg') : f('stName')).focus();
+  const skip = () => { wrap.remove(); document.removeEventListener('keydown', esc1); };
+  const esc1 = e => { if (e.key === 'Escape' && document.getElementById('stwrap') && !document.getElementById('pinwrap')) skip(); };
+  document.addEventListener('keydown', esc1);
+  f('stX').onclick = skip; if (f('stSkip')) f('stSkip').onclick = skip;
+  if (canCancel) f('stCancel').onclick = skip;
+  else f('stTeach').onclick = () => askTeacherPin(() => { wrap.remove(); openLesson(curLesson ? curLesson.num : READY[0]); }, 'Teachers only. Enter the PIN to open every topic and the answer keys on this device.');
+  f('stform').onsubmit = e => {
+    e.preventDefault();
+    const name = f('stName').value.trim().replace(/\s+/g, ' '), reg = f('stReg').value.trim().toUpperCase().replace(/\s+/g, ''), sec = f('stSec').value.trim().toUpperCase();
+    if (name.length < 2 || !/^[A-Z0-9\-\/]{3,20}$/.test(reg)){ f('sterr').hidden = false; f('sterr').innerHTML = L2('Type your name and your register number (letters and digits only).', 'Unga peyar-um register number-um type pannunga (letters, digits mattum).'); return; }
+    ACCESS.setStudent({ name, reg, sec }); wrap.remove(); renderSide(); SYNC.now();
+  };
+}
+/* ═════════ send this student's progress to the teacher's Google Sheet (COURSE.sheet) ═════════
+   One small row per student: register number, name, section, topics done, current topic, % of every topic.
+   Sent at most once a minute while working, and at once when a topic is finished. */
+const SYNC = (() => {
+  let timer = null, dirty = false;
+  const body = () => {
+    const me = ACCESS.student(), p = progLoad(), pct = {};
+    READY.forEach(n => { const g = ACCESS.got(n, p), ps = (p[n] || {}).passed; if (g || ps) pct[n] = Math.max(ps ? Math.round(COURSE.doneAt * 100) : 0, Math.min(100, Math.round(g / SUMMARY[n].n * 100))); });
+    return JSON.stringify({ reg: me.reg, name: me.name, sec: me.sec || '', done: READY.filter(n => ACCESS.done(n, p)).length, of: READY.length, cur: curLesson ? curLesson.num : '', pct });
+  };
+  const can = () => COURSE.sheet && !isTeacher() && ACCESS.student();
+  const now = () => {
+    clearTimeout(timer); timer = null; dirty = false;
+    if (!can()) return;
+    fetch(COURSE.sheet, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body(), keepalive: true }).catch(() => { dirty = true; });
+  };
+  const soon = () => { dirty = true; if (!timer && can()) timer = setTimeout(now, 60000); };
+  window.addEventListener('pagehide', () => { if (dirty && can() && navigator.sendBeacon){ navigator.sendBeacon(COURSE.sheet, new Blob([body()], { type: 'text/plain' })); dirty = false; } });
+  return { now, soon };
+})();
 /* ═════════ projector mode: bigger text, sidebar hidden ═════════ */
 function setProjector(on){
   document.body.classList.toggle('projector', on);
@@ -391,16 +436,24 @@ function renderSide(){
   let h = `<div class="brand"><a class="homelink college" href="index.html" title="Back to the course home page"><img src="assets/smvec-emblem.png" alt=""><span><span class="cn">Sri Manakula Vinayagar</span><span class="cs">Engineering College</span><span class="ca">An Autonomous Institution</span></span></a><div class="dept">Department of Artificial Intelligence and Data Science</div><div class="d">${COURSE.code} · Student lab</div><div class="n">${COURSE.title}</div><div class="s">${COURSE.sub}</div></div>`;
   h += `<div class="sidetools"><a class="projbtn" href="index.html" title="Course home">⌂ Home</a><button class="projbtn" id="fsheet" title="All formulas of the course, ready to print">📐 Formula sheet</button><button class="projbtn" id="projbtn" title="Bigger text for the classroom projector">⛶</button></div>
     <div class="sidetools"><input class="tsearch" id="tsearch" type="search" placeholder="🔍 Search topics (e.g. entropy)" autocomplete="off"></div><div class="sres" id="sres"></div>`;
+  const P = progLoad(), me = ACCESS.student();
+  h += isTeacher() ? `<div class="who t">👩‍🏫 <b>Teacher mode</b>: every topic is open <button class="linkbtn" id="tLock">Lock again</button></div>`
+    : `<div class="who">👤 ${me ? `<b>${esc(me.name)}</b> · ${esc(me.reg)}${me.sec ? ' · ' + esc(me.sec) : ''} <button class="linkbtn" id="meEdit">change</button>` : '<button class="linkbtn" id="meEdit">Enter your name</button>'}<div class="whod">${ACCESS.ready().filter(n => ACCESS.done(n, P)).length} of ${ACCESS.ready().length} topics done · finish ${Math.round(COURSE.doneAt * 100)}% of a topic to open the next</div></div>`;
   COURSE.units.forEach(u => {
     h += `<div class="grp">Unit ${u.id} · ${u.name}${u.co !== '—' ? ` <span class="co">${u.co}</span>` : ''}</div>`;
-    COURSE.list.filter(x => x.unit === u).forEach(({ num, name }) => { const L = SUMMARY[num]; h += `<div class="tp ${L ? 'ready' : 'soon'}${curLesson && curLesson.num === num ? ' on' : ''}" data-n="${num}"><span class="k">${num}</span><span>${name}</span>${L ? '' : '<span class="soonl">soon</span>'}</div>`; });
+    COURSE.list.filter(x => x.unit === u).forEach(({ num, name }) => {
+      const L = SUMMARY[num], lk = L && !ACCESS.open(num, P), dn = L && !isTeacher() && ACCESS.done(num, P);
+      h += `<div class="tp ${L ? 'ready' : 'soon'}${lk ? ' locked' : ''}${dn ? ' dn' : ''}${curLesson && curLesson.num === num ? ' on' : ''}" data-n="${num}"><span class="k">${dn ? '✓' : num}</span><span>${name}</span>${L ? (lk ? '<span class="soonl">🔒</span>' : '') : '<span class="soonl">soon</span>'}</div>`;
+    });
   });
   const side = document.getElementById('side'); side.innerHTML = h;
-  side.querySelectorAll('.tp.ready').forEach(e => e.onclick = () => { openLesson(+e.dataset.n); document.body.classList.remove('projside'); });
+  side.querySelectorAll('.tp.ready').forEach(e => e.onclick = () => { openLesson(+e.dataset.n); document.body.classList.remove('projside', 'sideopen'); });
+  const me2 = side.querySelector('#meEdit'); if (me2) me2.onclick = () => askStudent(true);
+  const tl = side.querySelector('#tLock'); if (tl) tl.onclick = lockAgain;
   const box = side.querySelector('#tsearch');
   box.value = SEARCH_Q;
   box.oninput = () => { SEARCH_Q = box.value; applySearch(); };
-  box.onkeydown = e => { if (e.key === 'Enter'){ const first = side.querySelector('.tp.ready:not(.hide)'); if (first) first.click(); } if (e.key === 'Escape'){ box.value = ''; SEARCH_Q = ''; applySearch(); } };
+  box.onkeydown = e => { if (e.key === 'Enter'){ const first = side.querySelector('.tp.ready:not(.hide):not(.locked)'); if (first) first.click(); } if (e.key === 'Escape'){ box.value = ''; SEARCH_Q = ''; applySearch(); } };
   side.querySelector('#projbtn').onclick = () => setProjector(!document.body.classList.contains('projector'));
   side.querySelector('#fsheet').onclick = openFormulaSheet;
   applySearch();
@@ -437,7 +490,7 @@ function openFormulaSheet(){
   });
   p.innerHTML = `<div class="mh-head"><div><div class="mh-kick">${COURSE.code} · Formula sheet</div><h3>All the formulas, unit by unit</h3></div><div style="display:flex;gap:8px">${LANGBTN}<button class="btn sm" id="fsPrint">🖨 Print</button><button class="mh-x" onclick="closeMath()" aria-label="Close">×</button></div></div>${body}`;
   p.querySelector('#fsPrint').onclick = () => printHtml(`<div class="ps-head"><div><b>${COURSE.code} · ${COURSE.title}</b><br><span>Formula sheet</span></div></div>${body}`);
-  p.scrollTop = 0; document.body.classList.add('mh-open');
+  p.scrollTop = 0; document.body.classList.add('mh-open', 'fs-open');
 }
 /* ═════════ progress (saved in this browser only) ═════════ */
 const PROG_KEY = COURSE.key + '-v1';
@@ -446,9 +499,14 @@ const progLoad = () => { try { return JSON.parse(localStorage.getItem(PROG_KEY))
 const progSave = p => { PROG_MEM = p; try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch {} };
 const progTopic = (p, num) => (p[num] = Object.assign({ predict: {}, numeric: {}, tryit: {}, code: {}, fill: {} }, p[num] || {}));
 const progGet = num => progTopic(progLoad(), num);
-function progMark(num, part, j){ const p = progLoad(); progTopic(p, num)[part][j] = 1; progSave(p); }
+function progMark(num, part, j){
+  const p = progLoad(), was = ACCESS.done(num, p); progTopic(p, num)[part][j] = 1;
+  const now = ACCESS.done(num, p); if (now) p[num].passed = 1;
+  progSave(p);
+  if (now && !was) topicFinished(num); else SYNC.soon();
+}
 function progCode(num, key, code){ const p = progLoad(); const t = progTopic(p, num); if (code === undefined) return t.code[key]; t.code[key] = code; progSave(p); }
-function progReset(num){ const p = progLoad(); delete p[num]; progSave(p); }
+function progReset(num){ const p = progLoad(), keep = (p[num] || {}).passed; delete p[num]; if (keep) p[num] = { passed: 1 }; progSave(p); }   // a finished topic stays finished, so later topics stay open
 function markDone(nav, j){ const b = nav && nav.querySelectorAll('button')[j]; if (!b) return; b.classList.add('okd'); b.querySelector('.q').textContent = '✓'; }
 
 /* ═════════ printing: worksheet, answer key, formula sheet ═════════ */
@@ -521,11 +579,33 @@ function loadLesson(num){
   if (LESSONS.some(x => x.num === num)) return Promise.resolve();
   return loading[num] = loading[num] || new Promise(done => { const sc = document.createElement('script'); sc.src = 'lessons/' + fileOf(num) + '.js?v=' + COURSE.ver; sc.onload = sc.onerror = done; document.body.appendChild(sc); });
 }
+/* "finish N more exercises in Topic X" */
+function lockMsg(num){
+  const pv = READY.filter(n => ACCESS.open(n)).pop(), left = Math.max(1, ACCESS.need(pv) - ACCESS.got(pv));   // the topic the student is on now
+  if (pv !== ACCESS.prevOf(num)) return L2(`🔒 Topic ${num} is locked. Topics open one by one: finish <b>${left} more exercise${left === 1 ? '' : 's'}</b> in Topic ${pv} (${SUMMARY[pv].title}) first.`, `🔒 Topic ${num} lock-la irukku. Topics onnu onnaa dhaan open aagum: modhalla Topic ${pv} (${SUMMARY[pv].title})-la innum <b>${left} exercise${left === 1 ? '' : 's'}</b> mudinga.`);
+  return L2(`🔒 Topic ${num} is locked. Finish <b>${left} more exercise${left === 1 ? '' : 's'}</b> in Topic ${pv} (${SUMMARY[pv].title}) to open it.`,
+            `🔒 Topic ${num} lock-la irukku. Topic ${pv} (${SUMMARY[pv].title})-la innum <b>${left} exercise${left === 1 ? '' : 's'}</b> mudinga, appo dhaan idhu open aagum.`);
+}
+function toast(html, ok){
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  document.body.insertAdjacentHTML('beforeend', `<div class="toast${ok ? ' ok' : ''}">${html}<button class="linkbtn" aria-label="Close">×</button></div>`);
+  const t = document.body.lastElementChild; t.querySelector('button').onclick = () => t.remove();
+  setTimeout(() => t.remove(), 7000);
+}
+/* called once, when a topic first reaches the "done" mark */
+function topicFinished(num){
+  SYNC.now(); renderSide();
+  const nx = READY[READY.indexOf(num) + 1];
+  if (nx) toast(L2(`🎉 Topic ${num} done! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> is open now.`, `🎉 Topic ${num} mudinjidhu! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> ippo open.`), true);
+  else toast(L2('🎉 You finished every topic!', '🎉 Ella topic-um mudichiteenga!'), true);
+  document.querySelectorAll('.topicnav [data-go]').forEach(b => { if (ACCESS.open(+b.dataset.go)){ b.classList.remove('lockd'); b.textContent = b.textContent.replace('🔒 ', ''); } });
+}
 async function openLesson(num){
+  if (!ACCESS.open(num)){ toast(lockMsg(num)); if (curLesson) return; num = READY.filter(n => ACCESS.open(n)).pop(); }
   const m0 = document.getElementById('main');
   if (!LESSONS.some(x => x.num === num)){ m0.innerHTML = `<div class="card"><p>Loading Topic ${num}…</p></div>`; await loadLesson(num); }
   if (!LESSONS.some(x => x.num === num)){ m0.innerHTML = `<div class="card"><h2>Could not load Topic ${num}</h2><p>Check your internet connection and reload the page.</p></div>`; return; }
-  showLesson(num);
+  showLesson(num); SYNC.soon();
   const i = READY.indexOf(num); if (READY[i + 1]) setTimeout(() => loadLesson(READY[i + 1]), 3000);   // fetch the next topic quietly in the background
 }
 function showLesson(num){
@@ -534,7 +614,7 @@ function showLesson(num){
   window.scrollTo(0, 0);
   const u = unitOf(L.num), m = document.getElementById('main');
   const TABS = ['Learn', 'Maths lab', 'Run and trace', 'Practice', 'Try it yourself', 'Exam prep'];
-  m.innerHTML = `<div class="thead"><div class="tinfo"><div class="crumb"><span class="lv">Unit ${u.id}</span><span class="lv a">${L.co || u.co}</span><span class="lv k">${L.k || u.k}</span> Topic ${L.num} of ${COURSE.total} ${LANGBTN}</div><h1 class="lt">${L.title}</h1><p class="ls">${L.sub}</p></div>
+  m.innerHTML = `<div class="thead"><div class="tinfo"><div class="crumb"><span class="lv">Unit ${u.id}</span><span class="lv a">${L.co || u.co}</span><span class="lv k">${L.k || u.k}</span> Topic ${L.num} of ${COURSE.total} ${LANGBTN} ${isTeacher() ? '<button class="unlockbtn on" id="unlockAll" title="Teacher mode is on: every topic is open. Click to lock again.">👩‍🏫 Teacher · lock again</button>' : '<button class="unlockbtn" id="unlockAll" title="Teachers: enter the PIN to open every topic">🔓 Unlock all</button>'}</div><h1 class="lt">${L.title}</h1><p class="ls">${L.sub}</p></div>
      <div class="pcard"><div class="ptop"><span>Your progress</span><b id="pct">0%</b></div><div class="meter"><span id="pbar"></span></div><div class="pstats" id="score"></div>
        <div class="ptools"><button class="btn sm" id="pSheet">🖨 Worksheet</button><button class="btn sm" id="pKey">🔑 Answer key</button><button class="btn sm ghost" id="pReset" title="Reset my progress">↺ Reset</button></div>
        <div class="lockmsg" id="pLock"></div></div></div>
@@ -562,6 +642,7 @@ function showLesson(num){
   setPrint();
   m.querySelector('#pSheet').onclick = () => printSheet(L, false);
   m.querySelector('#pKey').onclick = () => askTeacherPin(() => { setPrint(); printSheet(L, true); });
+  m.querySelector('#unlockAll').onclick = () => isTeacher() ? lockAgain() : askTeacherPin(() => { showLesson(L.num); toast('👩‍🏫 Teacher mode: every topic and the answer keys are open on this device.', true); }, 'Teachers only. Enter the PIN to open every topic and the answer keys on this device.');
   m.querySelector('#pReset').onclick = () => { if (confirm('Clear your saved answers and code for this topic?')){ progReset(L.num); openLesson(L.num); } };
   const tabs = [...m.querySelectorAll('#tabs button')];
   const showTab = i => { tabs.forEach((b, j) => b.classList.toggle('on', i === j)); TABS.forEach((_, j) => m.querySelector('#p' + j).classList.toggle('on', i === j)); m.querySelectorAll('.CodeMirror').forEach(c => c.CodeMirror.refresh()); window.scrollTo(0, 0); if (i === 5) unlockPrint(); };
@@ -727,7 +808,7 @@ function showLesson(num){
   } else p5.innerHTML = '<p class="intro">Exam questions for this topic are coming soon.</p>';
   const at = READY.indexOf(L.num), nm = n => n && { num: n, title: SUMMARY[n].title };
   const prevL = nm(READY[at - 1]), nextL = nm(READY[at + 1]);
-  p5.insertAdjacentHTML('beforeend', `<div class="topicnav">${prevL ? `<button class="btn" data-go="${prevL.num}">◀ Topic ${prevL.num}: ${prevL.title}</button>` : '<span></span>'}${nextL ? `<button class="btn pri" data-go="${nextL.num}">Next topic ${nextL.num}: ${nextL.title} ▶</button>` : ''}</div>`);
+  p5.insertAdjacentHTML('beforeend', `<div class="topicnav">${prevL ? `<button class="btn" data-go="${prevL.num}">◀ Topic ${prevL.num}: ${prevL.title}</button>` : '<span></span>'}${nextL ? `<button class="btn pri${ACCESS.open(nextL.num) ? '' : ' lockd'}" data-go="${nextL.num}">${ACCESS.open(nextL.num) ? '' : '🔒 '}Next topic ${nextL.num}: ${nextL.title} ▶</button>` : ''}</div>`);
   p5.querySelectorAll('[data-go]').forEach(b => b.onclick = () => openLesson(+b.dataset.go));
   showTab(0);
 }
@@ -735,13 +816,21 @@ function showLesson(num){
 /* ═════════ start: load Python in the background, then the lesson files ═════════ */
 document.title = COURSE.short + ' · ' + COURSE.code + ' Student Lab';
 PY.start();
-(() => {
+window.addEventListener('DOMContentLoaded', () => {   // wait for mathkit.js (loaded after this file) before opening a lesson
+  /* phones: the topic list is a menu that slides in from the left */
+  document.body.insertAdjacentHTML('afterbegin', `<div class="mbar"><button class="mbtn" id="mTopics" aria-label="Show the topics">☰ Topics</button><a class="mhome" href="index.html">${COURSE.code} · ${COURSE.short}</a><button class="mbtn" id="mForm" aria-label="Formula sheet">📐</button></div><div class="mscrim" id="mScrim"></div>`);
+  document.getElementById('mTopics').onclick = () => document.body.classList.toggle('sideopen');
+  document.getElementById('mScrim').onclick = () => document.body.classList.remove('sideopen');
+  document.getElementById('mForm').onclick = () => openFormulaSheet();
   renderSide();
   if (!READY.length) { document.getElementById('main').innerHTML = '<div class="card"><h2>Lessons are coming soon</h2><p>No lesson files were found yet.</p></div>'; return; }
   let last = NaN; try { last = Number(localStorage.getItem(COURSE.key + '-last')); } catch {}
   const askT = Number(new URLSearchParams(location.search).get('topic'));
   if (READY.includes(askT)) last = askT;
   try { if (localStorage.getItem('ml-lab-projector')) setProjector(true); } catch {}
-  openLesson(READY.includes(last) ? last : READY[0]);
+  if (!READY.includes(last) || !ACCESS.open(last)) last = READY.filter(n => ACCESS.open(n)).pop();
+  if (READY.includes(askT) && !ACCESS.open(askT)) setTimeout(() => toast(lockMsg(askT)), 400);
+  openLesson(last);
   if (new URLSearchParams(location.search).get('formulas')) openFormulaSheet();
-})();
+  if (!isTeacher() && !ACCESS.student()) askStudent(false); else SYNC.soon();
+});

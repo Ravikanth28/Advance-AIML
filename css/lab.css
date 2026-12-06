@@ -534,3 +534,54 @@ details.bridgebox summary{cursor:pointer;font-weight:700;color:var(--blue)}
 @media (max-width:900px){.story2{grid-template-columns:1fr}}
 /* KaTeX uses its own .vbox (e.g. in \ne): keep the value-card style off it */
 .katex .vbox{min-width:0;text-align:inherit;background:none;border:0;border-radius:0;padding:0}
+
+/* ═════ student / teacher versions: who is signed in, locked topics, unlock button, toast ═════ */
+.who{margin:8px 0 4px;padding:8px 10px;border-radius:9px;background:var(--soft);font-size:.82em;line-height:1.45}
+.who.t{background:var(--amber-bg);color:#7a4a05}
+.whod{color:var(--muted);font-size:.92em;margin-top:2px}
+.linkbtn{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:0 2px;text-decoration:underline}
+.tp.locked{opacity:.6}.tp.locked:hover{background:none}
+.tp.dn .k{background:var(--acc-bg);color:var(--acc);border-color:var(--acc)}
+.tp.on.dn .k{background:var(--acc);color:#fff}
+.unlockbtn{margin-left:8px;vertical-align:middle;border:2px solid var(--amber);background:var(--amber-bg);color:#7a4a05;border-radius:999px;padding:4px 14px;font-weight:700;font-size:.85em;white-space:nowrap;cursor:pointer}
+.unlockbtn.on{background:var(--amber);color:#fff}
+.btn.lockd{opacity:.65}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:60;max-width:min(560px,92vw);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:.92em;display:flex;gap:12px;align-items:flex-start}
+.toast.ok{background:var(--acc)}
+.toast .linkbtn{color:#fff;text-decoration:none;font-size:1.2em;line-height:1}
+.stbox label{display:block;font-size:.85em;font-weight:600;margin:10px 0 0}
+.stbox input{letter-spacing:0;font-size:1em;margin-top:4px}
+@media print{.toast,.unlockbtn{display:none!important}}
+
+/* formula sheet: a centred pop-up (the maths help keeps the side panel) */
+body.fs-open .mh-panel{top:50%;left:50%;right:auto;bottom:auto;width:min(1080px,94vw);max-height:88vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.3);transform:translate(-50%,-48%) scale(.97);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;padding:0 28px 26px}
+body.fs-open.mh-open .mh-panel{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+body.fs-open .mh-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));column-gap:12px}
+body.fs-open .mh-sec > h4,body.fs-open .mh-sec > .fs-topic,body.fs-open .mh-sec > p{grid-column:1 / -1}
+body.fs-open .mh-f{margin:0 0 10px}
+@media (max-width:640px){body.fs-open .mh-panel{width:100vw;max-height:100vh;height:100vh;border-radius:0;padding:0 16px 20px}body.fs-open .mh-sec{grid-template-columns:1fr}}
+/* "Welcome" pop-up: close button */
+.stbox{position:relative}
+.stx{position:absolute;top:12px;right:12px;font-size:1.3em;border:0;background:var(--soft);border-radius:8px;width:34px;height:34px;cursor:pointer;line-height:1}
+.stx:hover{background:var(--line)}
+.stskip{display:block;text-align:center;margin-top:12px;font-size:.85em;color:var(--muted)}
+body.fs-open .mh-panel{overflow-x:hidden}body.fs-open .mh-f{min-width:0}body.fs-open .mh-f .katex-display{overflow-x:auto;overflow-y:hidden}
+/* ═════ phones and small tablets ═════ */
+.mbar,.mscrim{display:none}
+@media (max-width:1100px){.thead{align-items:stretch}.crumb{flex-wrap:wrap;row-gap:6px}}
+@media (max-width:900px){
+  .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:60;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .mbtn{font:inherit;font-weight:700;font-size:.9em;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+  .mhome{flex:1;text-align:center;font-weight:700;font-size:.85em;color:var(--acc-ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app > aside{position:fixed!important;top:0;left:0;bottom:0;height:100vh!important;width:min(330px,88vw);z-index:85;overflow-y:auto;transform:translateX(-105%);transition:transform .22s;box-shadow:10px 0 40px rgba(0,0,0,.2)}
+  body.sideopen .app > aside{transform:none}
+  .mscrim{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:84}
+  body.sideopen .mscrim{display:block}
+}
+@media (max-width:640px){
+  h1.lt{font-size:1.5em}.slide h2{font-size:1.45em}
+  .pystat{max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8em;padding:7px 14px}
+  .toast{bottom:60px;font-size:.85em}
+  .unlockbtn{margin-left:0}
+}
+@media print{.mbar,.mscrim{display:none!important}}

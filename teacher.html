@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher dashboard · U23ADT408 Student Lab</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<style>
+:root{
+  --bg:#f4f6f5; --panel:#fff; --ink:#14201e; --muted:#5f6b68; --line:#e3e8e6; --soft:#eef2f1;
+  --acc:#0f766e; --acc-d:#115e59; --acc-bg:#e3f2ef; --acc-ink:#134e4a; --amber:#d97706; --amber-bg:#fdf3e1; --red:#c9403a; --red-bg:#fbecea;
+  --serif:'Source Serif 4',Cambria,Georgia,serif; --sans:'Inter','Segoe UI',system-ui,sans-serif;
+  --pad:clamp(16px,3vw,44px); --sh:0 1px 2px rgba(16,40,36,.06),0 8px 24px rgba(16,40,36,.07); --r:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px}
+/* header: deep teal band */
+header.top{position:relative;padding:18px var(--pad) 22px;color:#fff;background:radial-gradient(1200px 300px at 85% -40%,rgba(94,234,212,.28),transparent 60%),linear-gradient(120deg,#0b2f2c 0%,#0f4f49 55%,#0f766e 100%)}
+body.dash header.top{padding-bottom:78px}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.logo img{width:40px}
+header .k{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;color:#99f6e4;font-weight:700}
+header h1{font-family:var(--serif);font-size:1.6em;margin:2px 0 0;letter-spacing:.01em}
+header .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.hello{margin-top:16px;font-size:.95em;color:#d5f5ef;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.hello b{color:#fff;font-size:1.25em;font-family:var(--serif);font-weight:700}
+.hello .dot{width:8px;height:8px;border-radius:50%;background:#5eead4;display:inline-block;margin-right:6px;box-shadow:0 0 0 4px rgba(94,234,212,.2)}
+main{padding:0 var(--pad) 60px}
+.btn{font:inherit;font-size:.88em;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{background:var(--acc-d)}
+.btn.glass{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}.btn.glass:hover{background:rgba(255,255,255,.2)}
+.btn.sheet{background:#fff;border-color:#fff;color:#137333}.btn.sheet:hover{background:#e6f4ea}
+.btn.del{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:18px;box-shadow:var(--sh)}
+.gate{max-width:400px;margin:56px auto}
+.gate h2{font-family:var(--serif);margin:0 0 6px}
+.gate p{color:var(--muted);margin:0 0 14px;font-size:.92em}
+.gate input{width:100%;font:inherit;font-size:1.2em;letter-spacing:.3em;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.err{color:var(--red);font-size:.9em;margin-top:8px}
+.banner{margin-top:16px;padding:12px 16px;border-radius:12px;font-size:.9em;line-height:1.5;background:var(--amber-bg);border-left:4px solid var(--amber)}
+/* KPI cards overlap the header */
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:-56px;position:relative}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s,border-color .15s;display:flex;gap:12px;align-items:flex-start}
+.fact:hover{transform:translateY(-2px);border-color:#b7dcd5}
+.fact.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),var(--sh)}
+.fact .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc-bg);display:grid;place-items:center;font-size:1.15em}
+.fact b{display:block;font-family:var(--serif);font-size:1.9em;line-height:1.1}
+.fact span{font-size:.82em;color:var(--muted)}
+.fact small{display:block;font-size:.75em;color:var(--acc);font-weight:600;margin-top:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.tools input,.tools select{font:inherit;font-size:.9em;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tools input{min-width:260px}
+.tools .upd{margin-left:auto;font-size:.8em;color:var(--muted)}
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px;box-shadow:var(--sh);min-width:0}
+.chart.w2{grid-column:span 2}.chart.w3{grid-column:1 / -1}
+.chart.lists{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.chart h3{margin:0;font-size:1.02em}
+.chart p.cs{margin:3px 0 14px;font-size:.8em;color:var(--muted);line-height:1.4}
+.plot{position:relative;height:200px;display:flex;align-items:flex-end;gap:6px;margin-left:30px;border-bottom:1.5px solid #b9c6c2}
+.plot .gl{position:absolute;left:0;right:0;border-top:1px dashed #e2e8e6;pointer-events:none}
+.plot .gl i{position:absolute;left:-30px;top:-8px;width:24px;text-align:right;font-style:normal;font-size:.7em;color:var(--muted)}
+.plot .col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:6px 6px 0 0;position:relative;z-index:1}
+.plot .col:hover{background:rgba(15,118,110,.06)}
+.plot .b{width:min(78%,54px);background:linear-gradient(180deg,#2a9d8f 0%,#0f766e 100%);border-radius:6px 6px 0 0;position:relative;transition:filter .15s}
+.plot .col:hover .b{filter:brightness(.88)}
+.plot .b em{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:3px;font-style:normal;font-size:.75em;font-weight:700;color:var(--ink)}
+.days .plot{height:150px;gap:3px}
+.days .b{width:min(80%,22px);background:linear-gradient(180deg,#7fcfc0,#2a9d8f)}
+.days .col.today .b{background:linear-gradient(180deg,#2a9d8f,#0b4f4a)}
+.xl{display:flex;gap:6px;margin:6px 0 0 30px}.days .xl{gap:3px}
+.xl span{flex:1;text-align:center;font-size:.7em;color:var(--muted);white-space:nowrap}
+.xt{margin:6px 0 0 30px;font-size:.74em;color:var(--muted)}
+.avgm{position:absolute;top:-6px;bottom:0;border-left:2px dashed #0b4f4a;z-index:3;cursor:default}
+.avgm span{position:absolute;top:-4px;left:4px;white-space:nowrap;font-size:.72em;font-weight:700;color:#fff;background:#0b4f4a;padding:2px 7px;border-radius:20px}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.ring{min-width:0;position:relative;text-align:center;padding:4px 2px;border-radius:12px;cursor:default}
+.ring:hover{background:var(--soft)}
+.ring svg{width:78px;height:78px;transform:rotate(-90deg)}
+.ring .rt{fill:none;stroke:#e3efec;stroke-width:8}
+.ring .rv{fill:none;stroke:#0f766e;stroke-width:8;stroke-linecap:round}
+.ring b{position:absolute;left:0;right:0;top:32px;font-size:.95em;font-family:var(--serif)}
+.ring span{display:block;font-weight:700;font-size:.8em;margin-top:2px}
+.ring small{display:block;font-size:.68em;color:var(--muted);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.72em;color:var(--muted);margin-bottom:12px}
+.legend2 i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.srow{margin-bottom:12px}
+.sl{display:flex;justify-content:space-between;gap:8px;font-size:.86em;margin-bottom:5px}.sl span{color:var(--muted);font-size:.9em}
+.stack{display:flex;gap:2px;height:22px}
+.stack span{display:grid;place-items:center;font-size:.72em;font-weight:700;color:#0b4f4a;min-width:18px;cursor:default}
+.stack span:first-child{border-radius:6px 0 0 6px}.stack span:last-child{border-radius:0 6px 6px 0}.stack span:only-child{border-radius:6px}
+.stack span:nth-last-child(n){}
+.stack span[style*="#0f766e"],.stack span[style*="#0b4f4a"],.stack span[style*="#2a9d8f"]{color:#fff}
+.stack span:hover{filter:brightness(.9)}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:.86em}
+.plist li:last-child{border-bottom:0}
+.plist li div{flex:1;min-width:0}.plist li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plist li small{color:var(--muted);font-size:.85em}
+.plist li em{font-style:normal;font-weight:700;font-size:.85em;white-space:nowrap;color:var(--acc-ink)}
+.plist .av{margin-right:0}
+.btn.demo.on{background:#fff7e6;border-color:var(--amber);color:#92400e}
+.banner.demo{background:#fff7e6}
+.tip{position:fixed;z-index:40;pointer-events:none;background:#14201e;color:#fff;font-size:.82em;line-height:1.45;padding:8px 11px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:280px}
+.tip[hidden]{display:none}
+/* tabs + tables */
+.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-weight:600;font-size:.95em;border:0;background:none;padding:10px 16px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--acc-ink);border-bottom-color:var(--acc)}
+.selbar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 14px;border-radius:12px;background:var(--red-bg);font-size:.9em}
+.selbar[hidden]{display:none}
+.tw{overflow:auto;max-height:calc(15 * 58px + 44px);margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:.9em}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+th{position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px 0 var(--line);background:#f7faf9;font-size:.74em;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);user-select:none;white-space:nowrap}
+th[data-k]{cursor:pointer}
+th.on::after{content:' ▼'}th.on.up::after{content:' ▲'}
+tr.st:hover{background:#f7faf9}
+tr.st.sel{background:#fff6f5}
+td.nm{cursor:pointer}
+td.nm small{color:var(--muted)}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc-bg);color:var(--acc-ink);font-weight:700;font-size:.8em;margin-right:8px;vertical-align:middle}
+.cb{width:17px;height:17px;accent-color:var(--red);cursor:pointer}
+.pbar{display:flex;align-items:center;gap:8px;min-width:190px}
+.pbar .bar{flex:1;height:8px;border-radius:5px;background:var(--soft);overflow:hidden}
+.pbar .bar span{display:block;height:100%;background:var(--acc);border-radius:5px}
+.pbar small{color:var(--muted);white-space:nowrap}
+.chip{display:inline-block;font-size:.74em;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.chip.ok{background:var(--acc-bg);color:var(--acc-ink)}
+.chip.go{background:#eef1fb;color:#2e44b8}
+.chip.no{background:var(--soft);color:var(--muted)}
+.chip.old{background:var(--red-bg);color:var(--red)}
+.rowdel{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid #efc2be;background:#fff;color:var(--red);border-radius:10px;cursor:pointer;transition:background .15s,color .15s}
+.rowdel:hover{background:var(--red);border-color:var(--red);color:#fff}
+.rowdel:disabled{color:#9aa5a2;border-color:var(--line);background:var(--soft);cursor:not-allowed}
+.rowdel:disabled:hover{background:var(--soft);color:#9aa5a2;border-color:var(--line)}
+.detail td{background:#fafcfb;padding:14px 16px 16px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.unit h4{margin:0 0 6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cell{width:40px;height:32px;border-radius:7px;display:grid;place-items:center;font-size:.7em;font-weight:700;border:1px solid var(--line);color:var(--muted);background:var(--panel);line-height:1}
+.cell.d{background:var(--acc);border-color:var(--acc);color:#fff}
+.cell.p{background:var(--amber-bg);border-color:var(--amber);color:#7a4a05}
+.legend{font-size:.8em;color:var(--muted);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+.empty{color:var(--muted);text-align:center;padding:34px}
+/* topics view */
+.tgrp{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.tgrp h3{font-size:.8em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+.trow{display:grid;grid-template-columns:minmax(180px,320px) 1fr 175px;gap:12px;align-items:center;padding:5px 8px;border-radius:8px;font-size:.88em}
+.trow:hover{background:var(--soft)}
+.trow .tn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tn b{display:inline-block;width:26px;color:var(--muted)}
+.trow .track{height:12px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}
+.trow .track span{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:0 4px 4px 0}
+.trow .tv{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.trow .tv b{color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(10,30,28,.5);display:grid;place-items:center;z-index:20;padding:16px}
+.mbox{background:var(--panel);border-radius:16px;padding:22px 24px;width:min(460px,100%);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.mbox h3{margin:0 0 8px;font-family:var(--serif)}
+.mbox p{font-size:.92em;color:var(--muted);margin:8px 0}
+.mbox ul{max-height:180px;overflow:auto;margin:8px 0;padding-left:20px;font-size:.92em}
+.mbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-size:.92em;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media (max-width:1100px){.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.days .plot{gap:2px}.facts{grid-template-columns:repeat(3,1fr)}.hide-m{display:none}}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,1fr)}.trow{grid-template-columns:1fr 100px}.trow .track{grid-column:1 / -1;grid-row:2}.tools input{min-width:0;flex:1}.hb{grid-template-columns:90px 1fr 64px}}
+/* phones: header stacks, each student becomes a card */
+@media (max-width:640px){
+  header.top{padding:14px 16px 18px}body.dash header.top{padding-bottom:70px}
+  header h1{font-size:1.3em}.logo{width:44px;height:44px}.logo img{width:34px}
+  header .sp{margin-left:0;width:100%}header .sp .btn{flex:1;justify-content:center;font-size:.8em;padding:8px 8px}
+  .hello{gap:6px 14px;font-size:.85em}.hello b{font-size:1.1em}
+  .facts{gap:10px}.fact{padding:12px;gap:8px}.fact .ic{width:32px;height:32px;font-size:1em}.fact b{font-size:1.5em}
+  .facts .fact:first-child{grid-column:1 / -1}
+  .tools .btn{flex:1;justify-content:center}.tools select{flex:1}.tools .upd{margin-left:0;width:100%}
+  .tabs button{flex:1;padding:10px 6px;font-size:.88em}
+  .charts{grid-template-columns:1fr}.chart.w2{grid-column:auto}.chart.lists{grid-template-columns:1fr}.plot{height:160px;gap:3px}.xl{gap:3px}.xl span{font-size:.6em}.rings{grid-template-columns:repeat(3,minmax(0,1fr))}.ring svg{width:68px;height:68px}.ring b{top:27px;font-size:.85em}
+  .tw{border:0;background:none;box-shadow:none;overflow:visible;max-height:none}
+  .tw table,.tw tbody{display:block}.tw thead{display:none}
+  .tw tr.st{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"cb name del" "cb reg last" "cb prog prog" "cb st sec";gap:4px 10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;box-shadow:var(--sh)}
+  .tw tr.st.sel{background:#fff6f5;border-color:#efc2be}
+  .tw tr.st td{border:0;padding:0;display:block}
+  .tw td.c-cb{grid-area:cb;align-self:start;padding-top:6px}.tw td.c-name{grid-area:name;font-weight:600}.tw td.c-del{grid-area:del}
+  .tw td.c-reg{grid-area:reg;font-size:.85em;color:var(--muted)}.tw td.c-last{grid-area:last;font-size:.8em;color:var(--muted);text-align:right}
+  .tw td.c-prog{grid-area:prog}.tw .pbar{min-width:0}
+  .tw td.c-st{grid-area:st;display:block!important}.tw td.c-sec{grid-area:sec;display:block!important;text-align:right;font-size:.8em;color:var(--muted)}
+  .tw td.c-cur{display:none!important}
+  .tw tr.detail{display:block;margin-top:-8px}.tw tr.detail td{display:block;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:12px}
+  .units{grid-template-columns:1fr}.cell{width:42px}
+  .selbar{flex-wrap:wrap}
+}
+@media print{header .sp,.tools,.tabs,.selbar,.rowdel,.cb{display:none!important}header.top{background:#0f4f49!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hrow"><span class="logo"><img src="assets/smvec-emblem.png" alt=""></span>
+    <div><div class="k" id="code"></div><h1>Teacher dashboard</h1></div>
+    <div class="sp"><a class="btn glass" href="index.html">⌂ Course home</a><a class="btn sheet" id="sheetBtn" href="#" target="_blank" rel="noopener" hidden>📊 Open Google Sheet</a><button class="btn glass" id="unlock"></button></div></div>
+  <div class="hello" id="hello"></div>
+</header>
+<div class="tip" id="tip" hidden></div>
+<main id="app"></main>
+
+<script src="js/course.js?v=20"></script>
+<script src="js/summary.js?v=20"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const READY = ACCESS.ready(), NT = READY.length, DONE_PCT = Math.round(COURSE.doneAt * 100), DAY = 86400000;
+$('code').textContent = COURSE.code + ' · ' + COURSE.title;
+
+let DEMO = false, DEMO_ROWS = [];
+const data = () => DEMO ? DEMO_ROWS : ROWS;
+let PIN = '', ROWS = [], VERSION = 0, SHEET_URL = '', SORT = { k: 'done', up: false }, OPEN = new Set(), SEL = new Set(), VIEW = 'students', CARD = '', LOADED = 0;
+
+/* ── this device: teacher mode on / off ── */
+const setUnlockBtn = () => { $('unlock').textContent = ACCESS.isTeacher() ? '👩‍🏫 Teacher mode on · lock this device' : '🔓 Unlock all lessons on this device'; };
+setUnlockBtn();
+$('unlock').onclick = () => { if (!PIN && !ACCESS.isTeacher()){ $('pin') && $('pin').focus(); return; } ACCESS.setTeacher(!ACCESS.isTeacher()); setUnlockBtn(); toast(ACCESS.isTeacher() ? 'Every lesson is open on this device.' : 'This device follows the student rules again.'); };
+function toast(t){ document.querySelectorAll('.toast').forEach(x => x.remove()); document.body.insertAdjacentHTML('beforeend', `<div class="toast">${t}</div>`); const el = document.body.lastElementChild; setTimeout(() => el.remove(), 4000); }
+
+/* ── 1 · PIN ── */
+function gate(){
+  document.body.classList.remove('dash'); $('hello').innerHTML = '<span>Progress of every student, live from your Google Sheet. Enter the teacher PIN to open it.</span>';
+  $('app').innerHTML = `<form class="card gate" id="gform"><h2>🔑 Teacher PIN</h2><p>See every student's progress. Enter the teacher PIN.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><div class="err" id="gerr" hidden>Wrong PIN. Try again.</div>
+    <div style="margin-top:14px;text-align:right"><button class="btn pri">Open the dashboard</button></div></form>`;
+  $('pin').focus();
+  $('gform').onsubmit = e => {
+    e.preventDefault();
+    const v = $('pin').value.trim();
+    if (pinHash(v) !== TEACHER_PIN_HASH){ $('gerr').hidden = false; $('pin').value = ''; return; }
+    PIN = v; ACCESS.setTeacher(true); setUnlockBtn(); load();
+  };
+}
+
+/* ── 2 · read the Google Sheet ── */
+async function load(quiet){
+  if (!COURSE.sheet){
+    $('app').innerHTML = `<div class="banner"><b>The progress sheet is not connected yet.</b> Follow <code>docs/TEACHER_SETUP.md</code>, then paste the web-app link into <code>COURSE.sheet</code> in <code>js/course.js</code>.</div>`;
+    return;
+  }
+  if (!quiet) $('app').innerHTML = '<div class="card empty">Loading student progress…</div>';
+  try {
+    const r = await fetch(COURSE.sheet + (COURSE.sheet.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(PIN) + '&t=' + Date.now(), { cache: 'no-store' });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error === 'wrong key' ? 'The sheet refused the PIN. Check that KEY in the Apps Script is the same as the teacher PIN.' : (d.error || 'The sheet sent an error.'));
+    ROWS = d.rows.map(x => ({ ...x, lastT: Date.parse(x.last) || 0, done: Math.min(NT, x.done) }));
+    VERSION = d.version || 1; SHEET_URL = d.url || ''; LOADED = Date.now();
+    if (SHEET_URL){ $('sheetBtn').href = SHEET_URL; $('sheetBtn').hidden = false; }
+    [...SEL].forEach(g => { if (!ROWS.some(r => r.reg === g)) SEL.delete(g); });
+    if (!$('rows')) view(); else draw();
+  } catch (e) {
+    if (quiet) return;
+    $('app').innerHTML = `<div class="banner"><b>Could not read the progress sheet.</b><br>${esc(e.message)}<br>Check the internet connection, and that the Apps Script is deployed with access "Anyone".</div><div style="margin-top:12px"><button class="btn pri" onclick="load()">↻ Try again</button></div>`;
+  }
+}
+setInterval(() => { if (PIN && COURSE.sheet && !document.hidden && !document.querySelector('.modal')) load(true); }, 120000);   // refresh every 2 minutes
+
+/* ── 3 · layout ── */
+const status = r => r.done >= NT ? ['ok', 'Finished all'] : Date.now() - r.lastT > 7 * DAY ? ['old', 'Inactive 7+ days'] : r.done === 0 && !r.pct.some(v => v !== '') ? ['no', 'Not started'] : ['go', 'Working'];
+const ago = t => { if (!t) return '—'; const m = (Date.now() - t) / 60000; if (m < 1) return 'just now'; if (m < 60) return Math.round(m) + ' min ago'; if (m < 1440) return Math.round(m / 60) + ' h ago'; const dd = Math.round(m / 1440); return dd + (dd === 1 ? ' day' : ' days') + ' ago'; };
+const topicName = n => (COURSE.list[n - 1] || {}).name || '';
+function view(){
+  const secs = [...new Set(data().map(r => r.sec).filter(Boolean))].sort();
+  $('app').innerHTML = `<div class="facts" id="facts"></div>
+    ${DEMO ? '<div class="banner demo">✨ <b>Demo data:</b> 20 fake students made up on this screen, to show how the dashboard looks. They are not in the Google Sheet. Press <b>✨ Real data</b> to go back.</div>' : ''}
+    ${VERSION < 2 ? `<div class="banner"><b>Update the Apps Script to turn on Delete and the "Open Google Sheet" button.</b> Paste the new <code>tools/teacher_sheet.gs</code> into Extensions → Apps Script, then Deploy → Manage deployments → ✏ Edit → Version: <b>New version</b> → Deploy. The link stays the same.</div>` : ''}
+    <div class="charts" id="charts"></div>
+    <div class="tools"><input id="q" type="search" placeholder="🔍 Search name or register number">
+      <select id="sec"><option value="">All sections</option>${secs.map(s => `<option>${esc(s)}</option>`).join('')}</select>
+      <button class="btn" id="refresh">↻ Refresh</button><button class="btn" id="csv">⬇ Download CSV</button><button class="btn demo" id="demo">✨ Demo data</button>
+      <span class="upd" id="upd"></span></div>
+    <div class="tabs"><button data-v="students">👥 Students</button><button data-v="topics">📚 Topics: who finished what</button></div>
+    <div id="rows"></div>`;
+  document.body.classList.add('dash');
+  $('demo').textContent = DEMO ? '✨ Real data' : '✨ Demo data'; $('demo').classList.toggle('on', DEMO);
+  $('q').oninput = $('sec').onchange = draw;
+  $('refresh').onclick = () => load(true).then(() => toast('Updated from the Google Sheet.'));
+  $('csv').onclick = csv;
+  $('demo').onclick = () => { DEMO = !DEMO; if (DEMO && !DEMO_ROWS.length) DEMO_ROWS = makeDemo(20); SEL.clear(); OPEN.clear(); CARD = ''; view(); toast(DEMO ? '✨ Showing 20 fake students. Nothing is saved to the Google Sheet.' : 'Back to the real students from the Google Sheet.'); };
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; draw(); });
+  draw();
+}
+function filtered(){
+  const q = $('q').value.trim().toLowerCase(), sec = $('sec').value;
+  return data().filter(r => (!sec || r.sec === sec) && (!q || (r.name + ' ' + r.reg).toLowerCase().includes(q)));
+}
+function draw(){
+  const base = filtered();
+  const N = base.length, share = v => N ? Math.round(v / N * 100) + '% of the class' : '—';
+  const cnt = f => base.filter(f).length;
+  const cards = [
+    ['', '👥', N, 'students', data().length !== N ? `of ${data().length} ${DEMO ? 'demo students' : 'in the sheet'}` : 'click a card to filter'],
+    ['go', '✏️', cnt(r => status(r)[0] === 'go'), 'working', share(cnt(r => status(r)[0] === 'go'))],
+    ['today', '⚡', cnt(r => Date.now() - r.lastT < DAY), 'active in the last 24 h', share(cnt(r => Date.now() - r.lastT < DAY))],
+    ['old', '⏰', cnt(r => status(r)[0] === 'old'), 'inactive 7+ days', share(cnt(r => status(r)[0] === 'old'))],
+    ['ok', '🏆', cnt(r => r.done >= NT), 'finished all ' + NT + ' topics', share(cnt(r => r.done >= NT))],
+  ];
+  $('facts').innerHTML = cards.map(([k, ic, b, s, sm]) => `<div class="fact${CARD === k ? ' on' : ''}" data-c="${k}" title="Show only these students"><span class="ic">${ic}</span><div><b>${b}</b><span>${s}</span><small>${sm}</small></div></div>`).join('');
+  const avgAll = N ? base.reduce((s2, r) => s2 + r.done, 0) / N : 0;
+  $('hello').innerHTML = `<span><span class="dot"></span>${DEMO ? 'Demo data (20 fake students)' : 'Live from the Google Sheet'}</span><span><b>${N}</b> students</span><span><b>${avgAll.toFixed(1)}</b> of ${NT} topics done on average</span><span><b>${Math.round(avgAll / (NT || 1) * 100)}%</b> of the course covered</span>`;
+  drawCharts(base);
+  $('facts').querySelectorAll('.fact').forEach(f => f.onclick = () => { CARD = CARD === f.dataset.c ? '' : f.dataset.c; VIEW = 'students'; draw(); });
+  const avg = base.length ? (base.reduce((s, r) => s + r.done, 0) / base.length).toFixed(1) : 0;
+  $('upd').textContent = `Average ${avg} of ${NT} topics · updated ${new Date(LOADED).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · refreshes every 2 min`;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === VIEW));
+  const list = base.filter(r => !CARD || (CARD === 'today' ? Date.now() - r.lastT < DAY : status(r)[0] === CARD));
+  VIEW === 'topics' ? drawTopics(base) : drawStudents(list);
+}
+
+
+/* ── charts: teal only (sequential light → dark), hover any mark for exact numbers ── */
+const RAMP = ['#cdeee8', '#7fcfc0', '#2a9d8f', '#0f766e', '#0b4f4a'];
+function drawCharts(base){
+  const N = base.length;
+  if (!N){ $('charts').innerHTML = ''; return; }
+  const avg = base.reduce((a, r) => a + r.done, 0) / N;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  // 1 · class progress: histogram of topics done + class-average marker
+  const bins = [[0, 0]]; for (let a = 1; a <= NT; a += 5) bins.push([a, Math.min(NT, a + 4)]);
+  const hist = bins.map(([a, b]) => ({ a, b, n: base.filter(r => r.done >= a && r.done <= b).length }));
+  const top = Math.max(2, Math.ceil(Math.max(...hist.map(h => h.n)) / 2) * 2);
+  const ai = avg < .5 ? 0 : Math.min(bins.length - 1, 1 + Math.floor((avg - 1) / 5)), afrac = ai === 0 ? .5 : ((avg - bins[ai][0]) / (bins[ai][1] - bins[ai][0] + 1) + .5 / (bins[ai][1] - bins[ai][0] + 1));
+  const ax = (ai + Math.min(1, Math.max(0, afrac))) / bins.length * 100;
+  const c1 = `<div class="hist"><div class="plot">${[1, .5, 0].map(f => `<div class="gl" style="bottom:${f * 100}%"><i>${Math.round(top * f)}</i></div>`).join('')}
+      <div class="avgm" style="left:${ax}%" data-tip="<b>Class average</b><br>${avg.toFixed(1)} of ${NT} topics done"><span>avg ${avg.toFixed(1)}</span></div>
+      ${hist.map(h => `<div class="col" data-tip="<b>${plural(h.n, 'student')}</b><br>finished ${h.a === h.b ? h.a : h.a + '–' + h.b} topic${h.b === 1 ? '' : 's'}<br>${Math.round(h.n / N * 100)}% of the class"><span class="b" style="height:${h.n / top * 100}%">${h.n ? `<em>${h.n}</em>` : ''}</span></div>`).join('')}</div>
+    <div class="xl">${hist.map(h => `<span>${h.a === h.b ? h.a : h.a + '–' + h.b}</span>`).join('')}</div><div class="xt">topics finished →</div></div>`;
+
+  // 2 · unit completion: one ring per unit
+  const units = COURSE.units.map(u => ({ u, ts: COURSE.list.filter(t => t.unit === u && READY.includes(t.num)).map(t => t.num) })).filter(x => x.ts.length);
+  const C = 2 * Math.PI * 30;
+  const c2 = `<div class="rings">${units.map(({ u, ts }) => {
+    const per = base.map(r => ts.filter(t => r.pct[t - 1] !== '' && r.pct[t - 1] >= DONE_PCT).length / ts.length);
+    const p = Math.round(per.reduce((a, b) => a + b, 0) / N * 100), full = per.filter(v => v === 1).length;
+    return `<div class="ring" data-tip="<b>Unit ${u.id} · ${esc(u.name)}</b><br>${p}% of its ${ts.length} topics done on average<br>${plural(full, 'student')} finished the whole unit">
+      <svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" class="rt"/><circle cx="38" cy="38" r="30" class="rv" stroke-dasharray="${(p / 100 * C).toFixed(1)} ${C.toFixed(1)}"/></svg>
+      <b>${p}%</b><span>Unit ${u.id}</span><small>${esc(u.name)}</small></div>`; }).join('')}</div>`;
+
+  // 3 · sections: how far each student got, stacked (light = little, dark = a lot)
+  const lv = [['0–24%', 0, .25], ['25–49%', .25, .5], ['50–74%', .5, .75], ['75–99%', .75, 1], ['All done', 1, 2]];
+  const secs = [...new Set(base.map(r => r.sec || '—'))].sort();
+  const c3 = `<div class="legend2">${lv.map(([l], i) => `<span><i style="background:${RAMP[i]}"></i>${l} of the course</span>`).join('')}</div>` + secs.map(sc => {
+    const g = base.filter(r => (r.sec || '—') === sc), a = g.reduce((x, r) => x + r.done, 0) / g.length;
+    const parts = lv.map(([l, lo, hi]) => ({ l, n: g.filter(r => r.done / NT >= lo && r.done / NT < hi).length }));
+    return `<div class="srow"><div class="sl"><b>${esc(sc)}</b><span>${plural(g.length, 'student')} · avg ${a.toFixed(1)}</span></div>
+      <div class="stack">${parts.map((p, i) => p.n ? `<span style="flex:${p.n};background:${RAMP[i]}" data-tip="<b>Section ${esc(sc)}</b><br>${plural(p.n, 'student')} at ${p.l === 'All done' ? 'all topics done' : p.l + ' of the course'}">${p.n}</span>` : '').join('')}</div></div>`;
+  }).join('');
+
+  // 4 · activity: students by the day they last used the lab (last 14 days)
+  const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+  const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(day0); d.setDate(d.getDate() - (13 - i)); return d; });
+  const dc = days.map(d => base.filter(r => r.lastT >= d.getTime() && r.lastT < d.getTime() + DAY).length);
+  const older = base.filter(r => r.lastT < days[0].getTime()).length, dtop = Math.max(2, Math.ceil(Math.max(...dc) / 2) * 2);
+  const fmt = d => d.toLocaleDateString([], { day: 'numeric', month: 'short' });
+  const c4 = `<div class="days"><div class="plot">${[1, .5, 0].map(f => `<div class="gl" style="bottom:${f * 100}%"><i>${Math.round(dtop * f)}</i></div>`).join('')}
+      ${dc.map((n, i) => `<div class="col${i === 13 ? ' today' : ''}" data-tip="<b>${i === 13 ? 'Today' : i === 12 ? 'Yesterday' : fmt(days[i])}</b><br>${plural(n, 'student')} last active this day"><span class="b" style="height:${n / dtop * 100}%">${n ? `<em>${n}</em>` : ''}</span></div>`).join('')}</div>
+    <div class="xl">${days.map((d, i) => `<span>${i === 13 ? 'Today' : i % 2 ? '' : d.getDate()}</span>`).join('')}</div>
+    <div class="xt">${older ? `+ ${plural(older, 'student')} last active more than 14 days ago` : 'Every student was active in the last 14 days'}</div></div>`;
+
+  // 5 · lists: top students and students who need a nudge
+  const best = [...base].sort((a, b) => b.done - a.done || b.lastT - a.lastT).slice(0, 5);
+  const need = [...base].filter(r => r.done < NT).sort((a, b) => (a.lastT - b.lastT) || (a.done - b.done)).slice(0, 5);
+  const li = (r, right) => `<li><span class="av">${esc((r.name.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase())}</span><div><b>${esc(r.name)}</b><small>${esc(r.reg)}${r.sec ? ' · ' + esc(r.sec) : ''}</small></div><em>${right}</em></li>`;
+  const c5 = `<ol class="plist">${best.map((r, i) => li(r, `${['🥇', '🥈', '🥉', '4', '5'][i]} ${r.done}/${NT}`)).join('')}</ol>`;
+  const c6 = need.length ? `<ol class="plist">${need.map(r => li(r, `${r.done}/${NT} · ${ago(r.lastT)}`)).join('')}</ol>` : '<p class="cs">Nobody: every student finished.</p>';
+
+  const box = (cls, t, sub, body) => `<div class="chart ${cls}"><h3>${t}</h3><p class="cs">${sub}</p>${body}</div>`;
+  $('charts').innerHTML =
+      box('w2', '📊 Class progress', `How many of the ${N} students have finished how many topics. The dashed line is the class average.`, c1)
+    + box('', '📚 Unit completion', 'Share of each unit\'s topics done, averaged over the class', c2)
+    + box('', '🏫 Sections', 'How far each student has got, by section (number = students)', c3)
+    + box('w2', '⚡ Activity: last 14 days', 'Students by the day they last used the lab', c4)
+    + `<div class="chart w3 lists"><div><h3>🏆 Top students</h3><p class="cs">Most topics finished</p>${c5}</div><div><h3>🔔 Needs a nudge</h3><p class="cs">Not active for the longest time · not finished yet</p>${c6}</div></div>`;
+}
+
+/* ── demo: 20 believable fake students (only on this screen, never sent anywhere) ── */
+function makeDemo(n){
+  const first = ['Priya', 'Karthik', 'Divya', 'Arun', 'Kavya', 'Vignesh', 'Harini', 'Surya', 'Deepika', 'Rahul', 'Anitha', 'Gokul', 'Lakshmi', 'Naveen', 'Swetha', 'Ajay', 'Meena', 'Prakash', 'Janani', 'Hari'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  return Array.from({ length: n }, (_, i) => {
+    const kind = Math.random(), done = kind < .1 ? 0 : kind < .15 ? NT : Math.max(0, Math.min(NT - 1, Math.round(rnd(2, 30) + rnd(-4, 10))));
+    const days = kind < .1 ? rnd(8, 20) : Math.random() < .55 ? rnd(0, 1) : rnd(1, 12);
+    const pct = READY.map((t, k) => k < done ? Math.round(rnd(72, 100)) : k === done && kind >= .1 && Math.random() < .75 ? Math.round(rnd(15, 65)) : '');
+    const full = []; READY.forEach((t, k) => { full[t - 1] = pct[k]; });
+    for (let t = 0; t < COURSE.total; t++) if (full[t] === undefined) full[t] = '';
+    return { reg: 'DEMO' + String(101 + i), name: first[i % first.length] + ' ' + 'SRKMVPAN'[i % 8], sec: ['AIDS-A', 'AIDS-B', 'AIDS-C'][i % 3], done, of: NT, cur: READY[Math.min(done, NT - 1)], lastT: Date.now() - days * DAY, last: new Date(Date.now() - days * DAY).toISOString(), pct: full };
+  });
+}
+/* hover tooltip for every chart mark */
+addEventListener('scroll', () => { $('tip').hidden = true; }, { passive: true });
+document.addEventListener('mouseleave', () => { $('tip').hidden = true; });
+document.addEventListener('mousemove', e => {
+  const el = e.target.closest && e.target.closest('[data-tip]'), tip = $('tip');
+  if (!el){ tip.hidden = true; return; }
+  tip.innerHTML = el.dataset.tip; tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(innerWidth - w - 10, e.clientX + 14) + 'px';
+  tip.style.top = (e.clientY - h - 12 < 0 ? e.clientY + 16 : e.clientY - h - 12) + 'px';
+});
+
+/* ── 4 · students table ── */
+function drawStudents(list){
+  const k = SORT.k, dir = SORT.up ? 1 : -1;
+  list.sort((a, b) => { const x = k === 'last' ? a.lastT : a[k], y = k === 'last' ? b.lastT : b[k]; return (typeof x === 'string' ? x.localeCompare(y) : (Number(x) || 0) - (Number(y) || 0)) * dir || a.reg.localeCompare(b.reg); });
+  const canDel = VERSION >= 2 || DEMO;
+  if (!list.length){ $('rows').innerHTML = `<div class="card empty">${data().length ? 'No student matches.' : 'No student has sent progress yet. Rows appear here once students start the lab.'}</div>`; return; }
+  const H = [['reg', 'Register no'], ['name', 'Name'], ['sec', 'Section', 'hide-m'], ['done', 'Topics done'], ['st', 'Status', 'hide-m'], ['cur', 'Current topic', 'hide-m'], ['last', 'Last active']];
+  const allSel = list.every(r => SEL.has(r.reg));
+  $('rows').innerHTML = `<div class="selbar" id="selbar" ${SEL.size ? '' : 'hidden'}><b>${SEL.size} selected</b><button class="btn del" id="delSel" ${canDel ? '' : 'disabled title="Update the Apps Script first"'}><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg> Delete selected</button><button class="btn" id="clrSel">Clear</button></div>
+    <div class="tw"><table><thead><tr><th><input type="checkbox" class="cb" id="all" ${allSel ? 'checked' : ''} title="Select all shown"></th>${H.map(([k, t, c]) => `<th ${k === 'st' ? '' : `data-k="${k}"`} class="${c || ''}${SORT.k === k ? ' on' + (SORT.up ? ' up' : '') : ''}">${t}</th>`).join('')}<th></th></tr></thead><tbody>${list.map(r => {
+    const pc = NT ? Math.round(r.done / NT * 100) : 0, [sc, st] = status(r), cur = Number(r.cur);
+    let h = `<tr class="st${SEL.has(r.reg) ? ' sel' : ''}" data-r="${esc(r.reg)}"><td class="c-cb"><input type="checkbox" class="cb" data-s="${esc(r.reg)}" ${SEL.has(r.reg) ? 'checked' : ''}></td>
+      <td class="nm c-reg" data-o><b>${esc(r.reg)}</b></td><td class="nm c-name" data-o><span class="av">${esc((r.name.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase())}</span>${esc(r.name)} <small>${OPEN.has(r.reg) ? '▲' : '▼'}</small></td><td class="hide-m c-sec">${esc(r.sec) || '—'}</td>
+      <td class="c-prog"><div class="pbar"><div class="bar"><span style="width:${pc}%"></span></div><small><b>${r.done}</b> / ${NT} · ${pc}%</small></div></td>
+      <td class="hide-m c-st"><span class="chip ${sc}">${st}</span></td><td class="hide-m c-cur">${cur ? `${cur} · ${esc(topicName(cur))}` : '—'}</td><td class="c-last">${ago(r.lastT)}</td>
+      <td class="c-del"><button class="rowdel" data-d="${esc(r.reg)}" title="${canDel ? 'Delete this student from the sheet' : 'Update the Apps Script to delete'}" ${canDel ? '' : 'disabled'} aria-label="Delete ${esc(r.name)}"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></td></tr>`;
+    if (OPEN.has(r.reg)) h += `<tr class="detail"><td colspan="9"><div class="units">${COURSE.units.map(u => {
+        const ts = COURSE.list.filter(t => t.unit === u && READY.includes(t.num)); if (!ts.length) return '';
+        return `<div class="unit"><h4>Unit ${u.id} · ${esc(u.name)}</h4><div class="cells">${ts.map(t => { const v = r.pct[t.num - 1], has = v !== '' && v !== undefined && v !== null;
+          return `<span class="cell ${has ? (v >= DONE_PCT ? 'd' : 'p') : ''}" title="Topic ${t.num}: ${esc(t.name)} · ${has ? v + '%' : 'not started'}">${t.num}${has ? `<br>${v}%` : ''}</span>`; }).join('')}</div></div>`; }).join('')}</div>
+      <div class="legend"><span><i style="background:var(--acc);border-color:var(--acc)"></i>Done (${DONE_PCT}%+)</span><span><i style="background:var(--amber-bg);border-color:var(--amber)"></i>Started</span><span><i></i>Not started</span><span>Hover a box for the topic name</span></div></td></tr>`;
+    return h;
+  }).join('')}</tbody></table></div>`;
+  $('rows').querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; SORT = { k, up: SORT.k === k ? !SORT.up : ['reg', 'name', 'sec'].includes(k) }; draw(); });
+  $('rows').querySelectorAll('[data-o]').forEach(td => td.onclick = () => { const g = td.parentElement.dataset.r; OPEN.has(g) ? OPEN.delete(g) : OPEN.add(g); draw(); });
+  $('rows').querySelectorAll('[data-s]').forEach(c => c.onchange = () => { c.checked ? SEL.add(c.dataset.s) : SEL.delete(c.dataset.s); draw(); });
+  $('all').onchange = e => { list.forEach(r => e.target.checked ? SEL.add(r.reg) : SEL.delete(r.reg)); draw(); };
+  $('rows').querySelectorAll('[data-d]').forEach(b => b.onclick = () => askDelete([b.dataset.d]));
+  $('clrSel').onclick = () => { SEL.clear(); draw(); };
+  $('delSel').onclick = () => askDelete([...SEL]);
+}
+
+/* ── 5 · topics: how many of the shown students finished each topic ── */
+function drawTopics(base){
+  const n = base.length;
+  if (!n){ $('rows').innerHTML = '<div class="card empty">No students to show.</div>'; return; }
+  $('rows').innerHTML = `<p class="legend" style="margin-top:14px">Each bar = students (of the ${n} shown) who finished the topic (${DONE_PCT}%+ of its exercises). A short bar early in the list shows where the class is stuck.</p>` +
+    COURSE.units.map(u => {
+      const ts = COURSE.list.filter(t => t.unit === u && READY.includes(t.num)); if (!ts.length) return '';
+      return `<div class="tgrp"><h3>Unit ${u.id} · ${esc(u.name)}</h3>${ts.map(t => {
+        const vals = base.map(r => r.pct[t.num - 1]), done = vals.filter(v => v !== '' && v >= DONE_PCT).length, started = vals.filter(v => v !== '' && v < DONE_PCT).length;
+        const w = Math.round(done / n * 100);
+        return `<div class="trow" title="Topic ${t.num}: ${esc(t.name)} — ${done} finished, ${started} started, ${n - done - started} not started"><span class="tn"><b>${t.num}</b>${esc(t.name)}</span><span class="track"><span style="width:${w}%"></span></span><span class="tv"><b>${done}</b> / ${n} done${started ? ` · ${started} started` : ''}</span></div>`;
+      }).join('')}</div>`;
+    }).join('');
+}
+
+/* ── 6 · delete students from the sheet ── */
+function askDelete(regs){
+  if (DEMO){ DEMO_ROWS = DEMO_ROWS.filter(r => !regs.includes(r.reg)); regs.forEach(g => { SEL.delete(g); OPEN.delete(g); }); draw(); toast(`Removed ${regs.length} demo student${regs.length === 1 ? '' : 's'} (the Google Sheet is not changed).`); return; }
+  if (VERSION < 2 || !regs.length) return;
+  const who = regs.map(g => ROWS.find(r => r.reg === g)).filter(Boolean);
+  document.body.insertAdjacentHTML('beforeend', `<div class="modal" id="modal"><div class="mbox"><h3>🗑 Delete ${who.length} student${who.length === 1 ? '' : 's'}?</h3>
+    <ul>${who.map(r => `<li><b>${esc(r.reg)}</b> · ${esc(r.name)}</li>`).join('')}</ul>
+    <p>The row${who.length === 1 ? ' is' : 's are'} removed from the Google Sheet. Google Sheets keeps a version history (File → Version history) if you need it back.</p>
+    <p>If a student is still using the lab, their row comes back the next time their progress is saved. Use Delete for test rows and students who left.</p>
+    <div class="mbtns"><button class="btn" id="mNo">Cancel</button><button class="btn del" id="mYes">Delete</button></div></div></div>`);
+  const close = () => $('modal').remove();
+  $('mNo').onclick = close; $('modal').onclick = e => { if (e.target.id === 'modal') close(); };
+  $('mYes').onclick = async () => {
+    $('mYes').disabled = true; $('mYes').textContent = 'Deleting…';
+    const body = JSON.stringify({ action: 'delete', key: PIN, regs });
+    let n = null;
+    try { const r = await fetch(COURSE.sheet, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body }); n = (await r.json()).deleted; }
+    catch { await fetch(COURSE.sheet, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body }).catch(() => {}); }
+    close(); regs.forEach(g => { SEL.delete(g); OPEN.delete(g); });
+    await load(true);
+    const left = regs.filter(g => ROWS.some(r => r.reg === g)).length;
+    toast(left ? `⚠ ${left} row${left === 1 ? '' : 's'} could not be deleted. Try again.` : `🗑 Deleted ${n ?? regs.length} student${(n ?? regs.length) === 1 ? '' : 's'} from the sheet.`);
+  };
+}
+
+/* ── 7 · CSV ── */
+function csv(){
+  const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? '"' + s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"' : s; };
+  const head = ['Register no', 'Name', 'Section', 'Topics done', 'Out of', 'Status', 'Current topic', 'Last active', ...READY.map(t => 'T' + t + ' %')];
+  const lines = [head, ...filtered().map(r => [r.reg, r.name, r.sec, r.done, NT, status(r)[1], r.cur, r.last, ...READY.map(t => r.pct[t - 1])])].map(l => l.map(q).join(','));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' }));
+  a.download = COURSE.code + '-progress-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+}
+gate();
+</script>
+</body>
+</html>

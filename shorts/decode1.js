@@ -1,4 +1,4 @@
-/* Real-life Decode 🤯 · topics 1–22 · how does the app you use every day do it? (format: js/shorts.js) */
+/* Real-life Decode 🤯 · topics 1–25 · how does the app you use every day do it? (format: js/shorts.js) */
 SHORTS.push(
   { id: 'decode-01', s: 'decode', ep: 1, topic: 1, title: 'How does the **genie app** guess you in 20 questions? 🧞',
     scenes: [
@@ -122,7 +122,66 @@ SHORTS.push(
         tg: 'Innoru line avg.plot, indha chart-a varaiyum. Table clean panni group panradhu dhaan real ML velai-la periya part.' },
     ] },
 
-  { id: 'decode-08', s: 'decode', ep: 8, topic: 8, title: 'How does the bank **approve your loan** in seconds? 🏦',
+  { id: 'decode-46', s: 'decode', ep: 46, topic: 8, title: 'How does the shopping app guess your **T-shirt size**? 👕',
+    scenes: [
+      { t: 'phone', dur: 5, title: 'How does the app know your **size**? 👕', from: 'Shopping app', msg: 'Find my size: 171 cm, 64 kg → size M fits you best', badge: '👕 3 nearest shoppers voted',
+        cap: 'Nobody wrote a size rule for you. The app looked for shoppers with a height and weight like yours, and checked which size they kept.',
+        tg: 'Unga-ku yaarum size rule ezhudhala. App unga maadhiri height, weight irukura shoppers-a theduchu, avanga endha size-a vechukittaanga nu paathuchu.' },
+      { t: 'table', dur: 9, title: 'Shoppers who **kept** their shirt', heads: ['Shopper', 'cm', 'kg', 'Kept', 'Distance'],
+        rows: [['A', '160', '52', 'S', '16.28'], ['B', '165', '58', 'M', '8.49'], ['C', '170', '62', 'M', '2.24'], ['D', '175', '70', 'L', '7.21'], ['E', '168', '66', 'M', '3.61'], ['F', '180', '78', 'L', '16.64']],
+        hl: [2, 3, 4], step: 0.45,
+        note: '3 nearest: C (M), E (M), D (L) → **M** wins 2 to 1',
+        cap: 'Each shopper is a point (height, weight) with a label: the size they kept. Distance to you, then a vote of the 3 nearest. That is kNN.',
+        tg: 'Ovvoru shopper-um oru point (height, weight), oru label-oda: avanga vechukitta size. Unga-kitta distance, appuram pakkathula irukura 3 per-oda vote. Adhu dhaan kNN.' },
+      { t: 'code', dur: 8, title: 'Size finder in **scikit-learn** 🐍',
+        code: 'from sklearn import neighbors\nX = [[160, 52], [165, 58], [170, 62],\n     [175, 70], [168, 66], [180, 78]]\ny = ["S", "M", "M", "L", "M", "L"]\nknn = neighbors.KNeighborsClassifier(3)\nknn.fit(X, y)\nprint(knn.predict([[171, 64]]))',
+        out: "['M']",
+        cap: 'fit just stores the shoppers; predict measures the distances and takes the vote. A real app does the same with lakhs of shoppers.',
+        tg: 'fit shoppers-a store mattum pannum; predict distances-a measure panni vote edukkum. Real app lakhs shoppers-oda idhaye pannum.' },
+      { t: 'vs', dur: 7, title: 'Size chart ❌ vs **shoppers like you** ✅', bad: ['Size chart', 'Chest 38–40 = M', 'Same for every brand'], good: ['Nearest shoppers', 'People like you kept M', 'Every return teaches it'],
+        cap: 'When a shopper sends back an L and keeps an M, that becomes one more labelled example. More examples, better guesses: no new rule needed.',
+        tg: 'Oru shopper L-a thirumbi anuppi M-a vechukittaa, adhu innoru labelled example aagudhu. Adhiga examples, nalla guess: pudhu rule thevai illa.' },
+    ] },
+  { id: 'decode-47', s: 'decode', ep: 47, topic: 9, title: 'X-ray AI says **"94% sensitivity"**: what is that? 🩻',
+    scenes: [
+      { t: 'phone', dur: 5, title: 'What does **94%** mean here? 🩻', from: 'Hospital AI', msg: 'Chest X-ray reader · sensitivity 94% · specificity 95%', badge: '🩻 tested on 1,000 hidden X-rays',
+        cap: 'Before a hospital trusts an AI, it is tested on X-rays it never saw while learning. The two numbers come from that test.',
+        tg: 'Hospital oru AI-a nambura munnaadi, adhu kathukkum podhu paakaadha X-rays-la test pannuvaanga. Indha rendu numbers-um andha test-la irundhu.' },
+      { t: 'table', dur: 9, title: 'The test on **1,000 hidden** X-rays', heads: ['', 'Has TB', 'No TB'],
+        rows: [['AI says TB', '94', '45'], ['AI says clear', '6', '855']], hl: [0], step: 0.6,
+        note: 'Sensitivity = 94 ÷ 100 = **94%** · Specificity = 855 ÷ 900 = **95%**',
+        cap: 'Sensitivity is the doctors\' word for recall: of the 100 people with TB, the AI caught 94. Specificity: of the 900 without TB, it cleared 855.',
+        tg: 'Sensitivity-na doctors solra recall: TB irukura 100 per-la AI 94 per-a pidichudhu. Specificity: TB illaadha 900 per-la 855 per-a clear pannudhu.' },
+      { t: 'code', dur: 8, title: 'Three scores from **four** counts 🐍',
+        code: 'tp, fn, fp, tn = 94, 6, 45, 855\nprint("sensitivity", tp / (tp + fn))\nprint("specificity", tn / (tn + fp))\nprint("precision", round(tp / (tp + fp), 2))',
+        out: 'sensitivity 0.94\nspecificity 0.95\nprecision 0.68',
+        cap: 'Surprise: of the 139 X-rays the AI marks TB, only 68% really are. TB is rare here (100 in 1,000), so a doctor still checks every alarm.',
+        tg: 'Surprise: AI TB-nu mark panna 139 X-rays-la 68% dhaan nijamaa TB. Inga TB rare (1,000-la 100), adhanaala ovvoru alarm-aiyum doctor check pannuvaaru.' },
+      { t: 'flow', dur: 7, title: 'Why the X-rays must be **hidden**', boxes: ['5,000 labelled X-rays', 'Learn from 4,000', 'Test **once** on 1,000 it never saw', 'Report sensitivity + specificity'],
+        cap: 'If the AI had seen the test X-rays while learning, 94% would be a memory score, not a skill score.',
+        tg: 'Test X-rays-a AI kathukkum podhe paathirundhaa, 94% oru memory score, skill score illa.' },
+    ] },
+  { id: 'decode-48', s: 'decode', ep: 48, topic: 10, title: 'How does the property app know the **fair rent**? 🏠',
+    scenes: [
+      { t: 'phone', dur: 5, title: 'Is this flat **over-priced**? 🏠', from: 'Property app', msg: '900 sq ft flat, ₹21,000 a month · Fair rent: ₹18,850', badge: '📈 one straight line',
+        cap: 'The app compares the asking rent with a line learnt from flats that are already rented in the same area.',
+        tg: 'App kekkura rent-a, adhe area-la already rent-ku pona flats-la irundhu kathukitta line-oda compare pannudhu.' },
+      { t: 'table', dur: 8, title: 'Flats already **rented** nearby', heads: ['Area (sq ft)', 'Rent (₹)'],
+        rows: [['400', '10,000'], ['600', '13,000'], ['800', '17,000'], ['1,000', '20,000'], ['1,200', '25,000']], step: 0.45,
+        note: 'Best line: rent = **1.85** × (area ÷ 100) + **2.2** thousand',
+        cap: 'Least squares picks the line with the smallest mean squared error: every ₹ of rent is "explained" by the area as well as one line can.',
+        tg: 'Least squares mean squared error romba kammiyaa irukura line-a edukkum: orey line evlo mudiyumo avlo rent-a area-vaala explain pannum.' },
+      { t: 'code', dur: 8, title: 'Fit the line, then **predict** 🐍',
+        code: 'import numpy as np\nx = np.array([4, 6, 8, 10, 12])     # 100 sq ft\ny = np.array([10, 13, 17, 20, 25])  # ₹1000\nw, b = np.polyfit(x, y, 1)\nprint(round(w, 2), round(b, 2))\nprint(round(w * 9 + b, 2))   # 900 sq ft',
+        out: '1.85 2.2\n18.85',
+        cap: 'polyfit with degree 1 finds the least-squares line. For 900 sq ft: 1.85 × 9 + 2.2 = 18.85, so ₹18,850 is the fair rent.',
+        tg: 'Degree 1 polyfit least-squares line-a kandupidikkum. 900 sq ft-ku: 1.85 × 9 + 2.2 = 18.85, adhanaala ₹18,850 fair rent.' },
+      { t: 'bars', dur: 6, title: '₹2,150 above the **line**', items: [['Fair rent (the line)', 0.754, '₹18,850', 'good'], ['Asking rent', 0.84, '₹21,000', 'bad']],
+        cap: 'The gap between the real value and the line is the residual. Here it is +₹2,150, so the app tags the flat "priced high".',
+        tg: 'Real value-kum line-kum naduvula irukura gap dhaan residual. Inga +₹2,150, adhanaala app flat-a "priced high"-nu tag pannum.' },
+    ] },
+
+  { id: 'decode-08', s: 'decode', ep: 8, topic: 11, title: 'How does the bank **approve your loan** in seconds? 🏦',
     scenes: [
       { t: 'phone', dur: 5, title: 'Loan approved in **10 seconds**? 🏦', from: 'Bank', msg: 'Your loan of ₹2,00,000 is approved ✅', badge: '🌳 decided by 2 questions',
         cap: 'Priya applied on her phone and got an answer in seconds. Behind it is a tree of yes/no questions.',
@@ -140,7 +199,7 @@ SHORTS.push(
         tg: 'Reject aanavangalukku exact-a yen nu solla mudiyum. Adhanaala explain pannanum-na tree use pannuvaanga.' },
     ] },
 
-  { id: 'decode-09', s: 'decode', ep: 9, topic: 9, title: 'Why do word-game pros open with **common letters**? 🟩',
+  { id: 'decode-09', s: 'decode', ep: 9, topic: 12, title: 'Why do word-game pros open with **common letters**? 🟩',
     scenes: [
       { t: 'ask', dur: 5, title: 'Why do word-game pros open with **common letters**? 🟩', emo: '🟩',
         cap: 'In a guess-the-word game, experts never start with rare letters like Q or Z. Information theory says why.',
@@ -156,7 +215,7 @@ SHORTS.push(
         tg: 'Decision tree ovvoru node-layum idhe dhaan kekkum: endha question-ku biggest information gain?' },
     ] },
 
-  { id: 'decode-10', s: 'decode', ep: 10, topic: 10, title: 'PT period today: **play outside**? A tree decides 🌳',
+  { id: 'decode-10', s: 'decode', ep: 10, topic: 13, title: 'PT period today: **play outside**? A tree decides 🌳',
     scenes: [
       { t: 'ask', dur: 4, title: 'PT period: play **outside** or not? 🌳', emo: '⚽',
         cap: 'The PT sir kept notes for 14 days: weather, humidity, wind, and whether they played. ID3 turns notes into a tree.',
@@ -174,7 +233,7 @@ SHORTS.push(
         tg: 'Start-la entropy 0.94 bits. ID3 pick panra ovvoru split-um adhai adhigamaa remove pannum.' },
     ] },
 
-  { id: 'decode-11', s: 'decode', ep: 11, topic: 11, title: 'Why does the mechanic check the **battery first**? 🏍️',
+  { id: 'decode-11', s: 'decode', ep: 11, topic: 14, title: 'Why does the mechanic check the **battery first**? 🏍️',
     scenes: [
       { t: 'ask', dur: 5, title: 'Bike won\'t start. Why check the **battery** first? 🏍️', emo: '🔧',
         cap: 'Many faults could stop a bike. A good mechanic tries the simplest explanation first. ID3 has the same habit.',
@@ -190,7 +249,7 @@ SHORTS.push(
         tg: 'Occam\'s razor: rendu explanation fit aanaa simple-a edunga. Pudhu cases-layum adhu nalla velai seyyum.' },
     ] },
 
-  { id: 'decode-12', s: 'decode', ep: 12, topic: 12, title: 'Why do selectors ignore **one lucky innings**? 🏏',
+  { id: 'decode-12', s: 'decode', ep: 12, topic: 15, title: 'Why do selectors ignore **one lucky innings**? 🏏',
     scenes: [
       { t: 'ask', dur: 5, title: 'Why ignore **one lucky** century? 🏏', emo: '🏏',
         cap: 'Arun scored 110 once and almost nothing else. Bala scores about 40 every match. Who should the selector pick?',
@@ -208,7 +267,7 @@ SHORTS.push(
         tg: 'Arun-oda middle score 4 dhaan. Lucky innings-a remove pannaa real pattern theriyum. Bala dhaan safe pick.' },
     ] },
 
-  { id: 'decode-13', s: 'decode', ep: 13, topic: 13, title: 'Why can\'t your **roll number** predict your result? 🤯',
+  { id: 'decode-13', s: 'decode', ep: 13, topic: 16, title: 'Why can\'t your **roll number** predict your result? 🤯',
     scenes: [
       { t: 'ask', dur: 5, title: 'Roll number splits the class **perfectly**… useless? 🤯', emo: '🎫',
         cap: '60 students, 30 passed. Each roll number belongs to one student, so it "predicts" every result. Yet it is useless.',
@@ -224,7 +283,7 @@ SHORTS.push(
         tg: 'C4.5 idhukkaaga dhaan gain ratio use pannudhu. Aadhaar, phone number maadhiri ID columns kizha poidum.' },
     ] },
 
-  { id: 'decode-14', s: 'decode', ep: 14, topic: 14, title: 'How does your bank pick its first **fraud** question? 💳',
+  { id: 'decode-14', s: 'decode', ep: 14, topic: 17, title: 'How does your bank pick its first **fraud** question? 💳',
     scenes: [
       { t: 'phone', dur: 5, title: 'Card blocked: **why** this payment? 💳', from: 'Bank', msg: 'We held a ₹72,000 payment. Reply YES if it was you.', badge: '🚨 Flagged: amount > ₹50,000',
         cap: 'A fraud model picked "amount above ₹50,000" as its first question. CART chose it with the Gini index.',
@@ -242,7 +301,7 @@ SHORTS.push(
         tg: 'Gini-ku log theva illa, so fast. CART yes/no questions mattum kettu, lowest Gini-a vechukkum.' },
     ] },
 
-  { id: 'decode-15', s: 'decode', ep: 15, topic: 15, title: 'How does the cricket app update the **run rate** every ball? 🔄',
+  { id: 'decode-15', s: 'decode', ep: 15, topic: 18, title: 'How does the cricket app update the **run rate** every ball? 🔄',
     scenes: [
       { t: 'ask', dur: 4, title: 'Run rate changes **every ball**. Recount all? 🔄', emo: '🏏',
         cap: 'After every ball the score app shows a new run rate. It does not re-add all the balls of the match.',
@@ -258,7 +317,7 @@ SHORTS.push(
         tg: 'Incremental trees ovvoru node-layum counts vechukkum. UPI maadhiri data niruthaama vandhaa, past-a thirumba padikkaadhu.' },
     ] },
 
-  { id: 'decode-16', s: 'decode', ep: 16, topic: 16, title: 'How does your fitness band know you\'re **asleep**? ⌚',
+  { id: 'decode-16', s: 'decode', ep: 16, topic: 19, title: 'How does your fitness band know you\'re **asleep**? ⌚',
     scenes: [
       { t: 'phone', dur: 5, title: 'How does the band know you **slept**? ⌚', from: 'Fitness band', msg: 'You slept 6 h 40 min last night 😴', badge: '🔍 sleep is hidden, movement is seen',
         cap: 'The band cannot see sleep. It only feels movement. It guesses the hidden state from what it sees.',
@@ -277,7 +336,7 @@ SHORTS.push(
         tg: 'Asleep 9 madangu adhigam. Speech apps, keyboards-um idhe model: words hidden, sounds theriyum.' },
     ] },
 
-  { id: 'decode-17', s: 'decode', ep: 17, topic: 17, title: 'Why did the bank **hold your payment**? A rule fired 📋',
+  { id: 'decode-17', s: 'decode', ep: 17, topic: 20, title: 'Why did the bank **hold your payment**? A rule fired 📋',
     scenes: [
       { t: 'phone', dur: 5, title: 'Payment on **hold**: which rule? 📋', from: 'Bank', msg: '₹62,000 payment in Delhi on hold. Was this you?', badge: '📋 IF big amount AND new city',
         cap: 'The bank learnt IF-THEN rules from old frauds. This payment matched one: big amount and a new city.',
@@ -293,7 +352,7 @@ SHORTS.push(
         tg: 'Rule induction data-la irundhu indha maadhiri rules kathukkum, chinna lucky rules ematthaama score pannum.' },
     ] },
 
-  { id: 'decode-18', s: 'decode', ep: 18, topic: 18, title: 'Amma\'s **one rule** for rain: how good is it? ☁️',
+  { id: 'decode-18', s: 'decode', ep: 18, topic: 21, title: 'Amma\'s **one rule** for rain: how good is it? ☁️',
     scenes: [
       { t: 'ask', dur: 5, title: 'Amma: "**Dark clouds** → take the umbrella" ☁️', emo: '☂️',
         cap: 'Amma uses just one clue to predict rain. Is one rule enough? OneR is the ML version of exactly this.',
@@ -309,7 +368,7 @@ SHORTS.push(
         tg: 'Eppovum OneR first try pannunga. Periya model oru simple rule-a konjam dhaan beat pannaa, simple rule-e better.' },
     ] },
 
-  { id: 'decode-19', s: 'decode', ep: 19, topic: 19, title: 'How does your phone block **harmful apps** rule by rule? 🛡️',
+  { id: 'decode-19', s: 'decode', ep: 19, topic: 22, title: 'How does your phone block **harmful apps** rule by rule? 🛡️',
     scenes: [
       { t: 'phone', dur: 5, title: 'Harmful app **blocked**: how? 🛡️', from: 'Phone security', msg: '"Free Recharge.apk" blocked: harmful app', badge: '📋 matched rule 1 of 3', bad: true,
         cap: 'The scanner has a short list of rules. Each rule was learnt to catch a group of bad apps the others missed.',
@@ -325,7 +384,7 @@ SHORTS.push(
         tg: 'Ovvoru loop-um oru rule kathu pile-a kuraikkum. CN2, RIPPER idhe maadhiri rule lists build pannum.' },
     ] },
 
-  { id: 'decode-20', s: 'decode', ep: 20, topic: 20, title: 'How does the shopping app say **"bought together"**? 🛒',
+  { id: 'decode-20', s: 'decode', ep: 20, topic: 23, title: 'How does the shopping app say **"bought together"**? 🛒',
     scenes: [
       { t: 'phone', dur: 5, title: '"Frequently bought **together**" 🛒', from: 'Shopping app', msg: 'Frequently bought together: 🥔 Chips + 🥤 Cola', badge: '🛒 lift = 2.4',
         cap: 'Add chips and the app suggests cola. It found this pair by counting old orders, with three numbers.',
@@ -343,7 +402,7 @@ SHORTS.push(
         tg: 'Lift 1-ku mela na real link, app pair-a kaattum. 1-ku pakkam na chance dhaan.' },
     ] },
 
-  { id: 'decode-21', s: 'decode', ep: 21, topic: 21, title: 'How does a store find combos without checking **crores**? ✂️',
+  { id: 'decode-21', s: 'decode', ep: 21, topic: 24, title: 'How does a store find combos without checking **crores**? ✂️',
     scenes: [
       { t: 'ask', dur: 5, title: '1,000 items. Check **every** combo? ✂️', emo: '🏪',
         cap: 'A supermarket sells 1,000 items. Counting every pair and triple in lakhs of bills would take forever.',
@@ -359,7 +418,7 @@ SHORTS.push(
         tg: '4,99,500 badhil 780 pairs, ovvoru level-layum saving koodum. Adhanaala dhaan Apriori mudiyudhu.' },
     ] },
 
-  { id: 'decode-22', s: 'decode', ep: 22, topic: 22, title: 'How does the app count **mutual friends**? 🤝',
+  { id: 'decode-22', s: 'decode', ep: 22, topic: 25, title: 'How does the app count **mutual friends**? 🤝',
     scenes: [
       { t: 'phone', dur: 5, title: 'How does it count **mutual friends**? 🤝', from: 'Social app', msg: 'Priya · 2 mutual friends: Anu, Bala', badge: '🤝 two lists, one ∩',
         cap: 'The app does not scan every user. It takes your friend list and Priya\'s list and keeps the common names.',

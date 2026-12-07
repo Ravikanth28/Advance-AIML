@@ -296,7 +296,7 @@ df = pd.read_csv(io.StringIO(csv))    # io.StringIO text-a file maadhiri nadakka
     <table class="t"><tr><th>Table</th><th>counts</th><th>p<sub>i</sub></th><th>Entropy</th><th>Gini</th></tr>
       <tr><td>Placement (Placed)</td><td>Yes 6, No 4</td><td>0.6, 0.4</td><td>0.971</td><td>0.480</td></tr>
       <tr><td>Play Tennis (Play)</td><td>Yes 9, No 5</td><td>0.643, 0.357</td><td>0.940</td><td>0.459</td></tr></table>
-    <div class="remember"><b>value_counts sorts by count</b> (largest first), not alphabetically. <code>normalize=True</code> gives the class proportions directly: these are exactly the p<sub>i</sub> that entropy (Topic 9) and the Gini index (Topic 14) start from. Two lines of pandas = the first line of every decision-tree calculation.</div>`,
+    <div class="remember"><b>value_counts sorts by count</b> (largest first), not alphabetically. <code>normalize=True</code> gives the class proportions directly: these are exactly the p<sub>i</sub> that entropy (Topic 12) and the Gini index (Topic 17) start from. Two lines of pandas = the first line of every decision-tree calculation.</div>`,
     tb: `
     <div class="pickrow" style="align-items:flex-start">
       <div><b>df["Placed"].value_counts()</b><table class="t"><tr><th>Placed</th><th>count</th></tr><tr><td>Yes</td><td>6</td></tr><tr><td>No</td><td>4</td></tr></table>
@@ -306,7 +306,7 @@ df = pd.read_csv(io.StringIO(csv))    # io.StringIO text-a file maadhiri nadakka
     <table class="t"><tr><th>Table</th><th>counts</th><th>p<sub>i</sub></th><th>Entropy</th><th>Gini</th></tr>
       <tr><td>Placement (Placed)</td><td>Yes 6, No 4</td><td>0.6, 0.4</td><td>0.971</td><td>0.480</td></tr>
       <tr><td>Play Tennis (Play)</td><td>Yes 9, No 5</td><td>0.643, 0.357</td><td>0.940</td><td>0.459</td></tr></table>
-    <div class="remember"><b>value_counts count-aal sort pannum</b> (periyadhu modhalla), alphabet order illa. <code>normalize=True</code> class proportions-a nera kudukkum: idhu dhaan entropy (Topic 9), Gini index (Topic 14) start pannura p<sub>i</sub>. Rendu pandas lines = ovvoru decision-tree calculation-oda first line.</div>`,
+    <div class="remember"><b>value_counts count-aal sort pannum</b> (periyadhu modhalla), alphabet order illa. <code>normalize=True</code> class proportions-a nera kudukkum: idhu dhaan entropy (Topic 12), Gini index (Topic 17) start pannura p<sub>i</sub>. Rendu pandas lines = ovvoru decision-tree calculation-oda first line.</div>`,
     help: { say: 'value_counts counts how often each value appears. Dividing by the number of rows (normalize=True) gives proportions, and proportions feed straight into entropy and Gini.',
       words: [['n_i', L2s('number of rows of class i', 'class i rows ennikkai')], ['p_i', L2s('share of class i, between 0 and 1', 'class i share, 0-kkum 1-kkum naduvula')], ['normalize=True', L2s('divide the counts by n', 'counts-a n-aal divide')]],
       formula: [[R`p_i = \frac{n_i}{n},\qquad \sum_i p_i = 1`, L2s('proportions add up to 1', 'proportions add panna 1')]],
@@ -507,7 +507,7 @@ plt.show()</pre>
       <tr><td>7 one subset</td><td><code>play[play["Outlook"] == "Sunny"]</code></td><td>5 rows: D1, D2, D8, D9, D11</td></tr>
       <tr><td>8 encode</td><td><code>pd.get_dummies(play.drop(columns="Play"), dtype=int)</code></td><td>X (14, 10)</td></tr>
       <tr><td>9 target</td><td><code>play["Play"]</code></td><td>y (14,)</td></tr></table></div></div>
-    <div class="remember"><b>This is the whole input of Unit I:</b> step 4 is H(S) of Topic 9, step 5 gives the groups for Gain(S, Outlook), step 7 is S<sub>Sunny</sub> for the next level of ID3, steps 8 and 9 are what scikit-learn's DecisionTreeClassifier needs.</div>`,
+    <div class="remember"><b>This is the whole input of Unit I:</b> step 4 is H(S) of Topic 12, step 5 gives the groups for Gain(S, Outlook), step 7 is S<sub>Sunny</sub> for the next level of ID3, steps 8 and 9 are what scikit-learn's DecisionTreeClassifier needs.</div>`,
     tb: `
     <div class="pickrow" style="align-items:flex-start"><div>${ptTable()}</div>
     <div><table class="t"><tr><th>Step</th><th>pandas</th><th>Result</th></tr>
@@ -520,7 +520,7 @@ plt.show()</pre>
       <tr><td>7 oru subset</td><td><code>play[play["Outlook"] == "Sunny"]</code></td><td>5 rows: D1, D2, D8, D9, D11</td></tr>
       <tr><td>8 encode</td><td><code>pd.get_dummies(play.drop(columns="Play"), dtype=int)</code></td><td>X (14, 10)</td></tr>
       <tr><td>9 target</td><td><code>play["Play"]</code></td><td>y (14,)</td></tr></table></div></div>
-    <div class="remember"><b>Idhu dhaan Unit I-oda mottha input:</b> step 4 = Topic 9-oda H(S), step 5 Gain(S, Outlook)-ku groups kudukkum, step 7 = ID3 adutha level-ku S<sub>Sunny</sub>, steps 8, 9 scikit-learn DecisionTreeClassifier-ku venum.</div>`,
+    <div class="remember"><b>Idhu dhaan Unit I-oda mottha input:</b> step 4 = Topic 12-oda H(S), step 5 Gain(S, Outlook)-ku groups kudukkum, step 7 = ID3 adutha level-ku S<sub>Sunny</sub>, steps 8, 9 scikit-learn DecisionTreeClassifier-ku venum.</div>`,
     help: { say: 'Nine short pandas lines take the Play Tennis table from raw text to everything a decision tree needs: class proportions, entropy, branch tables, subsets and the encoded X, y.',
       formula: [[R`H(S) = -\sum_i p_i \log_2 p_i`, L2s('entropy from the proportions', 'proportions-la irundhu entropy')]],
       steps: [['Class counts and proportions.', R`9, 5 \Rightarrow 0.643,\ 0.357`], ['Entropy.', R`0.643(0.637) + 0.357(1.485) = 0.410 + 0.530 = 0.940`], ['Outlook crosstab rows [No, Yes].', R`[0, 4],\ [2, 3],\ [3, 2]`], ['Humidity crosstab rows [No, Yes].', R`\text{High } [4, 3],\ \text{Normal } [1, 6]`], ['One-hot width.', R`3 + 3 + 2 + 2 = 10`]],
@@ -613,11 +613,11 @@ const MATHLAB = [
   { t: 'groupby / crosstab builder', tag: 'Counting for trees',
     intro: { word: 'Crosstab (attribute × class counts)', plain: 'Pick a column. Every value of that column becomes a row of the table, and we count how many examples of each class fall in it. That is one branch per row, ready for entropy.',
       maths: `Cell ${T(R`n_{v,c}`)}; row size ${T(R`|S_v| = \sum_c n_{v,c}`)}; row proportions ${T(R`p_{c|v} = n_{v,c}/|S_v|`)}; row entropy ${T(R`H(S_v)`)}; weighted entropy ${T(R`\sum_v \frac{|S_v|}{|S|}H(S_v)`)}.`,
-      ml: 'This table is all a decision tree needs to score an attribute: Topic 9 (gain), Topic 13 (gain ratio) and Topic 14 (Gini) all start from it.',
+      ml: 'This table is all a decision tree needs to score an attribute: Topic 12 (gain), Topic 16 (gain ratio) and Topic 17 (Gini) all start from it.',
       eg: 'Outlook: Overcast [0, 4] (pure), Rain [2, 3], Sunny [3, 2]; weighted entropy 0.694, gain 0.247.',
       tg: { plain: 'Oru column choose pannunga. Andha column-oda ovvoru value-um table-la oru row aagum, adhula ovvoru class-layum evlo examples nu ennrom. Ovvoru row-um oru branch, entropy-ku ready.',
         maths: `Cell ${T(R`n_{v,c}`)}; row size ${T(R`|S_v|`)} = row cells sum; row proportions = cell ÷ row size; row entropy ${T(R`H(S_v)`)}; weighted entropy = rows entropy-a size-aal weight panni add.`,
-        ml: 'Oru attribute-a score panna decision tree-ku indha table mattum podhum: Topic 9 (gain), Topic 13 (gain ratio), Topic 14 (Gini) ellam idhula start aagum.',
+        ml: 'Oru attribute-a score panna decision tree-ku indha table mattum podhum: Topic 12 (gain), Topic 16 (gain ratio), Topic 17 (Gini) ellam idhula start aagum.',
         eg: 'Outlook: Overcast [0, 4] (pure), Rain [2, 3], Sunny [3, 2]; weighted entropy 0.694, gain 0.247.' } },
     say: 'Choose a table and a column. You see the crosstab exactly as pandas prints it (columns No, Yes), every row\'s proportions, entropy and Gini, the weighted entropy and the gain, and (for the register) the groupby mean CGPA of each group.',
     say_tg: 'Oru table-um oru column-um choose pannunga. pandas print pannura maadhiriye crosstab (columns No, Yes), ovvoru row proportions, entropy, Gini, weighted entropy, gain, (register-ku) ovvoru group-oda groupby mean CGPA — ellam theriyum.',
@@ -1157,7 +1157,7 @@ print(count_at_least(place, "CGPA", 7.5))
 print(names_at_least(place, "CGPA", 8.5))`,
     tg: { story: 'HOD ovvoru thadavaiyum vera column, vera number-oda "kammiyaa … irukura students evlo?" nu kettukitte irukaanga.', task: '<code>count_at_least(df, col, cut)</code> (<code>df[col] >= cut</code> irukura rows ennikkai), <code>names_at_least(df, col, cut)</code> (avanga names list-aa, table order-la) — rendaiyum complete pannunga. Register <code>place</code> load aagi irukku.', plan: 'mask = df[col] >= cut → count-ku mask.sum() → names-ku df[mask]["Name"]-a list aakkunga.', hint: 'mask = df[col] >= cut; return int(mask.sum()) — True = 1. Names-ku: list(df[mask]["Name"]).' } },
 
-  { label: 'Challenge', title: 'Class proportions and entropy with value_counts', story: 'Topic 9 needs the entropy of the class column of many tables. Two pandas lines can give it for any table.',
+  { label: 'Challenge', title: 'Class proportions and entropy with value_counts', story: 'Topic 12 needs the entropy of the class column of many tables. Two pandas lines can give it for any table.',
     task: 'Complete <code>proportions(col)</code> (a dict value → share, from <code>value_counts(normalize=True)</code>) and <code>entropy(col)</code> (−Σ p log₂ p, in bits). <code>col</code> is a pandas Series. The checks use other columns too.',
     starter: `import math
 import pandas as pd
@@ -1192,7 +1192,7 @@ play = pd.Series(["No", "No", "Yes", "Yes", "Yes", "No", "Yes",
                   "No", "Yes", "Yes", "Yes", "Yes", "Yes", "No"])
 print(proportions(play))
 print(round(entropy(play), 4))`,
-    tg: { story: 'Topic 9-ku pala tables-oda class column entropy venum. Rendu pandas lines endha table-kkum adha kudukkum.', task: '<code>proportions(col)</code> (<code>value_counts(normalize=True)</code>-la irundhu value → share dict), <code>entropy(col)</code> (−Σ p log₂ p, bits-la) — rendaiyum complete pannunga. <code>col</code> oru pandas Series. Checks vera columns-um use pannum.', plan: 'value_counts(normalize=True) → to_dict() → entropy-ku proportions mela loop, e = e − p·log₂ p.', hint: 'p = col.value_counts(normalize=True); return p.to_dict(). Entropy: p mela loop panni p * math.log2(p)-a kazhiyunga.' } },
+    tg: { story: 'Topic 12-ku pala tables-oda class column entropy venum. Rendu pandas lines endha table-kkum adha kudukkum.', task: '<code>proportions(col)</code> (<code>value_counts(normalize=True)</code>-la irundhu value → share dict), <code>entropy(col)</code> (−Σ p log₂ p, bits-la) — rendaiyum complete pannunga. <code>col</code> oru pandas Series. Checks vera columns-um use pannum.', plan: 'value_counts(normalize=True) → to_dict() → entropy-ku proportions mela loop, e = e − p·log₂ p.', hint: 'p = col.value_counts(normalize=True); return p.to_dict(). Entropy: p mela loop panni p * math.log2(p)-a kazhiyunga.' } },
 
   { label: 'Challenge', title: 'The branch table of a decision tree', story: 'For every attribute, a decision tree needs to know how many Yes and No examples fall under each value. That is a crosstab.',
     task: 'Complete <code>branch_table(df, attr)</code> so it returns a dict <b>value → [number of Yes, number of No]</b> for the column <code>attr</code> against the class column <b>Play</b>. Use <code>pd.crosstab</code> (or groupby). A value that never has one of the classes must still get a 0.',
@@ -1312,6 +1312,48 @@ ax[1].set_ylabel("Backlogs")
 ax[1].legend(title="Placed")
 plt.show()`,
     tg: { story: 'Topic-a ondraa serthu Mrs. Kavitha ovvoru varushamum HOD-ku anuppura report pannunga: register load, count, shares, group means, class column entropy, X, y encode, rendu mukkiyamaana plots.', task: '<code>report(df)</code>-a complete pannunga: <b>n</b> (rows), <b>share</b> (placed proportion), <b>mean_yes</b> / <b>mean_no</b> (ovvoru group mean CGPA), <b>entropy</b> (Placed column, bits), <b>x_shape</b> (X shape: CGPA, Backlogs, Internship 0/1-aa, one-hot Dept columns) keys irukura dict return pannanum. Appuram program report print panni, bar chart, scatter varaiyum. Checks 4-student table-um try pannum.', plan: '(1) value_counts(normalize=True) → share, entropy. (2) groupby("Placed")["CGPA"].mean() → rendu means (.get use pannunga). (3) map + get_dummies + concat → X.shape. (4) dict return. (5) bar + scatter + plt.show().', hint: 'p = df["Placed"].value_counts(normalize=True); share = float(p.get("Yes", 0)); m = groupby mean; entropy = float(-(p * np.log2(p)).sum()); X = pd.concat([CGPA, Backlogs, Internship map, get_dummies(Dept, dtype=int)], axis=1).' } },
+
+  /* 🐞 Bug hunt: always the LAST task (saved progress is kept by position) */
+  { label: 'Bug hunt', title: 'Section averages that are too low',
+    story: 'The exam cell sends the Maths marks of sections A and B. Bala, Gokul and Hari were absent, so their marks are blank (NaN). Mrs. Kavitha wants the average mark of the students who wrote the exam, for each section. Section A has three marks, 78, 91 and 65, so its average must be 78.0; section B must be 76.0. Run the code: section B comes out as 38.0, lower than every mark that was written in it.',
+    task: 'Make <code>section_means(df)</code> correct: it returns a dict section → average Maths mark of the students who wrote the exam. Change only the line that is wrong.',
+    starter: `import pandas as pd
+
+def section_means(df):
+    df = df.fillna(0)
+    m = df.groupby("Section")["Maths"].mean()
+    return m.to_dict()
+
+marks = pd.DataFrame({
+    "Name": ["Asha", "Bala", "Charu", "Dinesh",
+             "Ezhil", "Farah", "Gokul", "Hari"],
+    "Section": ["A", "A", "A", "A", "B", "B", "B", "B"],
+    "Maths": [78, None, 91, 65, 82, 70, None, None]})
+for s, avg in section_means(marks).items():
+    print("Section", s, "average:", round(avg, 2))`, input: '',
+    tests: [['the register: section A 78.0, section B 76.0', "(lambda r: isinstance(r, dict) and abs(r.get('A', -1) - 78) < 1e-9 and abs(r.get('B', -1) - 76) < 1e-9)(section_means(marks))"],
+      ['other numbers: X [50, blank, 70] → 60.0, Y [90, blank] → 90.0', "(lambda r: isinstance(r, dict) and abs(r.get('X', -1) - 60) < 1e-9 and abs(r.get('Y', -1) - 90) < 1e-9)(section_means(pd.DataFrame({'Section': ['X', 'X', 'X', 'Y', 'Y'], 'Maths': [50, None, 70, 90, None]})))"],
+      ['an absent student never changes the average', "(lambda a, b: isinstance(a, dict) and isinstance(b, dict) and abs(a.get('P', -1) - b.get('P', -2)) < 1e-9)(section_means(pd.DataFrame({'Section': ['P', 'P'], 'Maths': [60, 80]})), section_means(pd.DataFrame({'Section': ['P', 'P', 'P'], 'Maths': [60, 80, None]})))"]],
+    hint: 'Who should count in a section average? Only the students who wrote the exam. <code>mean()</code> skips NaN by itself, so do not turn the blanks into 0: remove <code>df = df.fillna(0)</code>.',
+    sol: `import pandas as pd
+
+def section_means(df):
+    m = df.groupby("Section")["Maths"].mean()     # skips NaN
+    return m.to_dict()
+
+marks = pd.DataFrame({
+    "Name": ["Asha", "Bala", "Charu", "Dinesh",
+             "Ezhil", "Farah", "Gokul", "Hari"],
+    "Section": ["A", "A", "A", "A", "B", "B", "B", "B"],
+    "Maths": [78, None, 91, 65, 82, 70, None, None]})
+for s, avg in section_means(marks).items():
+    print("Section", s, "average:", round(avg, 2))`,
+    why: 'The line <code>df = df.fillna(0)</code> turned the 3 absent students into students who wrote the exam and scored <b>0</b>. Section B then had 4 marks (82, 70, 0, 0) instead of 2, and its average fell from 76.0 to 38.0. The pandas <code>mean()</code> already <b>skips NaN</b>, so these blanks needed no filling. In ML, a blank filled with 0 becomes a fake value that the model learns from, as if some students really scored 0. <b>Rule:</b> a missing value is not a zero. First decide what a blank means (absent, not entered yet, or a real 0), then drop it, fill it with the mean or median, or keep it as NaN.',
+    tg: { story: 'Exam cell sections A, B-oda Maths marks anuppudhu. Bala, Gokul, Hari exam-ku varala, so avanga marks blank (NaN). Mrs. Kavitha-ku ovvoru section-layum exam ezhudhuna students-oda average mark venum. Section A-la 78, 91, 65 nu moonu marks, so average 78.0 varanum; section B 76.0 varanum. Code-a run pannunga: section B average 38.0 nu varudhu, adhula ezhudhuna ella marks-a vida-um kammi.',
+      task: '<code>section_means(df)</code>-a sariyaakkunga: section → exam ezhudhuna students-oda average Maths mark dict return pannanum. Thappaana line-a mattum maathunga.',
+      plan: 'Run pannunga → section B 38.0, aana adhula marks 82, 70 nu paarunga → groupby-ku munnaadi blank marks-ku enna aagudhu nu paarunga → andha line-a sari pannunga (illa eduthudunga).',
+      hint: 'Section average-la yaaru count aaganum? Exam ezhudhunavanga mattum dhaan. <code>mean()</code> NaN-a thaane skip pannum, so blanks-a 0 aakkaadheenga: <code>df = df.fillna(0)</code>-a eduthudunga.',
+      why: '<code>df = df.fillna(0)</code> line varaadha 3 students-a exam ezhudhi <b>0</b> vaangunavanga-aa maathiduchu. Section B-la 2 marks-ku badhila 4 marks (82, 70, 0, 0) aachu, average 76.0-la irundhu 38.0-ku vizhundhuchu. pandas <code>mean()</code> already <b>NaN-a skip</b> pannum, so indha blanks-a fill panna theva-ye illa. ML-la 0-aal fill panna blank oru fake value aagum, model adhula irundhu kathukkum, sila students nijamaave 0 vaangunaanga nu. <b>Rule:</b> missing value zero illa. Modhalla blank-ku enna artham nu mudivu pannunga (varala, innum enter aagala, illa nijamaana 0), appuram drop pannunga, mean illa median-aal fill pannunga, illa NaN-aave vechukonga.' } },
 ];
 
 /* ---------- mistakes this topic's tasks often have ---------- */
@@ -1418,7 +1460,7 @@ const EXAM = {
         <li><b>Entropy and Gini</b> <span class="mk">3 marks</span> H = 0.6429(0.6374) + 0.3571(1.4854) = 0.4098 + 0.5305 = 0.9403; Gini = 1 − (0.4133 + 0.1276) = 0.4592.</li>
         <li><b>crosstab</b> <span class="mk">3 marks</span> <code>pd.crosstab(play["Outlook"], play["Play"])</code> (No, Yes): Overcast [0, 4], Rain [2, 3], Sunny [3, 2]; row sums 4, 5, 5; column sums 5, 9.</li>
         <li><b>Branch entropies</b> <span class="mk">3 marks</span> H(Overcast) = 0 (pure), H(Rain) = H(Sunny) = 0.971; weighted 5/14(0.971) × 2 = 0.6935; gain 0.9403 − 0.6935 = 0.2467.</li>
-        <li><b>Link</b> <span class="mk">1 mark</span> these are exactly the numbers ID3 / CART compute at the root (Topics 9, 10, 14).</li></ol>`,
+        <li><b>Link</b> <span class="mk">1 mark</span> these are exactly the numbers ID3 / CART compute at the root (Topics 12, 13, 17).</li></ol>`,
       tg: { q: 'Play Tennis-la value_counts, crosstab decision tree-ku venum quantities-a epdi kudukkudhu; proportions, entropy, Gini, Outlook crosstab, branch entropies.', a: 'Plan: counts → proportions → H 0.940, Gini 0.459 → crosstab table → branch H 0, 0.971, 0.971 → weighted 0.694, gain 0.247 → Unit I link.' } },
     { q: 'Discuss the handling of missing values in pandas. For the marks table (Asha 78/85, Bala NaN/64, Charu 91/NaN, Dinesh 45/70, Ezhil 82/88) show isna, dropna and fillna with the mean, add a Total column and sort.', marks: 13, co: '—', k: 'K3',
       a: `<ol><li><b>Detect</b> <span class="mk">2 marks</span> <code>marks.isna().sum()</code> → Maths 1, Python 1; NaN = missing.</li>
@@ -1537,7 +1579,7 @@ const ANIMS = {
     frames.push({ pic: pic(cnt, null, undefined, true), upto: 4, on: [2, 3], vars: [lv('|S_Overcast|, |S_Rain|, |S_Sunny|', L2s('branch sizes', 'branch sizes'), '4, 5, 5', L2s('row sums', 'row sums'), true), lv('n_No, n_Yes', L2s('class counts', 'class counts'), '5, 9', L2s('column sums = value_counts()', 'column sums = value_counts()'), true)],
       cap: ['All 14 days are counted. Row sums are the branch sizes (4, 5, 5); column sums are the class counts (5 No, 9 Yes), the same as <code>value_counts()</code>.', '14 days-um enniyaachu. Row sums = branch sizes (4, 5, 5); column sums = class counts (5 No, 9 Yes), <code>value_counts()</code> maadhiriye.'] });
     frames.push({ pic: pic(cnt, [2, 0], undefined, true), upto: 5, on: 4, vars: [lv('Sunny', L2s('one branch', 'oru branch'), '[3 No, 2 Yes]', L2s('row of the crosstab', 'crosstab row')), lv('p', L2s('row proportions (normalize="index")', 'row proportions (normalize="index")'), '0.6, 0.4', '3/5, 2/5'), lv('H(Sunny)', L2s('entropy of the branch', 'branch entropy'), '0.971', '0.4422 + 0.5288', true), lv('H(Overcast)', L2s('a pure row', 'pure row'), '0', '[0, 4]')],
-      cap: ['Each row is a branch of a decision tree with its class counts. Sunny [3, 2] → proportions 0.6, 0.4 → entropy <b>0.971</b>; Overcast [0, 4] is pure → <b>0</b>. This table is the input of Topic 9.', 'Ovvoru row-um decision tree-oda oru branch, adhoda class counts-oda. Sunny [3, 2] → 0.6, 0.4 → entropy <b>0.971</b>; Overcast [0, 4] pure → <b>0</b>. Indha table dhaan Topic 9-oda input.'] });
+      cap: ['Each row is a branch of a decision tree with its class counts. Sunny [3, 2] → proportions 0.6, 0.4 → entropy <b>0.971</b>; Overcast [0, 4] is pure → <b>0</b>. This table is the input of Topic 12.', 'Ovvoru row-um decision tree-oda oru branch, adhoda class counts-oda. Sunny [3, 2] → 0.6, 0.4 → entropy <b>0.971</b>; Overcast [0, 4] pure → <b>0</b>. Indha table dhaan Topic 12-oda input.'] });
     return MK.linked(el, frames.map(f => Object.assign({ lines }, f)), { title: L2s('The working', 'Working'), speed: 1600 });
   },
 

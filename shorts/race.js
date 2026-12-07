@@ -1,6 +1,6 @@
 /* ML Race 🏁 · same data, several methods side by side, a live counter, then the winner (format: js/shorts.js) */
 SHORTS.push(
-  { id: 'race-01', s: 'race', ep: 1, topic: 37, title: 'Learning rate race: η = 0.05, 0.5, 1.8, 2.2 🏁',
+  { id: 'race-01', s: 'race', ep: 1, topic: 40, title: 'Learning rate race: η = 0.05, 0.5, 1.8, 2.2 🏁',
     scenes: [
       { t: 'ask', dur: 4, title: 'Same mistake, **4 learning rates** 🏁', emo: '🥛',
         cap: 'Selvi orders 20 L of milk but needs 24 L. Each day she fixes the order by η × the error. Which η gets to 24 first?',
@@ -59,7 +59,7 @@ SHORTS.push(
         cap: 'Every ML model learns with this same step. The derivative gives the direction, the learning rate the size.',
         tg: 'Ella ML model-um idhe step-la dhaan kathukkum. Derivative direction kudukkum, learning rate size kudukkum.' },
     ] },
-  { id: 'race-04', s: 'race', ep: 4, topic: 23, title: 'How many positive tests until you are sure? 🧪🏁',
+  { id: 'race-04', s: 'race', ep: 4, topic: 26, title: 'How many positive tests until you are sure? 🧪🏁',
     scenes: [
       { t: 'ask', dur: 4, title: 'Test positive **again and again** 🧪', emo: '🩺',
         cap: 'A test is 95% right both ways. Three patients start with different chances. Each new positive test updates the chance.',
@@ -78,7 +78,7 @@ SHORTS.push(
         cap: 'Each answer becomes the prior for the next test. That is how spam filters and doctors update beliefs.',
         tg: 'Ovvoru answer-um adutha test-ku prior aagum. Spam filter-um doctor-um belief-a ippadi dhaan update panraanga.' },
     ] },
-  { id: 'race-05', s: 'race', ep: 5, topic: 25, title: 'Does a bigger crowd always win? 🗳️🏁',
+  { id: 'race-05', s: 'race', ep: 5, topic: 28, title: 'Does a bigger crowd always win? 🗳️🏁',
     scenes: [
       { t: 'ask', dur: 4, title: 'More voters = **better answer**? 🗳️', emo: '👥',
         cap: 'Each voter is right with chance p, independently. Add voters, take the majority. Who reaches 90% first?',
@@ -98,7 +98,7 @@ SHORTS.push(
         cap: 'Ensembles work only if each model beats a coin toss and the models make different mistakes.',
         tg: 'Ovvoru model-um coin toss-a vida better-a irundhu, vera vera mistakes pannaa dhaan ensemble work aagum.' },
     ] },
-  { id: 'race-06', s: 'race', ep: 6, topic: 27, title: 'Why Random Forest picks random features 🌲🏁',
+  { id: 'race-06', s: 'race', ep: 6, topic: 30, title: 'Why Random Forest picks random features 🌲🏁',
     scenes: [
       { t: 'ask', dur: 4, title: 'Average more trees, error **falls**… always? 🌲', emo: '🌳',
         cap: 'Each tree alone has error variance 1. We average B trees. ρ = how alike the trees are (correlation).',
@@ -118,7 +118,7 @@ SHORTS.push(
         cap: 'Random Forest lowers ρ on purpose. Lower correlation means averaging removes more of the error.',
         tg: 'Random Forest vendumne ρ-a kammi pannum. Correlation kammi aana averaging neraya error-a thookum.' },
     ] },
-  { id: 'race-07', s: 'race', ep: 7, topic: 28, title: 'AdaBoost: how weak can a stump be? 🌱🏁',
+  { id: 'race-07', s: 'race', ep: 7, topic: 31, title: 'AdaBoost: how weak can a stump be? 🌱🏁',
     scenes: [
       { t: 'ask', dur: 4, title: 'Stack weak stumps, error **drops** 🌱', emo: '🪵',
         cap: 'Each round adds a stump with weighted error ε. Training error stays below the bound Π 2√(ε(1 − ε)).',
@@ -138,7 +138,7 @@ SHORTS.push(
         cap: 'Boosting turns many weak learners into a strong one, as long as each is a little better than guessing.',
         tg: 'Ovvoru learner-um guess-a vida konjam better-a irundhaa, boosting neraya weak learners-a oru strong learner aakkum.' },
     ] },
-  { id: 'race-08', s: 'race', ep: 8, topic: 35, title: 'Perceptron race: AND, OR, NAND… XOR? 🧠🏁',
+  { id: 'race-08', s: 'race', ep: 8, topic: 38, title: 'Perceptron race: AND, OR, NAND… XOR? 🧠🏁',
     scenes: [
       { t: 'ask', dur: 4, title: 'Teach 4 logic gates to **one perceptron** 🧠', emo: '💡',
         cap: 'Weights start at 0, η = 1. We count the mistakes in each epoch. Zero mistakes = learnt.',
@@ -158,7 +158,7 @@ SHORTS.push(
         cap: 'The perceptron convergence theorem only promises an answer when the data is linearly separable.',
         tg: 'Data linearly separable-a irundhaa mattum dhaan perceptron convergence theorem answer promise pannum.' },
     ] },
-  { id: 'race-09', s: 'race', ep: 9, topic: 41, title: 'MSE vs cross-entropy: who escapes a big mistake? 🏁',
+  { id: 'race-09', s: 'race', ep: 9, topic: 44, title: 'MSE vs cross-entropy: who escapes a big mistake? 🏁',
     scenes: [
       { t: 'ask', dur: 4, title: 'Very **wrong** and very **sure** 😬', emo: '🙈',
         cap: 'One sigmoid neuron says 0.018 when the answer is 1. Which loss pulls it out of the mistake faster?',
@@ -177,7 +177,7 @@ SHORTS.push(
         cap: 'Use cross-entropy with sigmoid or softmax outputs for classification. MSE suits regression.',
         tg: 'Classification-ku sigmoid / softmax output-oda cross-entropy use pannunga. MSE regression-ku.' },
     ] },
-  { id: 'race-10', s: 'race', ep: 10, topic: 44, title: 'Momentum vs plain gradient descent 🎢🏁',
+  { id: 'race-10', s: 'race', ep: 10, topic: 47, title: 'Momentum vs plain gradient descent 🎢🏁',
     scenes: [
       { t: 'ask', dur: 4, title: 'A long **narrow valley** 🎢', emo: '🏞️',
         cap: 'Loss = ½(x² + 25y²), start at (10, 1). Steep one way, flat the other. Who gets the loss under 1 first?',

@@ -1,6 +1,6 @@
-/* Live Code 🎬 · topics 23–44 · real objects move while the running line of code lights up (format: js/shorts.js) */
+/* Live Code 🎬 · topics 26–47 · real objects move while the running line of code lights up (format: js/shorts.js) */
 SHORTS.push(
-  { id: 'live-23', s: 'live', ep: 23, topic: 23, title: 'Fever today. **Dengue**? Count it, live 🦟',
+  { id: 'live-23', s: 'live', ep: 23, topic: 26, title: 'Fever today. **Dengue**? Count it, live 🦟',
     scenes: [
       { t: 'ask', dur: 4, title: 'Fever today. Is it **dengue**? 🦟', emo: '🤒',
         cap: 'Dr. Meena has 6 patient records. Watch Python count P(dengue | fever) one patient at a time.',
@@ -30,7 +30,7 @@ SHORTS.push(
         tg: 'P(fever | dengue) × P(dengue) ÷ P(fever) = 2/3 × 1/2 ÷ 2/3. Thirumba count pannaama Bayes question-a thiruppum.' },
     ] },
 
-  { id: 'live-24', s: 'live', ep: 24, topic: 24, title: 'Spam filter learns "free", live 📩',
+  { id: 'live-24', s: 'live', ep: 24, topic: 27, title: 'Spam filter learns "free", live 📩',
     scenes: [
       { t: 'ask', dur: 4, title: 'How does a filter learn **"free"** is spammy? 📩', emo: '📩',
         cap: 'Six old SMS, each already marked spam or normal. Watch Python count the word "free" in each pile.',
@@ -57,7 +57,7 @@ SHORTS.push(
         tg: 'Prior × word-oda chance. Spam score rendu madangu, so pudhu SMS spam-ku pogum.' },
     ] },
 
-  { id: 'live-25', s: 'live', ep: 25, topic: 25, title: '3 average friends, 1 **strong** vote 🗳️',
+  { id: 'live-25', s: 'live', ep: 25, topic: 28, title: '3 average friends, 1 **strong** vote 🗳️',
     scenes: [
       { t: 'ask', dur: 4, title: 'Three 60% friends. Can they **vote** to 80%? 🗳️', emo: '🧑‍🤝‍🧑',
         cap: 'Three friends answer a 5-question quiz. Each gets only 3 right. Watch the majority vote, question by question.',
@@ -82,7 +82,7 @@ SHORTS.push(
         tg: 'Adhaan ensembles work aagura reason: thappu overlap aagaadha neraya models, appuram oru vote.' },
     ] },
 
-  { id: 'live-26', s: 'live', ep: 26, topic: 26, title: 'Bootstrap bag: who got **left out**? 🎒',
+  { id: 'live-26', s: 'live', ep: 26, topic: 29, title: 'Bootstrap bag: who got **left out**? 🎒',
     scenes: [
       { t: 'ask', dur: 4, title: 'Pick 5 from 5, **with repeats** 🎒', emo: '🎲',
         cap: 'Bagging builds each tree from a bootstrap bag: draw rows at random, and a row may come again. Watch one bag fill.',
@@ -111,7 +111,7 @@ SHORTS.push(
         tg: 'Ovvoru tree-um konjam vera bag paakkum, so thappugal vera vera, vote amaidhiyaa irukkum.' },
     ] },
 
-  { id: 'live-27', s: 'live', ep: 27, topic: 27, title: 'Random Forest: trees with **blindfolds** 🌲',
+  { id: 'live-27', s: 'live', ep: 27, topic: 30, title: 'Random Forest: trees with **blindfolds** 🌲',
     scenes: [
       { t: 'ask', dur: 4, title: 'Why hide **features** from a tree? 🌲', emo: '🏦',
         cap: 'A loan committee of trees. Each tree may look at only 2 random columns at a split. Watch what happens.',
@@ -135,7 +135,7 @@ SHORTS.push(
         tg: 'Average-oda variance = ρ + (1 − ρ) ÷ B. Neraya trees udhavum, aana ρ korainja innum romba udhavum.' },
     ] },
 
-  { id: 'live-28', s: 'live', ep: 28, topic: 28, title: 'AdaBoost: the **wrong** question gets heavier 📚',
+  { id: 'live-28', s: 'live', ep: 28, topic: 31, title: 'AdaBoost: the **wrong** question gets heavier 📚',
     scenes: [
       { t: 'ask', dur: 4, title: 'Study the questions you got **wrong** 📚', emo: '📚',
         cap: 'Five practice questions, equal weight. The first model misses one. Watch AdaBoost move the weight.',
@@ -162,7 +162,7 @@ SHORTS.push(
         tg: 'Ovvoru pudhu model-um munnaadi miss aanadha fix pannum. Nalla model-ku (periya α) satham adhigam.' },
     ] },
 
-  { id: 'live-29', s: 'live', ep: 29, topic: 29, title: 'Boosting: guess, then fix the **leftovers** 🎯',
+  { id: 'live-29', s: 'live', ep: 29, topic: 32, title: 'Boosting: guess, then fix the **leftovers** 🎯',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **60** for everyone. Then? 🎯', emo: '📝',
         cap: 'Six students, hours studied and marks. Start with one guess for all, then let a tiny tree fix the leftovers.',
@@ -189,7 +189,7 @@ SHORTS.push(
         tg: 'XGBoost idhaye oru brake-oda pannum: leaf = −G ÷ (H + λ). λ = 1 na −10 leaf −8 aagum.' },
     ] },
 
-  { id: 'live-30', s: 'live', ep: 30, topic: 30, title: 'LightGBM: payments into **3 bins** ⚡',
+  { id: 'live-30', s: 'live', ep: 30, topic: 33, title: 'LightGBM: payments into **3 bins** ⚡',
     scenes: [
       { t: 'ask', dur: 4, title: '5 crore payments, trained **by morning**? ⚡', emo: '💳',
         cap: 'LightGBM does not try every amount as a split. It drops payments into a few bins first. Watch six of them.',
@@ -215,7 +215,7 @@ SHORTS.push(
         tg: 'Histograms velaiya korachudum. LightGBM periya gradient rows-a vechukittu, easy rows-la konjam mattum edukkum.' },
     ] },
 
-  { id: 'live-31', s: 'live', ep: 31, topic: 31, title: 'Stacking: the chief doctor **weighs** opinions 🩺',
+  { id: 'live-31', s: 'live', ep: 31, topic: 34, title: 'Stacking: the chief doctor **weighs** opinions 🩺',
     scenes: [
       { t: 'ask', dur: 4, title: 'Three doctors disagree. **Whom** to trust? 🩺', emo: '🩺',
         cap: 'Cardiologist 0.8, radiologist 0.3, GP 0.6: the chance of a heart problem. The chief doctor learnt how much to trust each.',
@@ -240,7 +240,7 @@ SHORTS.push(
         tg: 'Base models-a train pannunga, appuram avanga predictions mela innoru model. Yaarai nambanum nu adhu kathukkum.' },
     ] },
 
-  { id: 'live-32', s: 'live', ep: 32, topic: 32, title: 'Arun\'s CSK decision = **one neuron** 🏏',
+  { id: 'live-32', s: 'live', ep: 32, topic: 35, title: 'Arun\'s CSK decision = **one neuron** 🏏',
     scenes: [
       { t: 'ask', dur: 4, title: 'Sunday at **Chepauk**? 🏏', emo: '🏏',
         cap: 'Arun asks three yes/no questions: clear sky? ₹1,500 in hand? friends coming? Watch one neuron decide.',
@@ -267,7 +267,7 @@ SHORTS.push(
         tg: 'Kaasu illana, sky and friends 3 points dhaan: z = −2, so veettula irukkaan.' },
     ] },
 
-  { id: 'live-33', s: 'live', ep: 33, topic: 33, title: 'ReLU: a switch that **blocks** negatives 💡',
+  { id: 'live-33', s: 'live', ep: 33, topic: 36, title: 'ReLU: a switch that **blocks** negatives 💡',
     scenes: [
       { t: 'ask', dur: 4, title: 'What does **ReLU** do to a number? 💡', emo: '💡',
         cap: 'Five neuron sums z, from −2 to 2. Watch ReLU pass each one through, live.',
@@ -292,7 +292,7 @@ SHORTS.push(
         tg: 'Sigmoid endha z-ayum 0 to 1-kulla smooth-a amukkum, off-kum full speed-kum naduvula regulator maadhiri.' },
     ] },
 
-  { id: 'live-34', s: 'live', ep: 34, topic: 34, title: 'Count a network\'s **weights**, live 📮',
+  { id: 'live-34', s: 'live', ep: 34, topic: 37, title: 'Count a network\'s **weights**, live 📮',
     scenes: [
       { t: 'ask', dur: 4, title: 'Read PIN codes: how many **numbers** to learn? 📮', emo: '📮',
         cap: 'A 28 × 28 image (784 pixels) → 128 hidden neurons → 10 digits. Watch Python count every weight and bias.',
@@ -317,7 +317,7 @@ SHORTS.push(
         tg: 'Feed-forward topology: signal oru vazhi, layer to layer. Layers choose pannunga, count thaana varum.' },
     ] },
 
-  { id: 'live-35', s: 'live', ep: 35, topic: 35, title: 'Perceptron learns the **pass line**, live 📚',
+  { id: 'live-35', s: 'live', ep: 35, topic: 38, title: 'Perceptron learns the **pass line**, live 📚',
     scenes: [
       { t: 'ask', dur: 4, title: 'Can a machine find the **pass line**? 📚', emo: '✏️',
         cap: 'Four students: hours studied and pass or fail. The perceptron changes its line only when it gets someone wrong.',
@@ -348,7 +348,7 @@ SHORTS.push(
         tg: 'Perceptron thappu pannumbodhu mattum nagarum. Straight line pirikka mudinja, kandippaa nikkum.' },
     ] },
 
-  { id: 'live-36', s: 'live', ep: 36, topic: 36, title: 'Hebb learns **AND**, row by row 🔔',
+  { id: 'live-36', s: 'live', ep: 36, topic: 39, title: 'Hebb learns **AND**, row by row 🔔',
     scenes: [
       { t: 'ask', dur: 4, title: 'Fire together, **wire** together 🔔', emo: '🔔',
         cap: 'Hebb\'s rule: when input and output are active together, the link grows. Watch it learn AND with −1/+1 values.',
@@ -374,7 +374,7 @@ SHORTS.push(
         tg: 'Daily bell-um saapadum serndhu varudhu, so bell mattum kettaale avanukku pasikkum.' },
     ] },
 
-  { id: 'live-37', s: 'live', ep: 37, topic: 37, title: 'Delta rule: fix **half** the error each day 🥛',
+  { id: 'live-37', s: 'live', ep: 37, topic: 40, title: 'Delta rule: fix **half** the error each day 🥛',
     scenes: [
       { t: 'ask', dur: 4, title: '20 L ordered, 24 L needed. **Fix it** 🥛', emo: '🥛',
         cap: 'Selvi\'s milk order is 4 L short. Each day she fixes half of the error (η = 0.5). Watch the order close in.',
@@ -402,7 +402,7 @@ SHORTS.push(
         tg: 'w ← w + η (t − y) x. Weight 1.5 pakkam nadakkum, angae y = 1.5 × 2 = 3 target-a hit pannum.' },
     ] },
 
-  { id: 'live-38', s: 'live', ep: 38, topic: 38, title: 'Three neurons pick the **fruit bin** 🥭',
+  { id: 'live-38', s: 'live', ep: 38, topic: 41, title: 'Three neurons pick the **fruit bin** 🥭',
     scenes: [
       { t: 'ask', dur: 5, title: 'Lemon, guava or mango? 🍋🍐🥭', emo: '🧺',
         cap: 'A 200 g green fruit rolls in. One layer of three neurons, one per bin, each gives a score.',
@@ -426,7 +426,7 @@ SHORTS.push(
         tg: 'Single-layer network na matrix × input dhaan. Training thappaana ovvoru row-ayum nudge pannum.' },
     ] },
 
-  { id: 'live-39', s: 'live', ep: 39, topic: 39, title: '3 clerks + 1 principal = a **hidden layer** 🎓',
+  { id: 'live-39', s: 'live', ep: 39, topic: 42, title: '3 clerks + 1 principal = a **hidden layer** 🎓',
     scenes: [
       { t: 'ask', dur: 4, title: 'One line is not enough. Use **three** 🎓', emo: '🎓',
         cap: 'The admission rule is a triangle, not a line. Three clerks each check one line; the principal admits only on 3 ticks.',
@@ -455,7 +455,7 @@ SHORTS.push(
         tg: 'Layers adukkuna straight lines serndhu triangles, curves aagum.' },
     ] },
 
-  { id: 'live-40', s: 'live', ep: 40, topic: 40, title: 'An MLP\'s **salary bill**, counted live 🏥',
+  { id: 'live-40', s: 'live', ep: 40, topic: 43, title: 'An MLP\'s **salary bill**, counted live 🏥',
     scenes: [
       { t: 'ask', dur: 4, title: 'Plan the ward **before** the patients come 🏥', emo: '🏥',
         cap: '8 vital signs → 16 → 8 → 1 risk score. Each weight is a salary. Watch Python add up the bill.',
@@ -479,7 +479,7 @@ SHORTS.push(
         tg: 'Kammi data-ku romba weights na network mananam pannidum. Data-ku yetha maadhiri architecture vaiyunga.' },
     ] },
 
-  { id: 'live-41', s: 'live', ep: 41, topic: 41, title: 'Grade a rain forecast **3 ways** 🌧️',
+  { id: 'live-41', s: 'live', ep: 41, topic: 44, title: 'Grade a rain forecast **3 ways** 🌧️',
     scenes: [
       { t: 'ask', dur: 4, title: 'One forecaster, **three** judges 🌧️', emo: '🌧️',
         cap: 'Six days of rain forecasts (chance of rain) and what really happened. Watch Python score them.',
@@ -505,7 +505,7 @@ SHORTS.push(
         tg: 'Confident-a thappa sonna naal-a (mazhaikku 0.2) cross-entropy romba thandikkum. Adhanaala classifiers adhula train aagum.' },
     ] },
 
-  { id: 'live-42', s: 'live', ep: 42, topic: 42, title: 'Backprop: pass the **blame** backwards 🏏',
+  { id: 'live-42', s: 'live', ep: 42, topic: 45, title: 'Backprop: pass the **blame** backwards 🏏',
     scenes: [
       { t: 'ask', dur: 5, title: 'Lost by 12 runs. **Who** is to blame? 🏏', emo: '🏏',
         cap: 'The output was 0.8, the target 1. Watch the blame flow from the output back to a hidden neuron.',
@@ -529,7 +529,7 @@ SHORTS.push(
         tg: 'Backprop na chain rule-a layer layer-a, output-la irundhu input varai apply panradhu.' },
     ] },
 
-  { id: 'live-43', s: 'live', ep: 43, topic: 43, title: 'One full backprop step, **live** 🥥',
+  { id: 'live-43', s: 'live', ep: 43, topic: 46, title: 'One full backprop step, **live** 🥥',
     scenes: [
       { t: 'ask', dur: 4, title: 'Fix the chutney **one taste** at a time 🥥', emo: '🥥',
         cap: 'Inputs 0.05 and 0.10, target 0.01. Watch the numbers flow forward, then one weight get fixed.',
@@ -554,7 +554,7 @@ SHORTS.push(
         tg: 'w5 0.40-la irundhu 0.3589-ku irangum, so adutha thadava o1 0.01-ku konjam pakkam varum.' },
     ] },
 
-  { id: 'live-44', s: 'live', ep: 44, topic: 44, title: 'Momentum vs plain steps, **live** ⛰️',
+  { id: 'live-44', s: 'live', ep: 44, topic: 47, title: 'Momentum vs plain steps, **live** ⛰️',
     scenes: [
       { t: 'ask', dur: 4, title: 'Walking down in **thick fog** ⛰️', emo: '🌫️',
         cap: 'Two walkers start at w = 1 and want w = 0 on the curve w². One takes plain steps, one keeps momentum.',
@@ -578,5 +578,35 @@ SHORTS.push(
       { t: 'flow', dur: 6, title: 'Better **backprop** steps', boxes: ['Remember the last step', 'v = 0.9 v − η · grad', 'Long strides on slopes', '**Adam**: momentum + own η'],
         cap: 'Momentum, learning-rate decay and Adam all make backprop reach the bottom faster and more safely.',
         tg: 'Momentum, learning-rate decay, Adam ellaam backprop-a fast-aavum safe-aavum keezha kondu pogum.' },
+    ] },
+  { id: 'live-45', s: 'live', ep: 45, topic: 48, title: '5 folds take turns as the **test** 🔁',
+    scenes: [
+      { t: 'ask', dur: 4, title: 'One test paper is **luck**. Five is fair 🔁', emo: '🧑‍🏫',
+        cap: 'Kala Miss cuts the question bank into 5 parts. Each part takes a turn as the test while the other 4 are for practice.',
+        tg: 'Kala Miss question bank-a 5 parts-a vettuvaanga. Ovvoru part-um oru turn test, matha 4 practice.' },
+      { t: 'step', dur: 19, title: 'Watch **5-fold** cross-validation run', t0: 0.8, fdt: 1.2,
+        cards: [['a', 'F1', '0.82'], ['b', 'F2', '0.78'], ['c', 'F3', '0.85'], ['d', 'F4', '0.80'], ['e', 'F5', '0.75']],
+        lanes: ['train', 'test 🧪'],
+        code: 'acc = [0.82, 0.78, 0.85, 0.80, 0.75]\ntotal = 0\nfor k in range(5):\n    total += acc[k]  # fold k tests\nprint(round(total / 5, 2))',
+        frames: [
+          { lanes: [['a', 'b', 'c', 'd', 'e'], []], line: 1, note: 'Data cut into **5 folds**' },
+          { line: 2, note: 'total = 0' },
+          { lanes: [['b', 'c', 'd', 'e'], ['a']], line: 3, cls: { a: 'cur' }, note: 'Fold 1 is the **test**' },
+          { line: 4, cls: { a: 'good' }, note: 'score **0.82** → total 0.82' },
+          { lanes: [['a', 'c', 'd', 'e'], ['b']], line: 3, cls: { b: 'cur' }, note: 'Fold 2 is the **test**' },
+          { line: 4, cls: { b: 'good' }, note: 'score **0.78** → total 1.6' },
+          { lanes: [['a', 'b', 'd', 'e'], ['c']], line: 3, cls: { c: 'cur' }, note: 'Fold 3 is the **test**' },
+          { line: 4, cls: { c: 'good' }, note: 'score **0.85** → total 2.45' },
+          { lanes: [['a', 'b', 'c', 'e'], ['d']], line: 3, cls: { d: 'cur' }, note: 'Fold 4 is the **test**' },
+          { line: 4, cls: { d: 'good' }, note: 'score **0.80** → total 3.25' },
+          { lanes: [['a', 'b', 'c', 'd'], ['e']], line: 3, cls: { e: 'cur' }, note: 'Fold 5 is the **test**' },
+          { line: 4, cls: { e: 'good' }, note: 'score **0.75** → total 4.0' },
+          { lanes: [['a', 'b', 'c', 'd', 'e'], []], line: 5, note: 'print → mean **0.8**' },
+        ],
+        cap: 'Every row is tested exactly once, and never by a model that trained on it.',
+        tg: 'Ovvoru row-um orey oru thadava test aagum, adha vechu train aana model-aal illa.' },
+      { t: 'bars', dur: 7, title: 'One split can **lie**', items: [['Only fold 3', 0.85, '0.85 lucky'], ['Only fold 5', 0.75, '0.75 unlucky'], ['5-fold mean', 0.8, '0.80 honest', 'good']],
+        cap: 'With a single split you could report 0.85 or 0.75 by luck. The 5-fold mean, 0.80, is the honest estimate.',
+        tg: 'Oru split mattum-na luck-la 0.85 illa 0.75 sollalaam. 5-fold mean 0.80 dhaan honest estimate.' },
     ] },
 );

@@ -105,7 +105,7 @@ const SLIDES = [
       <div><b>Limit</b>The value a formula comes close to, e.g. log x → −∞ as x → 0.</div>
       <div><b>Bit</b>The information in one fair yes/no answer.</div>
       <div><b>Surprise (self-information)</b>${T(R`I(p) = -\log_2 p`)}: how many bits an outcome with chance p gives.</div>
-      <div><b>Entropy</b>The average surprise (only a preview here; Topic 9 goes deep).</div>
+      <div><b>Entropy</b>The average surprise (only a preview here; Topic 12 goes deep).</div>
     </div>
     <div class="remember"><b>Our goal:</b> compute logs by hand and with Python, use the 4 log rules, and count information in bits.</div>`,
     tb: `
@@ -119,7 +119,7 @@ const SLIDES = [
       <div><b>Limit</b>Oru formula nerungi pogura value, e.g. x → 0 aagum bodhu log x → −∞.</div>
       <div><b>Bit</b>Oru fair yes/no answer-la irukura information.</div>
       <div><b>Surprise (self-information)</b>${T(R`I(p) = -\log_2 p`)}: p chance outcome evlo bits kudukkum.</div>
-      <div><b>Entropy</b>Average surprise (inga preview mattum; Topic 9-la deep-aa).</div>
+      <div><b>Entropy</b>Average surprise (inga preview mattum; Topic 12-la deep-aa).</div>
     </div>
     <div class="remember"><b>Namma goal:</b> logs-a kaila-yum Python-layum kandupidikkanum, 4 log rules use pannanum, information-a bits-la count pannanum.</div>`,
     help: { say: 'A power multiplies the base again and again. A log counts how many times. They undo each other.',
@@ -325,7 +325,7 @@ const SLIDES = [
       tg: { q: 'Alphabet-la (26 letters) oru letter kandupidikka evlo yes/no questions?', why: 'log₂ 26 = 4.70; 2⁴ = 16 podhaadhu, 2⁵ = 32 ≥ 26. So ⌈4.70⌉ = 5.', hint: '26-ku samam illa adhigamaana first power of 2 kandupidinga.' } } },
 
   { k: 'New word', t: 'Surprise: rare events carry more bits', b: `
-    ${wordBox('Surprise (self-information)', 'How much you learn when something happens. A sure thing teaches nothing (0 bits). A 1-in-64 lucky guess teaches a lot (6 bits).', `${T(R`I(p) = -\log_2 p = \log_2 \frac{1}{p}`)} bits, where ${T(R`p`)} is the chance of the outcome. ${T(R`I(1) = 0`)}, ${T(R`I(\tfrac12) = 1`)}.`, 'Entropy = average surprise (Topic 9). The cross-entropy / log-loss of a classifier is the surprise of the true answer: a confident wrong model gets a huge surprise.', { plain: 'Oru vishayam nadandha evlo kathukurom. Sure-aa nadakkuradhu onnum solli tharaadhu (0 bits). 64-la 1 lucky guess niraiya solli tharum (6 bits).', ml: 'Entropy = average surprise (Topic 9). Classifier-oda cross-entropy / log-loss = correct answer-oda surprise: confident-aa thappa sonna model-ku romba periya surprise.' })}
+    ${wordBox('Surprise (self-information)', 'How much you learn when something happens. A sure thing teaches nothing (0 bits). A 1-in-64 lucky guess teaches a lot (6 bits).', `${T(R`I(p) = -\log_2 p = \log_2 \frac{1}{p}`)} bits, where ${T(R`p`)} is the chance of the outcome. ${T(R`I(1) = 0`)}, ${T(R`I(\tfrac12) = 1`)}.`, 'Entropy = average surprise (Topic 12). The cross-entropy / log-loss of a classifier is the surprise of the true answer: a confident wrong model gets a huge surprise.', { plain: 'Oru vishayam nadandha evlo kathukurom. Sure-aa nadakkuradhu onnum solli tharaadhu (0 bits). 64-la 1 lucky guess niraiya solli tharum (6 bits).', ml: 'Entropy = average surprise (Topic 12). Classifier-oda cross-entropy / log-loss = correct answer-oda surprise: confident-aa thappa sonna model-ku romba periya surprise.' })}
     <p class="stepinfo" style="margin:10px 0">${L2s('Each step shows one event, its chance p and its surprise. Watch the surprise grow as p gets smaller.', 'Ovvoru step-um oru event, adhoda chance p, surprise kaattum. p chinnadha aaga aaga surprise valarradha paarunga.')}</p>
     <div class="anim" data-anim="surprise"></div>`,
     help: { say: 'If something has chance 1 in N, finding it out is like finding 1 of N items: log₂ N bits. Since 1/N = p, the surprise is log₂(1/p) = −log₂ p.',
@@ -341,7 +341,7 @@ const SLIDES = [
       tg: { q: 'Oru event chance 1/32. Adhoda surprise…', why: 'I = −log₂(1/32) = log₂ 32 = 5 bits. Surprise eppovum negative illa.', hint: 'I(p) = log₂(1/p) use pannunga.' } } },
 
   { k: 'Step 6 of the theory', t: 'Why we take 0 · log 0 = 0', b: `
-    <p>Entropy (Topic 9) adds terms ${T(R`-p\log_2 p`)}. If a class never occurs, ${T('p = 0')} and the term is "${T(R`0 \cdot \log_2 0`)}", but ${T(R`\log_2 0`)} does not exist. What should we write?</p>
+    <p>Entropy (Topic 12) adds terms ${T(R`-p\log_2 p`)}. If a class never occurs, ${T('p = 0')} and the term is "${T(R`0 \cdot \log_2 0`)}", but ${T(R`\log_2 0`)} does not exist. What should we write?</p>
     <table class="t"><tr><th>p</th><th>log₂ p</th><th>p · log₂ p</th></tr>
       <tr><td>0.1</td><td>−3.322</td><td>−0.3322</td></tr>
       <tr><td>0.01</td><td>−6.644</td><td>−0.0664</td></tr>
@@ -351,7 +351,7 @@ const SLIDES = [
     <div class="fbox">${tex(R`\lim_{p \to 0^+} p\log_2 p = 0 \quad\Longrightarrow\quad \text{we define } 0 \cdot \log_2 0 = 0`)}</div>
     <div class="remember"><b>Meaning:</b> an outcome that never happens adds no surprise on average. <b>In code</b> we skip it: <code>if p &gt; 0:</code> (otherwise <code>math.log2(0)</code> crashes).</div>`,
     tb: `
-    <p>Entropy (Topic 9) ${T(R`-p\log_2 p`)} terms-a add pannum. Oru class varave illa-na ${T('p = 0')}, term "${T(R`0 \cdot \log_2 0`)}", aana ${T(R`\log_2 0`)} illa. Enna ezhudhanum?</p>
+    <p>Entropy (Topic 12) ${T(R`-p\log_2 p`)} terms-a add pannum. Oru class varave illa-na ${T('p = 0')}, term "${T(R`0 \cdot \log_2 0`)}", aana ${T(R`\log_2 0`)} illa. Enna ezhudhanum?</p>
     <table class="t"><tr><th>p</th><th>log₂ p</th><th>p · log₂ p</th></tr>
       <tr><td>0.1</td><td>−3.322</td><td>−0.3322</td></tr>
       <tr><td>0.01</td><td>−6.644</td><td>−0.0664</td></tr>
@@ -383,7 +383,7 @@ const SLIDES = [
       why: 'lim p·log₂ p = 0 as p → 0, so the term is 0. In code we skip p = 0 to avoid the domain error.', hint: 'Look at the last column of the table as p shrinks.',
       tg: { q: 'Entropy sum-la oru class p = 0. Adhoda term −p·log₂ p…', why: 'p → 0 aagum bodhu p·log₂ p → 0, so term 0. Code-la domain error varaama p = 0-a skip pannrom.', hint: 'p chinnadha aaga aaga table-la kadaisi column paarunga.' } } },
 
-  { k: 'Preview', t: 'Entropy = average surprise (a 2-minute preview of Topic 9)', b: `
+  { k: 'Preview', t: 'Entropy = average surprise (a 2-minute preview of Topic 12)', b: `
     <p class="big">If outcomes have chances ${T(R`p_1, p_2, \ldots`)}, each one brings surprise ${T(R`-\log_2 p_i`)}. Weight each surprise by how often it happens and add:</p>
     <div class="fbox">${tex(R`H = \sum_i p_i\,(-\log_2 p_i) = -\sum_i p_i \log_2 p_i \quad \text{bits}`)}</div>
     <table class="t"><tr><th>Situation</th><th>Chances</th><th>Average surprise H</th></tr>
@@ -391,7 +391,7 @@ const SLIDES = [
       <tr><td>bag: 3 green, 1 red</td><td>¾, ¼</td><td>0.75(0.415) + 0.25(2) = <b>0.811</b></td></tr>
       <tr><td>64 equally likely roll numbers</td><td>1/64 each</td><td>64 × (1/64)(6) = <b>6 bits</b> = log₂ 64</td></tr>
       <tr><td>sure thing</td><td>1</td><td><b>0</b></td></tr></table>
-    <div class="remember">That is all we need here. <b>Topic 9</b> derives entropy properly and uses it to choose the questions of a decision tree.</div>`,
+    <div class="remember">That is all we need here. <b>Topic 12</b> derives entropy properly and uses it to choose the questions of a decision tree.</div>`,
     tb: `
     <p class="big">Outcomes-ku chances ${T(R`p_1, p_2, \ldots`)} irundha, ovvonnum ${T(R`-\log_2 p_i`)} surprise kondu varum. Ovvoru surprise-ayum adhu evlo thadava nadakkum nu weight panni add pannunga:</p>
     <div class="fbox">${tex(R`H = \sum_i p_i\,(-\log_2 p_i) = -\sum_i p_i \log_2 p_i \quad \text{bits}`)}</div>
@@ -400,7 +400,7 @@ const SLIDES = [
       <tr><td>bag: 3 green, 1 red</td><td>¾, ¼</td><td>0.75(0.415) + 0.25(2) = <b>0.811</b></td></tr>
       <tr><td>64 equal chance roll numbers</td><td>ovvonnum 1/64</td><td>64 × (1/64)(6) = <b>6 bits</b> = log₂ 64</td></tr>
       <tr><td>sure thing</td><td>1</td><td><b>0</b></td></tr></table>
-    <div class="remember">Inga idhu podhum. <b>Topic 9</b> entropy-a sariyaa derive panni, decision tree questions choose panna use pannum.</div>`,
+    <div class="remember">Inga idhu podhum. <b>Topic 12</b> entropy-a sariyaa derive panni, decision tree questions choose panna use pannum.</div>`,
     help: { say: 'Entropy is just the average of the surprises, each weighted by its chance. When all N outcomes are equally likely, the average surprise is log₂ N, the same number as the yes/no questions.',
       formula: [[R`H = -\sum_i p_i \log_2 p_i`, L2s('average surprise (entropy)', 'average surprise (entropy)')]],
       steps: [['Bag 3 green, 1 red: surprises.', R`I(\tfrac34) = 0.415,\quad I(\tfrac14) = 2`], ['Weight by chance:', R`0.75 \times 0.415 = 0.311,\quad 0.25 \times 2 = 0.5`], ['Add:', R`H = 0.311 + 0.5 = 0.811 \text{ bits}`], ['64 equal outcomes:', R`H = 64 \times \tfrac{1}{64} \times 6 = 6 = \log_2 64`]],
@@ -666,7 +666,7 @@ const MATHLAB = [
         { t: L2('<b>3 · Rare means huge surprise (❌ zone).</b> p = 0.05 gives 4.32 bits; p = 0.01 would be 6.64 (off the top).', '<b>3 · Rare na romba periya surprise (❌ zone).</b> p = 0.05 → 4.32 bits; p = 0.01 → 6.64 (graph-ku mela).'), tex: R`I(0.05) = 4.32,\quad I(0.01) = 6.64`, draw: { points: [{ x: 0.05, y: 4.32, label: '0.05 → 4.32' }] } },
         { t: L2('<b>4 · The entropy term p × surprise.</b> It rises, peaks at p = 1/e = 0.368 (value 0.531), then falls to 0 at p = 1.', '<b>4 · Entropy term p × surprise.</b> Yeri, p = 1/e = 0.368-la peak (0.531), appuram p = 1-la 0-ku irangum.'), tex: R`\max_p\,(-p\log_2 p) = \tfrac{1}{e}\log_2 e = 0.531`, draw: { points: [{ x: 0.368, y: 0.531, color: '#0f766e', label: 'peak 0.531' }] } },
         { t: L2('<b>5 · At the left the term goes to 0.</b> 0.01 → 0.066, 0.001 → 0.010: p shrinks faster than the surprise grows. So 0·log 0 = 0.', '<b>5 · Left-la term 0-ku pogum.</b> 0.01 → 0.066, 0.001 → 0.010: surprise valarradha vida p vegama korayudhu. So 0·log 0 = 0.'), tex: R`\lim_{p \to 0^+} -p\log_2 p = 0`, draw: { points: [{ x: 0.01, y: 0.0664, color: '#0f766e', label: '0.066' }, { x: 0.001, y: 0.00997, color: '#0f766e' }] } },
-        { t: L2('<b>6 · Preview of entropy.</b> A fair coin has two terms of 0.5 each: 1 bit. Topic 9 does the rest.', '<b>6 · Entropy preview.</b> Fair coin-ku rendu terms, ovvonnum 0.5: 1 bit. Meedhi Topic 9-la.'), tex: R`H = 0.5 + 0.5 = 1 \text{ bit}`, draw: { points: [{ x: 0.5, y: 0.5, color: '#0f766e', label: 'term 0.5' }, { x: 0.5, y: 1, label: 'I = 1' }] } },
+        { t: L2('<b>6 · Preview of entropy.</b> A fair coin has two terms of 0.5 each: 1 bit. Topic 12 does the rest.', '<b>6 · Entropy preview.</b> Fair coin-ku rendu terms, ovvonnum 0.5: 1 bit. Meedhi Topic 12-la.'), tex: R`H = 0.5 + 0.5 = 1 \text{ bit}`, draw: { points: [{ x: 0.5, y: 0.5, color: '#0f766e', label: 'term 0.5' }, { x: 0.5, y: 1, label: 'I = 1' }] } },
       ], { title: L2('How surprise and the entropy term behave', 'Surprise, entropy term epdi nadandhukkudhu'), onEnd: go });
     } },
 
@@ -1427,7 +1427,7 @@ const ANIMS = {
         cap: ['A lucky guess of 1 in 64: <b>6 bits</b>, the same as the 6 yes/no answers it replaces.', '64-la 1 lucky guess: <b>6 bits</b> — adhu replace panra 6 yes/no answers-ku samam.'] },
       { pic: `<div class="pickrow"><table class="t mini"><tr><th>Event</th><th>p</th><th>I(p)</th></tr><tr><td>sun rises</td><td>1</td><td>0</td></tr><tr><td>coin heads</td><td>½</td><td>1</td></tr><tr><td>die shows 6</td><td>⅙</td><td>2.585</td></tr><tr><td>lucky guess</td><td>1/64</td><td>6</td></tr></table><div class="miniplot"><div class="lhead">I(p)</div><div class="mp"></div></div></div>`,
         after: mini([{ x: 1, y: 0, left: true }, { x: 0.5, y: 1 }, { x: 1 / 6, y: Math.log2(6) }, { x: 1 / 64, y: 6 }]), upto: 7, on: 6, vars: [],
-        cap: ['<b>Rule:</b> the rarer the event, the more bits it carries. The average of these surprises is <b>entropy</b> (Topic 9).', '<b>Rule:</b> evlo rare-o avlo adhiga bits. Indha surprises-oda average dhaan <b>entropy</b> (Topic 9).'] },
+        cap: ['<b>Rule:</b> the rarer the event, the more bits it carries. The average of these surprises is <b>entropy</b> (Topic 12).', '<b>Rule:</b> evlo rare-o avlo adhiga bits. Indha surprises-oda average dhaan <b>entropy</b> (Topic 12).'] },
     ];
     return MK.linked(el, frames.map(f => Object.assign({ lines }, f)), { title: L2('The working', 'Working'), speed: 3200 });
   },

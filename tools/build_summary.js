@@ -6,6 +6,7 @@ const root = path.join(__dirname, '..');
 const ctx = { LESSONS: [], R: String.raw, tex: () => '', esc: s => String(s), console };
 ctx.window = ctx; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'js/course.js'), 'utf8') + '\nthis.COURSE = COURSE;', ctx);
+vm.runInContext(fs.readFileSync(path.join(root, 'js/playground.js'), 'utf8') + '\nthis.PLAYGROUND = PLAYGROUND;', ctx);   // its challenges count as exercises
 for (const f of ctx.COURSE.files) vm.runInContext(fs.readFileSync(path.join(root, 'lessons', f + '.js'), 'utf8'), ctx, { filename: f });
 const strip = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const out = {};
@@ -14,7 +15,8 @@ ctx.LESSONS.sort((a, b) => a.num - b.num).forEach(L => {
     title: L.title, sub: strip(L.sub),
     words: strip(L.slides.map(x => x.t).join(' · ')),
     formulas: L.formulas || [],
-    n: L.predict.length + (L.numeric || []).length + L.tryit.length,
+    n: L.predict.length + (L.numeric || []).length + L.tryit.length + ctx.PLAYGROUND.count(L.num),   // + ML Playground challenges
+    ...(L.tryit.findIndex(t => t.label === 'Bug hunt') >= 0 ? { bug: L.tryit.findIndex(t => t.label === 'Bug hunt') } : {}),   // the sidebar shows 🐞 until it is solved
   };
 });
 fs.writeFileSync(path.join(root, 'js/summary.js'), '/* made by tools/build_summary.js — do not edit by hand */\nconst SUMMARY = ' + JSON.stringify(out) + ';\n');

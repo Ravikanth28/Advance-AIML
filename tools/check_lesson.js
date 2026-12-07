@@ -49,6 +49,20 @@ need((L.fill || []).length >= 3, 'fill: at least 3');
 need((L.tryit || []).length >= 6, 'tryit: at least 6');
 need((L.tryit || []).some(t => t.label === 'Project'), 'tryit: a final "Project" task is required');
 (L.tryit || []).forEach((t, i) => need(t.tg && t.tg.task && t.tg.hint && t.sol && t.starter && t.tests.length >= 2, `tryit ${i + 1}: tg {task, hint, plan}, sol, starter, ≥ 2 tests`));
+/* 🐞 Bug hunt (optional, at most one, always the LAST task so saved progress keeps its place):
+   the starter runs but is wrong, nothing in it points at the bug, and the fix changes 1–2 lines */
+const bugs = (L.tryit || []).map((t, i) => [t, i]).filter(([t]) => t.label === 'Bug hunt');
+need(bugs.length <= 1, 'tryit: at most one Bug hunt');
+bugs.forEach(([t, i]) => {
+  const tag = `bug hunt (tryit ${i + 1})`, norm = s => s.trim().replace(/\s+#.*$/, '');
+  const lines = s => s.split('\n').map(norm).filter(Boolean), A = lines(t.starter), B = lines(t.sol);
+  const changed = [...B.filter(x => !A.includes(x)), ...A.filter(x => !B.includes(x))];   // a replaced line counts 2, a deleted or added line 1
+  need(i === L.tryit.length - 1, `${tag}: must be the last task`);
+  need(t.title && t.story && t.why && t.tg && t.tg.story && t.tg.why && t.tg.plan, `${tag}: title, story, why, tg {story, why, plan}`);
+  need(t.tests.length >= 3, `${tag}: at least 3 tests`);
+  need(!/bug|wrong|fix|mistake|error/i.test(t.starter), `${tag}: the starter must not point at the bug (no "bug", "wrong", "fix" … in it)`);
+  need(changed.length >= 1 && changed.length <= 4, `${tag}: the fix should change 1–2 lines (now ${changed.length} lines differ)`);
+});
 need((L.alerts || []).length >= 4, 'alerts: at least 4 topic-specific mistake rules');
 need(L.bridge, 'L.bridge (maths ↔ code table) required');
 need(L.exam && L.exam.partA.length >= 20 && L.exam.partB.length >= 10, 'exam: 20 part A and 10 part B');

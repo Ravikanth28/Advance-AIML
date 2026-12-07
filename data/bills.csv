@@ -1,0 +1,301 @@
+bill_no,items
+B501,dal;milk;rice;sugar;tea powder
+B502,bread;eggs;milk;shampoo
+B503,dal;onion;rava;rice
+B504,coffee powder;onion;sugar;tomato
+B505,dal;milk;onion;rava;rice;sugar;tea powder
+B506,biscuits;shampoo
+B507,shampoo;soap;sugar
+B508,onion;shampoo;tea powder;tomato
+B509,atta;bread;coffee powder;milk;soap;tea powder
+B510,biscuits;milk;onion;sugar;tea powder;tomato
+B511,milk;rice
+B512,atta;milk;oil;onion;sugar;tea powder;tomato
+B513,rice
+B514,bread;milk;rice;sugar;tea powder
+B515,bread;dal;milk;sugar;tea powder
+B516,banana;bread;curd;dal;eggs;onion;rice;soap;tomato
+B517,bread;eggs;milk;salt
+B518,bread;dal
+B519,atta
+B520,curd;eggs;rava;tomato
+B521,curd;dal;onion;rava;rice;tea powder
+B522,atta;bread;dal;eggs;milk
+B523,atta;banana;tomato
+B524,bread;chips;coffee powder;eggs;milk;rava;rice
+B525,biscuits
+B526,dal
+B527,milk;salt;shampoo;sugar;tea powder;tomato
+B528,tea powder
+B529,dal;rice;soap;tomato
+B530,banana;bread;curd;rava;sugar;tomato
+B531,atta;rava
+B532,shampoo
+B533,onion;rice;soap;tomato
+B534,salt;tomato
+B535,chips;curd;dal;eggs;onion;rava;rice;tomato
+B536,bread;soap
+B537,milk;soap;tea powder
+B538,shampoo
+B539,eggs;milk;onion;sugar;tea powder
+B540,atta;chips;dal;milk;rice
+B541,eggs;rice
+B542,dal;onion;tomato
+B543,milk;oil;sugar;tea powder;tomato
+B544,banana;biscuits;dal;eggs;rice
+B545,curd;milk;oil;sugar;tea powder
+B546,bread;curd;eggs;milk;rava;salt;tea powder
+B547,dal
+B548,atta;bread;chips;curd;eggs;onion;tomato
+B549,salt
+B550,biscuits;bread;eggs;milk;tomato
+B551,banana;onion;soap;sugar
+B552,bread;milk;sugar;tea powder
+B553,curd;eggs;milk;rice
+B554,coffee powder;milk;salt;soap
+B555,curd;onion;tomato
+B556,biscuits;eggs;milk;shampoo;soap;sugar;tomato
+B557,milk;soap
+B558,dal
+B559,dal;onion;tomato
+B560,atta;curd;dal;eggs;milk;rice;sugar;tea powder
+B561,dal;rice;soap
+B562,curd;onion;rava
+B563,banana;curd;rava
+B564,chips;oil;tomato
+B565,banana;chips;milk;rava;rice;sugar;tea powder
+B566,atta;dal;salt;shampoo;soap
+B567,bread;eggs;milk;shampoo;tea powder
+B568,bread;dal;eggs;milk;onion;rice;shampoo;tea powder
+B569,biscuits
+B570,milk;onion;sugar;tea powder
+B571,chips;onion;rice
+B572,milk;salt
+B573,dal;rice
+B574,dal;milk;onion;shampoo;soap;sugar;tea powder;tomato
+B575,bread;eggs;milk;sugar
+B576,chips;curd
+B577,eggs;milk;sugar;tea powder
+B578,coffee powder;dal;eggs
+B579,atta;bread;onion
+B580,dal;shampoo
+B581,soap;tea powder
+B582,milk;oil;onion;sugar;tea powder;tomato
+B583,onion;salt;tomato
+B584,chips;dal;rava;rice
+B585,bread;eggs;milk;onion;tomato
+B586,milk;rava;shampoo;soap;tea powder;tomato
+B587,bread;chips;curd;rice
+B588,oil;sugar;tea powder
+B589,atta;chips;onion;tomato
+B590,shampoo;soap
+B591,biscuits
+B592,milk;onion
+B593,salt;sugar;tea powder
+B594,biscuits;bread;rice;sugar
+B595,bread
+B596,tomato
+B597,dal;milk;sugar;tea powder
+B598,rava;tomato
+B599,eggs;rice;shampoo
+B600,dal;milk;sugar;tea powder
+B601,dal;rava;rice;tea powder
+B602,rava
+B603,bread;dal;eggs;milk;onion;rice;tea powder;tomato
+B604,rice;salt;soap;sugar
+B605,atta;curd;milk;rava;sugar;tea powder
+B606,eggs;shampoo
+B607,dal;oil;tea powder
+B608,chips;eggs;milk;rice
+B609,banana;bread;eggs;milk;shampoo;soap
+B610,dal;onion;soap
+B611,biscuits;eggs;milk;onion
+B612,atta
+B613,banana;biscuits
+B614,atta;dal
+B615,rava
+B616,bread;curd;dal;eggs;milk;onion;rice
+B617,chips;milk;tea powder
+B618,bread;milk;tomato
+B619,biscuits;bread;curd;eggs;milk;onion;sugar;tea powder
+B620,biscuits;bread;milk;sugar;tea powder
+B621,rice;sugar;tea powder
+B622,salt;soap
+B623,biscuits;dal;rice
+B624,biscuits;rava;tea powder;tomato
+B625,atta;curd;milk;soap
+B626,dal;oil;rice
+B627,curd;onion;sugar;tomato
+B628,chips;onion;shampoo
+B629,dal;eggs
+B630,bread;eggs;shampoo
+B631,bread;eggs;milk;onion;sugar;tea powder
+B632,coffee powder;onion;tomato
+B633,rava
+B634,dal;tomato
+B635,banana;onion;tomato
+B636,milk;sugar;tea powder;tomato
+B637,banana;chips;dal;onion;rice;shampoo;soap;tomato
+B638,eggs;salt
+B639,milk
+B640,atta;rice
+B641,milk;sugar;tea powder
+B642,milk;sugar;tea powder
+B643,sugar;tomato
+B644,bread;eggs;milk;shampoo;sugar;tea powder
+B645,milk;rice;sugar
+B646,curd;milk;oil;salt;tea powder
+B647,bread;eggs;shampoo
+B648,rice;salt
+B649,tea powder
+B650,curd;onion;tomato
+B651,chips;milk;onion;sugar;tea powder
+B652,atta;banana;biscuits
+B653,bread;eggs;milk;oil;tea powder
+B654,dal;tea powder
+B655,coffee powder;curd;shampoo;soap
+B656,bread;oil;salt
+B657,onion;sugar;tomato
+B658,bread;coffee powder;curd;eggs;milk;rava
+B659,banana;bread;chips;eggs;milk;tea powder
+B660,bread;dal;eggs;milk;rice;soap;sugar;tea powder
+B661,curd;milk
+B662,dal;salt;soap
+B663,atta;oil;rava;shampoo;soap
+B664,curd;milk;onion;salt;sugar;tea powder;tomato
+B665,atta;salt
+B666,rava;tomato
+B667,atta;bread;onion;soap
+B668,oil
+B669,shampoo;soap;sugar
+B670,coffee powder;rice;salt
+B671,chips;onion;tomato
+B672,salt
+B673,onion;tomato
+B674,rice;shampoo
+B675,atta;bread;curd;milk;rava;sugar;tea powder
+B676,tea powder
+B677,coffee powder;curd;milk;rice;sugar;tea powder
+B678,coffee powder;oil;onion;soap
+B679,atta;bread;milk;sugar;tea powder
+B680,coffee powder;curd;rava
+B681,milk;sugar;tea powder
+B682,chips;oil;onion;shampoo;soap;tomato
+B683,atta;coffee powder;curd;oil;shampoo;soap
+B684,eggs;milk
+B685,coffee powder
+B686,bread;milk;rava;shampoo;soap
+B687,biscuits;sugar
+B688,banana;rava
+B689,eggs;sugar
+B690,bread;dal;milk;onion;rice
+B691,milk;shampoo;sugar;tomato
+B692,biscuits;bread;dal;eggs;milk;soap;sugar
+B693,banana;coffee powder;onion;tea powder
+B694,rice
+B695,atta;banana;coffee powder;shampoo
+B696,chips;dal;eggs;milk;oil;shampoo
+B697,bread;chips;dal;milk;rice;shampoo;soap
+B698,biscuits;bread;salt;soap;tea powder
+B699,tea powder
+B700,atta;rice;tomato
+B701,salt
+B702,banana;bread;curd;dal;eggs;milk;rava;rice;salt;tea powder;tomato
+B703,oil;soap
+B704,bread;oil
+B705,chips;milk;soap
+B706,bread;eggs;milk
+B707,eggs;rava
+B708,bread;soap
+B709,coffee powder
+B710,shampoo
+B711,banana;onion;tomato
+B712,biscuits;bread;dal;eggs;milk;rice
+B713,milk
+B714,chips;oil
+B715,milk
+B716,bread;dal;rice
+B717,dal;milk;sugar;tea powder;tomato
+B718,coffee powder;milk;soap;sugar;tea powder;tomato
+B719,dal;rava
+B720,banana;bread;eggs;milk;onion;tomato
+B721,chips;curd;dal;onion;rava
+B722,milk;shampoo;soap
+B723,shampoo;tea powder;tomato
+B724,bread;curd;eggs;milk;onion;tomato
+B725,curd;milk;rice;sugar
+B726,biscuits;coffee powder;curd;onion;tomato
+B727,coffee powder;milk
+B728,onion;shampoo
+B729,milk;oil;shampoo;soap;sugar
+B730,atta;onion;rava;shampoo
+B731,oil;rava
+B732,atta;biscuits;dal;eggs;sugar;tea powder
+B733,milk;salt;soap;sugar;tea powder
+B734,bread;eggs;milk;onion;shampoo;tomato
+B735,bread;milk;shampoo;soap
+B736,atta;chips
+B737,atta;tomato
+B738,atta;coffee powder;dal;onion;rice;tomato
+B739,bread;eggs;milk;rava
+B740,eggs;milk;rice;sugar;tea powder
+B741,curd;rice
+B742,bread;dal;onion;rava;rice;shampoo;soap;tomato
+B743,atta;milk;soap;tea powder
+B744,bread;eggs;milk;salt
+B745,atta;dal;tea powder
+B746,eggs;milk;onion;sugar;tea powder;tomato
+B747,bread;coffee powder;milk
+B748,curd;dal;oil;rice
+B749,biscuits
+B750,biscuits;milk;sugar;tea powder
+B751,milk;rice;sugar;tea powder
+B752,curd;milk;rava;soap
+B753,bread;coffee powder;curd;eggs;oil;onion;rava
+B754,eggs
+B755,dal
+B756,bread
+B757,coffee powder;dal;onion;rava;rice;sugar;tomato
+B758,dal;rava;rice;soap
+B759,curd
+B760,biscuits;chips;salt
+B761,atta;eggs
+B762,atta
+B763,bread;oil;shampoo;soap;tea powder
+B764,dal;rava;rice;shampoo;soap
+B765,onion;soap;sugar
+B766,shampoo
+B767,biscuits;tomato
+B768,bread;eggs;milk;soap;sugar
+B769,atta;milk
+B770,tomato
+B771,bread;eggs;milk;tomato
+B772,bread;chips;eggs;milk;onion;salt;tomato
+B773,banana;bread;coffee powder;dal;onion;rice;tomato
+B774,biscuits
+B775,atta;dal;milk;oil;rice
+B776,dal;sugar
+B777,dal;eggs;rice
+B778,banana;curd;salt;soap
+B779,biscuits;chips;coffee powder;shampoo;soap
+B780,eggs
+B781,onion;shampoo;tomato
+B782,bread;milk;oil;onion;sugar;tea powder;tomato
+B783,coffee powder;sugar
+B784,atta;bread;dal;milk;shampoo;soap;tomato
+B785,curd;rava;shampoo;tea powder
+B786,banana;bread;curd;eggs;milk
+B787,salt
+B788,eggs
+B789,salt
+B790,bread;curd;milk;shampoo;soap
+B791,dal;sugar
+B792,eggs;milk;tomato
+B793,bread;milk;oil;onion;salt;sugar;tea powder
+B794,atta;chips;oil;soap
+B795,milk
+B796,atta
+B797,biscuits;bread;eggs;milk;rice;soap;tomato
+B798,bread;eggs;milk;salt;sugar;tea powder
+B799,biscuits;curd;oil
+B800,chips;dal;oil;rice;shampoo

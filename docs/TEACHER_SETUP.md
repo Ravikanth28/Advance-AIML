@@ -39,13 +39,21 @@ Until you do, each student's progress stays only in their own browser.
 ## 4 · Check it
 
 1. Open the lab as a student (a private / incognito window), type a test name and register number, and answer a few exercises.
-2. Within about a minute (immediately when a topic is finished), a row appears in the **Progress** tab of the sheet.
+2. A row appears in the **Progress** tab of the sheet a few seconds after you register. New answers reach it within
+   2–8 minutes, and at once when a topic is finished or the tab is closed.
 3. Open `teacher.html` (link at the bottom of the home page), enter the PIN: the student appears in the table.
    Click a student to see the % of every topic. **Download CSV** saves the table for Excel.
 
 ## 5 · Updating the script (same link)
 
-When `tools/teacher_sheet.gs` changes (version 2 adds **Delete** and the **Open Google Sheet** button):
+When `tools/teacher_sheet.gs` changes (version 2 adds **Delete** and the **Open Google Sheet** button; version 3 is
+for the 48-topic course):
+
+> **Version 3 is required since Dec 2026.** Three machine-learning basics topics (8–10) were added to Unit 0, so the
+> old topics 8–45 are now 11–48. Until the script is updated, the lab keeps each student's progress in their browser
+> and sends nothing, so the sheet never mixes old and new numbers. Update the script **before or together with**
+> uploading the new lab. The first time version 3 runs, it inserts the 3 new columns after T7 and moves the old
+> columns and the "Current topic" numbers by itself. Students' browsers move their own saved progress too.
 
 1. Open the sheet → **Extensions → Apps Script**, select everything in the editor, delete it, paste the new file, **💾 Save**.
 2. **Deploy → Manage deployments** → select the web app → **✏ Edit** → *Version*: **New version** → **Deploy**.
@@ -59,7 +67,10 @@ and removes the empty "Sheet1".
 
 - One row per **register number**. If a student uses two computers, the sheet keeps the best % of each topic.
   (The topic locks are per browser, so on a new computer the student finishes the topics again, or the teacher unlocks.)
-- The lab sends at most one small update per minute per student, plus one when a topic is finished. 300 students are fine.
+- While a student works, the lab sends one small update every 2–8 minutes (a random moment for each student, 5 minutes
+  on average), plus one at once when a topic is finished or the tab is closed. With 300 students working together that is
+  about one update a second, which the sheet can take. So in a full class the sheet may run a few minutes behind.
+  Every update carries the student's whole progress, so if one is lost the next one fills the gap.
 - If you edit the script later, use **Deploy → Manage deployments → ✏ Edit → Version: New version → Deploy**,
   so the same URL keeps working.
 - This is a classroom lock, not exam security: a student who knows browser developer tools could get around it,

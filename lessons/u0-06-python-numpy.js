@@ -972,8 +972,8 @@ for g, c in grades.items():
         answer: 'Distinction 5 (0.50), Pass 3 (0.30), Fail 2 (0.20); mean 70.6.' } } },
 
   { t: 'Counting class labels with a dict (the ML pattern)', kind: 'Data written in the code',
-    say: 'The 14 Play Tennis labels (Topic 9). The <code>count_labels</code> function builds the dict of counts; then we print the proportion of each class and the <b>majority</b> class. This exact code sits inside ID3, Naive Bayes and k-NN.',
-    say_tg: '14 Play Tennis labels (Topic 9). <code>count_labels</code> function counts dict kattum; appuram ovvoru class pangu-vum <b>majority</b> class-um print pannrom. Indha code appadiye ID3, Naive Bayes, k-NN-kulla irukku.',
+    say: 'The 14 Play Tennis labels (Topic 12). The <code>count_labels</code> function builds the dict of counts; then we print the proportion of each class and the <b>majority</b> class. This exact code sits inside ID3, Naive Bayes and k-NN.',
+    say_tg: '14 Play Tennis labels (Topic 12). <code>count_labels</code> function counts dict kattum; appuram ovvoru class pangu-vum <b>majority</b> class-um print pannrom. Indha code appadiye ID3, Naive Bayes, k-NN-kulla irukku.',
     code: `${PY_COUNT}
 
 labels = ["No", "No", "Yes", "Yes", "Yes", "No", "Yes",

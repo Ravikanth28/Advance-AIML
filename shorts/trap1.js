@@ -1,4 +1,4 @@
-/* ML Traps 😱 · topics 1–22 · guess first, then the reveal (format: js/shorts.js) */
+/* ML Traps 😱 · topics 1–25 · guess first, then the reveal (format: js/shorts.js) */
 SHORTS.push(
   { id: 'trap-01', s: 'trap', ep: 1, topic: 1, title: 'math.log(100) is **not** 2?! 😱',
     scenes: [
@@ -129,7 +129,59 @@ SHORTS.push(
         tg: 'Absent-a zero-vaa, illa missing-aa? Pandas decide pannaadhu. Modhalla s.isna().sum() check pannunga.' },
     ] },
 
-  { id: 'trap-08', s: 'trap', ep: 8, topic: 8, title: 'A tree with 7 questions asks you… **3** 🌳',
+  { id: 'trap-46', s: 'trap', ep: 46, topic: 8, title: 'kNN says you are most like a **52-year-old**?! 😱',
+    scenes: [
+      { t: 'ask', dur: 4, title: 'Who is the new customer **most like**? 🏦', emo: '🧑',
+        cap: 'A bank app shows a new customer the offers that the most similar old customer took. Each person is two numbers: age and salary.',
+        tg: 'Bank app pudhu customer-ku, avangala maadhiri irukura pazhaya customer edutha offers-a kaattum. Ovvoruthar-um rendu numbers: age, salary.' },
+      { t: 'guess', dur: 13, hold: 2.4, title: 'kNN picks the **nearest**. Who?',
+        code: 'new = (25, 30000)   # age, salary ₹\nA   = (52, 30500)\nB   = (26, 34000)\n# distance = √(Δage² + Δsalary²)',
+        opts: ['B, age 26', 'A, age 52'], ans: 1,
+        why: 'To A: √(27² + 500²) ≈ **501**. To B: √(1² + 4000²) ≈ **4000**. Rupees are big numbers, so a ₹500 gap counts more than **27 years**. kNN picks **A**.',
+        whyTg: 'A-ku: √(27² + 500²) ≈ **501**. B-ku: √(1² + 4000²) ≈ **4000**. Rupees periya numbers, adhanaala ₹500 gap **27 varusham**-a vida adhigamaa count aagudhu. kNN **A**-va edukkum.',
+        cap: 'Same age, or nearly the same salary? Tap your answer.', tg: 'Ore age-aa, illa kittatthatta ore salary-aa? Unga answer-a tap pannunga.' },
+      { t: 'code', dur: 9, title: 'Scale **first**, then measure 🐍',
+        code: 'from math import dist   # straight-line distance\nprint(round(dist(new, A)), round(dist(new, B)))\ndef s(p):   # min–max: age 18…60, ₹10k…₹1.1L\n    return (p[0]-18) / 42, (p[1]-10000) / 1e5\nprint(round(dist(s(new), s(A)), 3),\n      round(dist(s(new), s(B)), 3))',
+        out: '501 4000\n0.643 0.047',
+        cap: 'After min–max scaling both features run from 0 to 1, and B (0.047) is far nearer than A (0.643). Take the min and max from the training data.',
+        tg: 'Min–max scaling-ku appuram rendu features-um 0 to 1. Ippo B (0.047), A (0.643)-a vida romba pakkam. Min, max-a training data-la irundhu edunga.' },
+    ] },
+  { id: 'trap-47', s: 'trap', ep: 47, topic: 9, title: 'Flagged 6, 4 were right. Recall **67%**? 😱',
+    scenes: [
+      { t: 'ask', dur: 4, title: 'A diabetes **screening camp** 🩺', emo: '🩸',
+        cap: 'A model checks 12 people at a camp and flags the ones it thinks are diabetic. The doctor asks for its recall.',
+        tg: 'Oru model camp-la 12 per-a check panni, diabetic-nu nenaikkuravangala flag pannudhu. Doctor adhoda recall-a kekkuraaru.' },
+      { t: 'guess', dur: 13, hold: 2.4, title: 'What is the **recall**?',
+        q: 'The model flags **6** people. **4** of them are really diabetic. The camp has **5** diabetics in all. Recall = ?',
+        opts: ['4/6 = 67%', '4/5 = 80%'], ans: 1,
+        why: 'Recall asks: of the people who **really** have diabetes, how many did we catch? 4 of **5** = **80%**. 4/6 is **precision**: of the people we flagged, how many were right.',
+        whyTg: 'Recall kekkuradhu: **nijamaave** diabetes irukuravangala-la evlo per-a pidichom? **5**-la 4 = **80%**. 4/6 **precision**: flag pannavangala-la evlo per sari.',
+        cap: 'Divide by the flagged, or by the real diabetics? Tap your answer.', tg: 'Flag pannavangala-aala divide pannanuma, illa nijamaana diabetics-aala-va? Unga answer-a tap pannunga.' },
+      { t: 'table', dur: 9, title: 'The **confusion matrix** decides', heads: ['', 'Really diabetic', 'Really healthy'],
+        rows: [['Flagged', 'TP 4', 'FP 2'], ['Not flagged', 'FN 1', 'TN 5']], hl: [0], step: 0.6,
+        note: 'Precision = TP ÷ (TP + FP) = 4/6 · Recall = TP ÷ (TP + FN) = **4/5**',
+        cap: 'Precision reads along the flagged row. Recall reads down the "really diabetic" column. At a camp recall matters: the 1 missed person goes home untreated.',
+        tg: 'Precision flagged row-la padikkanum. Recall "really diabetic" column-la keezha padikkanum. Camp-la recall mukkiyam: miss aana 1 per treatment illaama veetukku poraaru.' },
+    ] },
+  { id: 'trap-48', s: 'trap', ep: 48, topic: 10, title: 'Learning rate a bit bigger… loss **10³⁷**?! 😱',
+    scenes: [
+      { t: 'ask', dur: 4, title: 'Make the rent model learn **faster**? 🏠', emo: '⚡',
+        cap: 'Gradient descent fits the rent line with learning rate η = 0.01. Priya wants it faster, so she tries η = 0.014.',
+        tg: 'Gradient descent rent line-a η = 0.01 learning rate-la fit pannudhu. Priya-ku seekiram venum, adhanaala η = 0.014 try pannuraanga.' },
+      { t: 'guess', dur: 13, hold: 2.4, title: 'After 1000 steps, the **MSE** is…',
+        code: 'xs = [4, 6, 8, 10, 12]      # area, 100 sq ft\nys = [10, 13, 17, 20, 25]   # rent, ₹1000\nw = b = 0\nfor epoch in range(1000):\n    w, b = gd_step(w, b, eta=0.014)\nprint(mse(w, b))',
+        opts: ['≈ 0.22, just faster', '2.2 × 10³⁷ 💥'], ans: 1,
+        why: 'For this data η must stay below about **0.0137**. Above it, every step **overshoots** the valley a little more than the last, so the loss grows on every step: 343, 372, 403… **2.2 × 10³⁷**.',
+        whyTg: 'Indha data-ku η sumaar **0.0137**-ku keezha irukkanum. Adhukku mela, ovvoru step-um valley-a munnaadi-yai vida konjam adhigamaa **thaandi** pogum, loss ovvoru step-um yerum: 343, 372, 403… **2.2 × 10³⁷**.',
+        cap: 'Bigger steps, faster learning? Tap your answer.', tg: 'Periya steps-na seekiram kathukkuma? Unga answer-a tap pannunga.' },
+      { t: 'code', dur: 9, title: 'Watch the loss at **both** rates 🐍',
+        code: 'for eta in (0.01, 0.014):\n    w = b = 0\n    for epoch in range(1000):\n        w, b = gd_step(w, b, eta)\n    print(eta, f"{mse(w, b):.4g}")',
+        out: '0.01 0.2253\n0.014 2.188e+37',
+        cap: 'Too small: slow. Just right: the loss falls. Too big: it blows up. Print the loss every few epochs; if it ever goes up, lower η.',
+        tg: 'Romba chinnadhu: slow. Sariyaanadhu: loss kuraiyum. Romba periyadhu: vedikkum. Konja epochs-ku oru thadava loss print pannunga; adhu yerina η-va kurainga.' },
+    ] },
+
+  { id: 'trap-08', s: 'trap', ep: 8, topic: 11, title: 'A tree with 7 questions asks you… **3** 🌳',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🏦', emo: '🏦',
         cap: 'The bank\'s loan tree has 3 levels and 7 question boxes. Meena applies for a two-wheeler loan.',
@@ -148,7 +200,7 @@ SHORTS.push(
         tg: 'Depth d tree max d questions dhaan kekkum, 2ᵈ − 1 boxes irundhaalum.' },
     ] },
 
-  { id: 'trap-09', s: 'trap', ep: 9, topic: 9, title: 'Entropy can never go above 1? **Wrong** 😱',
+  { id: 'trap-09', s: 'trap', ep: 9, topic: 12, title: 'Entropy can never go above 1? **Wrong** 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🩺', emo: '🩺',
         cap: 'Fever camp: four kinds of fever, equal numbers of each. How mixed is this group?',
@@ -164,7 +216,7 @@ SHORTS.push(
         tg: 'Equal classes adhigam na confusion adhigam, bits adhigam. 0 bits na group pure.' },
     ] },
 
-  { id: 'trap-10', s: 'trap', ep: 10, topic: 10, title: 'ID3 asks "Outlook?" **twice**? 🌳',
+  { id: 'trap-10', s: 'trap', ep: 10, topic: 13, title: 'ID3 asks "Outlook?" **twice**? 🌳',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🌳', emo: '🌤️',
         cap: 'ID3 put "Outlook?" at the root of the play-cricket tree. Now it is building the Sunny branch.',
@@ -182,7 +234,7 @@ SHORTS.push(
         tg: 'So ID3 adutha question Humidity. Ovvoru path-layum oru attribute max oru dhadavai dhaan.' },
     ] },
 
-  { id: 'trap-11', s: 'trap', ep: 11, topic: 11, title: 'Both trees are 100% right. **Pick one** ✂️',
+  { id: 'trap-11', s: 'trap', ep: 11, topic: 14, title: 'Both trees are 100% right. **Pick one** ✂️',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll ✂️', emo: '🌳',
         cap: 'Two trees explain all 14 training days without a single mistake. Only one goes to production.',
@@ -198,7 +250,7 @@ SHORTS.push(
         tg: 'Fit aagura trees laksha kanakkula irukku. Chinna tree pakkam bias illana learning verum guess.' },
     ] },
 
-  { id: 'trap-12', s: 'trap', ep: 12, topic: 12, title: '100% on train. **Deploy** it? 😅',
+  { id: 'trap-12', s: 'trap', ep: 12, topic: 15, title: '100% on train. **Deploy** it? 😅',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 😅', emo: '📝',
         cap: 'Like memorising last year\'s question paper: full marks on that paper, poor marks on this year\'s.',
@@ -214,7 +266,7 @@ SHORTS.push(
         tg: 'Train-kum test-kum periya gap na overfitting alarm. Chinna gap na tree pattern-a kathukichu.' },
     ] },
 
-  { id: 'trap-13', s: 'trap', ep: 13, topic: 13, title: 'Highest gain… and C4.5 **rejects** it 🤯',
+  { id: 'trap-13', s: 'trap', ep: 13, topic: 16, title: 'Highest gain… and C4.5 **rejects** it 🤯',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 📱', emo: '📱',
         cap: 'Mobile shop, 12 customers, 6 bought. Splitting by mobile number puts each customer in their own group.',
@@ -233,7 +285,7 @@ SHORTS.push(
         tg: '12 equal groups-ku split info log₂ 12 = 3.585. 2 equal groups-ku verum 1.' },
     ] },
 
-  { id: 'trap-14', s: 'trap', ep: 14, topic: 14, title: '50/50 marbles: Gini = **1**? 🔴🔵',
+  { id: 'trap-14', s: 'trap', ep: 14, topic: 17, title: '50/50 marbles: Gini = **1**? 🔴🔵',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🔴🔵', emo: '🫙',
         cap: 'A box with 5 red and 5 blue marbles. As mixed as two colours can get.',
@@ -251,7 +303,7 @@ SHORTS.push(
         tg: 'Pure box-ku rendum 0, 50/50-la highest. CART Gini use pannum, log thevai illa.' },
     ] },
 
-  { id: 'trap-15', s: 'trap', ep: 15, topic: 15, title: 'Rebuild daily: **3,900** rows read? 🔄',
+  { id: 'trap-15', s: 'trap', ep: 15, topic: 18, title: 'Rebuild daily: **3,900** rows read? 🔄',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🔄', emo: '🛒',
         cap: 'A supermarket starts with 1,000 bills and gets 100 more every day. The tree must stay up to date.',
@@ -270,7 +322,7 @@ SHORTS.push(
         tg: 'Rebuild cost daily valarum. Update cost chinnadhaave irukkum.' },
     ] },
 
-  { id: 'trap-16', s: 'trap', ep: 16, topic: 16, title: 'Rain today. Rain in 2 days: **0.49**? ☔',
+  { id: 'trap-16', s: 'trap', ep: 16, topic: 19, title: 'Rain today. Rain in 2 days: **0.49**? ☔',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll ☔', emo: '☔',
         cap: 'Ooty weather: after a rainy day, rain again 70% of the time. After a sunny day, rain 40% of the time.',
@@ -289,7 +341,7 @@ SHORTS.push(
         tg: 'Matrix-la: transition matrix square pannaa ellaa rendu-naal chances-um orey neram varum.' },
     ] },
 
-  { id: 'trap-17', s: 'trap', ep: 17, topic: 17, title: '28 right beats 8 right? **Not** for a rule 📋',
+  { id: 'trap-17', s: 'trap', ep: 17, topic: 20, title: '28 right beats 8 right? **Not** for a rule 📋',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 📋', emo: '🤒',
         cap: 'A clinic learns IF–THEN rules from patient records. Two rules predict flu.',
@@ -305,7 +357,7 @@ SHORTS.push(
         tg: 'Condition add pannaa rule narrow aagum, usually accurate aagum. Rule learners rendaiyum balance pannum.' },
     ] },
 
-  { id: 'trap-18', s: 'trap', ep: 18, topic: 18, title: 'OneR\'s best clue: the **phone number**?! 🥻',
+  { id: 'trap-18', s: 'trap', ep: 18, topic: 21, title: 'OneR\'s best clue: the **phone number**?! 🥻',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🥻', emo: '🥻',
         cap: 'Murugan\'s saree shop: OneR tries every clue and keeps the one with the fewest mistakes.',
@@ -323,7 +375,7 @@ SHORTS.push(
         tg: 'Pudhu customer-ku pudhu phone number, so phone rule avangala pathi onnum sollaadhu.' },
     ] },
 
-  { id: 'trap-19', s: 'trap', ep: 19, topic: 19, title: 'Rule 1 done. Keep its rows? **No** 🧹',
+  { id: 'trap-19', s: 'trap', ep: 19, topic: 22, title: 'Rule 1 done. Keep its rows? **No** 🧹',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🧹', emo: '🧹',
         cap: 'Sequential covering learns rules one at a time from 100 loan records.',
@@ -339,7 +391,7 @@ SHORTS.push(
         tg: 'Positive rows theerum varai repeat. Rules oru ordered list: modhalla Rule 1 check.' },
     ] },
 
-  { id: 'trap-20', s: 'trap', ep: 20, topic: 20, title: '80% confidence… and a **bad** rule 🛒',
+  { id: 'trap-20', s: 'trap', ep: 20, topic: 23, title: '80% confidence… and a **bad** rule 🛒',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🛒', emo: '🧈',
         cap: 'The kirana shop finds: 80% of bills with bread also have butter. Time to put them side by side?',
@@ -358,7 +410,7 @@ SHORTS.push(
         tg: 'Lift > 1: serndhu pogum. Lift = 1: sambandham illa. Lift < 1: onnai onnu thavirkkum.' },
     ] },
 
-  { id: 'trap-21', s: 'trap', ep: 21, topic: 21, title: 'Count {milk, bread, tea}? **Skip** it ✂️',
+  { id: 'trap-21', s: 'trap', ep: 21, topic: 24, title: 'Count {milk, bread, tea}? **Skip** it ✂️',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll ✂️', emo: '🧾',
         cap: 'A shop with 10 items has 1,023 possible item sets. Apriori refuses to count most of them.',
@@ -377,7 +429,7 @@ SHORTS.push(
         tg: '10 items-oda ellaa non-empty subsets. Chinna sets pass aanadha mattum Apriori count pannum.' },
     ] },
 
-  { id: 'trap-22', s: 'trap', ep: 22, topic: 22, title: 'bread | milk = 6 bills? **Wrong** sign 🧾',
+  { id: 'trap-22', s: 'trap', ep: 22, topic: 25, title: 'bread | milk = 6 bills? **Wrong** sign 🧾',
     scenes: [
       { t: 'ask', dur: 4, title: 'Guess **before** you scroll 🧾', emo: '📒',
         cap: 'ECLAT stores, for each item, the set of bill numbers that have it. Support = bills with both items.',

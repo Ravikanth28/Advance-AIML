@@ -59,9 +59,10 @@ function mountAt(idx){
   host.innerHTML = '';
   const end = { t: 'end', dur: 7, title: S.topic ? `Topic ${S.topic}: **practise it** yourself` : `Unit ${S.unit}: **practise it** yourself`,
     big: `${SERIES[S.s].emo} ${S.title}`, cap: 'Open the lab, run the code, answer the questions. Then swipe up for the next Short.',
-    tg: 'Lab-a open panni, code run panni, questions-ku answer pannunga. Appuram adutha Short-ku mela swipe pannunga.' };
+    tg: 'Lab-a open panni, code run panni, questions-ku answer pannunga. Appuram adutha Short-ku mela swipe pannunga.',
+    ta: STORY.TA.end, vid: '_', vk: 'end' };   // one shared recording for every end card
   players[S.id] = STORY.mount(host, { scenes: [...S.scenes, end] }, {
-    vertical: true, badge: badgeOf(S), brand: COURSE.short,
+    vertical: true, badge: badgeOf(S), brand: COURSE.short, voiceId: S.id,
     lab: S.topic ? `lab.html?topic=${S.topic}` : `lab.html?topic=${unitStart(COURSE.units.find(x => x.id === S.unit) || COURSE.units[0])}`,
     share: () => shareShort(S),
     onAnswer: ok => { store.ans[S.id] = ok; save(); score(); },
@@ -90,7 +91,7 @@ function build(startId){
   Object.values(players).forEach(p => p.stop()); Object.keys(players).forEach(k => delete players[k]);
   cur = -1;
   list = SHORTS.filter(S => (filt.s === 'all' || S.s === filt.s) && (filt.unit === 'all' || (S.topic ? unitOfTopic(S.topic).id : S.unit) === filt.unit) && (!filt.topic || S.topic === filt.topic))
-    .sort((a, b) => filt.s === 'all' ? orderKey(a) - orderKey(b) : (a.ep - b.ep));
+    .sort((a, b) => orderKey(a) - orderKey(b) || a.ep - b.ep);   // course order, in a series too (Topic 8 is EP 46)
   const f = $('feed');
   f.innerHTML = list.length ? list.map((S, i) => `<section class="shc" data-i="${i}"><div class="shp"><div class="shph"></div></div></section>`).join('') : `<div class="shnone">${L2('No Shorts here yet.', 'Inga innum Shorts illa.')}</div>`;
   if (obs) obs.disconnect();

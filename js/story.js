@@ -12,8 +12,73 @@
      scatter points on a graph and a line that moves round by round    { pts: [[x, y, 1|0]], xr, yr, xl, yl, lines: [[a, b, c, note]] }
      code    a few lines of Python typed out, then the output          { code, out }
      recap   what you learnt, and a button to the slides               { items }
-   Everything in a scene appears at its own time (data-at, seconds), driven by one clock that pause stops. */
+   Everything in a scene appears at its own time (data-at, seconds), driven by one clock that pause stops.
+   Voice: a scene's `ta` (Tamil script) is read aloud from a recording made by tools/tamil_voice.js (the same
+   Pallavi voice as Step2Code). The scene then lasts until the voice ends. A guess scene also has `whyTa`, read after
+   the tap. Without a recording the device's Tamil voice reads it (or its English voice reads `cap`). */
 window.STORIES = window.STORIES || {};
+
+/* ═════════ Tamil voice: one channel for the whole page ═════════ */
+const VOICE = (() => {
+  const KEY = 'ml-lab-voice', SKEY = 'ml-lab-voice-speed', SPEEDS = [1, 1.25, 1.5, 0.85];
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  let on = get(KEY) !== '0', speed = SPEEDS.includes(+get(SKEY)) ? +get(SKEY) : 1;
+  let owner = null, audio = null, run = 0, guard = 0;
+  /* the file name of a recording: <key>-<fingerprint of the text>.mp3. tools/tamil_voice.js names the files with this
+     same function, so a changed line never plays an old recording. */
+  const name = (k, text) => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); } return `${k}-${(h >>> 0).toString(16).padStart(8, '0')}.mp3`; };
+  const clip = (dir, k, ta, en) => ({ src: `audio/ta/${dir}/${name(k, ta)}`, ta, en: String(en || '').replace(/\*\*/g, '') });
+  const synth = () => typeof speechSynthesis !== 'undefined';
+  /* no recording: the device reads it (Tamil voice if it has one, else its English voice reads the English caption) */
+  function device(c, next){
+    if (!synth()) return next();
+    const tv = speechSynthesis.getVoices().find(v => /^ta/i.test(v.lang)), text = tv ? c.ta : c.en;
+    if (!text) return next();
+    let done = false; const fin = () => { if (!done){ done = true; clearTimeout(guard); next(); } };
+    const u = new SpeechSynthesisUtterance(text);
+    if (tv){ u.voice = tv; u.lang = tv.lang; } else u.lang = 'en-IN';
+    u.rate = speed; u.onend = u.onerror = fin;
+    clearTimeout(guard); guard = setTimeout(fin, (text.length / 7 / speed + 4) * 1000);   // some browsers never fire onend
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function stop(own){
+    if (own && own !== owner) return;
+    run++; owner = null; clearTimeout(guard);
+    if (audio){ audio.onended = audio.onerror = null; audio.pause(); audio = null; }
+    if (synth() && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+  }
+  /* play clips one after another; done('end') when all are read, done('blocked') when the browser wants a tap first */
+  function play(own, clips, done){
+    stop(); owner = own; const id = run;
+    const next = j => {
+      if (id !== run) return;
+      if (j >= clips.length){ owner = null; return done && done('end'); }
+      const c = clips[j], a = audio = new Audio(c.src);
+      a.playbackRate = speed;
+      a.onended = () => next(j + 1);
+      a.onerror = () => { if (id === run) device(c, () => next(j + 1)); };
+      const p = a.play();
+      if (p) p.catch(e => { if (id === run && e && e.name === 'NotAllowedError'){ stop(); done && done('blocked'); } });
+    };
+    next(0);
+  }
+  const pause = own => { if (own !== owner) return; if (audio) audio.pause(); if (synth()) speechSynthesis.pause(); };
+  const resume = own => { if (own !== owner) return; if (audio && audio.paused && !audio.ended) audio.play().catch(() => {}); if (synth()) speechSynthesis.resume(); };
+  const label = () => {
+    if (typeof document === 'undefined') return;
+    document.querySelectorAll('.svoice').forEach(b => { b.textContent = on ? '🔊' : '🔇'; b.classList.toggle('off', !on); b.title = on ? 'Tamil voice is on. Click to turn it off.' : 'Tamil voice is off. Click to turn it on.'; });
+    document.querySelectorAll('.sspeed').forEach(b => { b.textContent = speed + '×'; });
+  };
+  return {
+    name, clip, play, stop, pause, resume, label,
+    owns: own => !!own && own === owner,   // is this player's voice still talking?
+    isOn: () => on,
+    setOn: v => { on = v; put(KEY, v ? '1' : '0'); if (!v) stop(); label(); },
+    nextSpeed: () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; put(SKEY, speed); if (audio) audio.playbackRate = speed; label(); },
+  };
+})();
+
 const STORY = (() => {
   const hi = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<em>$1</em>');
   const at = (t, cls = '') => `class="sa ${cls}" data-at="${t}"`;
@@ -140,13 +205,40 @@ const STORY = (() => {
     },
   };
 
+  /* lines every Short shares: after a right / wrong guess, and the end card */
+  const TA = {
+    ok: 'சூப்பர்! கரெக்ட் ஆன்சர். ட்ராப்ல நீங்க மாட்டல.',
+    no: 'அச்சச்சோ, மாட்டிக்கிட்டீங்க! பரவாயில்ல, நிறைய பேர் இங்க தான் மாட்டுவாங்க.',
+    end: 'இப்போ நீங்களே லேப்ல கோட் ரன் பண்ணி ட்ரை பண்ணுங்க. அடுத்த ஷார்ட்டுக்கு மேல ஸ்வைப் பண்ணுங்க!',
+  };
+
   function mount(host, S, opt = {}){
     const box = document.createElement('div'); box.className = 'sty';
     host.prepend(box);
     let i = 0, t = 0, playing = false, last = 0, raf = 0, el = null;
     const total = S.scenes.reduce((a, s) => a + s.dur, 0);
+    /* voice of the scene on screen (opt.voiceId = the folder of its recordings: the Short's id, or sNN for a story).
+       Only a Short or story with Tamil lines of its own talks: shared lines alone (the end card) never switch the voice on. */
+    const VID = opt.voiceId && S.scenes.some(s => s.ta && !s.vid) ? opt.voiceId : null;
+    const clipsNow = () => {
+      const s = S.scenes[i]; if (!VID || !s || !el) return null;
+      const dir = s.vid || VID, k = s.vk ?? i;
+      if (s.t === 'guess' && el.dataset.ans){
+        const out = [VOICE.clip('_', el.dataset.ans, TA[el.dataset.ans], el.dataset.ans === 'ok' ? 'Correct!' : 'Trapped!')];
+        if (s.whyTa) out.push(VOICE.clip(dir, k + 'w', s.whyTa, s.why));
+        return out;
+      }
+      return s.ta ? [VOICE.clip(dir, k, s.ta, s.cap)] : null;
+    };
+    const hint = v => { const h = box.querySelector('.svhint'); if (h) h.hidden = !v; box.classList.toggle('vmuted', v); };
+    const speak = () => {
+      const c = clipsNow(); hint(false);
+      if (!c || !VOICE.isOn()) return VOICE.stop(box);
+      VOICE.play(box, c, r => { if (r === 'blocked') hint(true); });
+    };
+    const unmute = () => { speak(); if (!playing) resume(); };
     const poster = () => {
-      cancelAnimationFrame(raf); playing = false;
+      cancelAnimationFrame(raf); playing = false; VOICE.stop(box);
       box.className = 'sty poster';
       box.innerHTML = `<button class="spost" type="button">${BOT}<span class="spk">🎬 ${L2('60-second story', '60-second kadhai')} · ${Math.round(total)} s</span><span class="sph">${hi(S.hook)}</span><span class="spp"><span class="splay">▶</span> ${opt.seen ? L2('Watch again', 'Thirumba paarunga') : L2('Watch first, then read the slides', 'Modhalla idha paarunga, appuram slides')}</span></button>`;
       box.querySelector('.spost').onclick = () => { opt.onPlay && opt.onPlay(); start(0); };
@@ -155,10 +247,17 @@ const STORY = (() => {
     const shell = () => {
       box.className = 'sty' + vert;
       box.innerHTML = `${opt.badge ? `<div class="sepi"><span>${esc(opt.badge)}</span>${opt.brand ? `<b>${esc(opt.brand)}</b>` : ''}</div>` : ''}<div class="sbar">${S.scenes.map(() => '<span><i></i></span>').join('')}</div>
-        <div class="sstage"><div class="sscene"></div>${BOT}</div>
+        <div class="sstage"><div class="sscene"></div>${BOT}${VID ? `<button type="button" class="svhint" hidden>🔊 ${L2('Tap for the Tamil voice', 'Tamil voice-ku tap pannunga')}</button>` : ''}</div>
         <div class="scap"></div>
-        <div class="sctl"><button data-s="prev" title="Previous scene">⏮</button><button data-s="play" class="sp" title="Pause / play">⏸</button><button data-s="next" title="Next scene">⏭</button><button data-s="again" title="Watch from the start">↺</button><span class="sgrow"></span>${LANGBTN}${opt.vertical ? '' : `<button data-s="close" title="Close the story">✕ ${L2('Close', 'Mooda')}</button>`}</div>`;
-      box.querySelector('.sstage').onclick = e => { if (!e.target.closest('.sgo, button, a')) toggle(); };
+        <div class="sctl"><button data-s="prev" title="Previous scene">⏮</button><button data-s="play" class="sp" title="Pause / play">⏸</button><button data-s="next" title="Next scene">⏭</button><button data-s="again" title="Watch from the start">↺</button><span class="sgrow"></span>${VID ? '<button data-s="voice" class="svoice">🔊</button><button data-s="speed" class="sspeed" title="Voice speed">1×</button>' : ''}${LANGBTN}${opt.vertical ? '' : `<button data-s="close" title="Close the story">✕ ${L2('Close', 'Mooda')}</button>`}</div>`;
+      box.querySelector('.sstage').onclick = e => { if (e.target.closest('.sgo, button, a')) return; if (box.classList.contains('vmuted') && VOICE.isOn()) unmute(); else toggle(); };
+      const vb = box.querySelector('[data-s="voice"]');
+      if (vb){
+        vb.onclick = () => { VOICE.setOn(!VOICE.isOn()); if (VOICE.isOn()) speak(); else hint(false); };
+        box.querySelector('[data-s="speed"]').onclick = () => VOICE.nextSpeed();
+        box.querySelector('.svhint').onclick = e => { e.stopPropagation(); unmute(); };
+        VOICE.label();
+      }
       box.querySelector('[data-s="prev"]').onclick = () => go(Math.max(0, i - 1));
       box.querySelector('[data-s="next"]').onclick = () => (i < S.scenes.length - 1 ? go(i + 1) : opt.vertical ? (opt.onEnd && opt.onEnd()) : poster());
       box.querySelector('[data-s="play"]').onclick = toggle;
@@ -166,8 +265,8 @@ const STORY = (() => {
       const cl = box.querySelector('[data-s="close"]'); if (cl) cl.onclick = poster;
     };
     const answer = (s, pick) => {
-      if (el.dataset.ans) return; el.dataset.ans = '1';
-      const ok = pick === s.ans;
+      if (el.dataset.ans) return;
+      const ok = pick === s.ans; el.dataset.ans = ok ? 'ok' : 'no';
       el.querySelectorAll('.sopt').forEach((b, j) => { b.classList.add(j === s.ans ? 'right' : j === pick ? 'wrong' : 'off'); b.disabled = true; });
       el.querySelector('.sgwait').style.display = 'none';
       const r = el.querySelector('.sgres');
@@ -175,6 +274,7 @@ const STORY = (() => {
       r.classList.add('on');
       t = Math.max(t, s.hold || 2.2) + 0.01;
       opt.onAnswer && opt.onAnswer(ok);
+      speak();   // "correct / trapped", then the why
       if (!playing) resume();
     };
     const go = n => {
@@ -190,12 +290,14 @@ const STORY = (() => {
       el.querySelectorAll('.sopt').forEach(b => { b.onclick = e => { e.stopPropagation(); answer(s, +b.dataset.i); }; });
       const sh = el.querySelector('.sshare'); if (sh) sh.onclick = e => { e.stopPropagation(); opt.share(); };
       tick(0, true);
+      speak();
       if (!playing) resume();
     };
     const tick = (dt, first) => {
       t += dt;
-      const s = S.scenes[i];
+      const s = S.scenes[i], talking = VOICE.owns(box);
       if (s.t === 'guess' && !el.dataset.ans && t > (s.hold || 2.2)) t = s.hold || 2.2;   // wait for the tap
+      if (talking && t > s.dur) t = s.dur;   // the scene lasts until its voice ends
       if (UPD[s.t]) UPD[s.t](el, s, t);
       el.querySelectorAll('[data-at]').forEach(e => {
         const on = t >= +e.dataset.at, off = e.dataset.off && t >= +e.dataset.off;
@@ -206,15 +308,20 @@ const STORY = (() => {
         e.textContent = (+e.dataset.count * k).toFixed(+e.dataset.dec || 0);
       });
       box.querySelector('.sbar span:nth-child(' + (i + 1) + ') i').style.width = Math.min(100, t / s.dur * 100) + '%';
-      if (!first && t >= s.dur){ if (i < S.scenes.length - 1) go(i + 1); else { pause(); opt.onEnd && opt.onEnd(); } }
+      if (!first && t >= s.dur && !talking){ if (i < S.scenes.length - 1) go(i + 1); else { pause(); opt.onEnd && opt.onEnd(); } }
     };
-    const loop = now => { if (!playing) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; tick(dt); raf = requestAnimationFrame(loop); };
-    const resume = () => { playing = true; box.classList.remove('paused'); const b = box.querySelector('[data-s="play"]'); if (b) b.textContent = '⏸'; last = performance.now(); raf = requestAnimationFrame(loop); };
-    const pause = () => { playing = false; cancelAnimationFrame(raf); box.classList.add('paused'); const b = box.querySelector('[data-s="play"]'); if (b) b.textContent = '▶'; };
-    const toggle = () => (playing ? pause() : (i === S.scenes.length - 1 && t >= S.scenes[i].dur ? go(0) : resume()));
+    const loop = now => {
+      if (!playing) return;
+      if (!box.isConnected){ playing = false; VOICE.stop(box); return; }   // the page moved on (another topic)
+      if (!opt.vertical && box.offsetParent === null) return pause();     // its tab is hidden
+      const dt = Math.min(0.1, (now - last) / 1000); last = now; tick(dt); raf = requestAnimationFrame(loop);
+    };
+    const resume = () => { playing = true; box.classList.remove('paused'); const b = box.querySelector('[data-s="play"]'); if (b) b.textContent = '⏸'; VOICE.resume(box); last = performance.now(); raf = requestAnimationFrame(loop); };
+    const pause = () => { playing = false; cancelAnimationFrame(raf); box.classList.add('paused'); const b = box.querySelector('[data-s="play"]'); if (b) b.textContent = '▶'; VOICE.pause(box); };
+    const toggle = () => (playing ? pause() : (i === S.scenes.length - 1 && t >= S.scenes[i].dur && !VOICE.owns(box) ? go(0) : resume()));
     const start = n => { shell(); playing = false; go(n); };
     if (opt.autoplay) start(0); else if (opt.vertical){ shell(); go(0); pause(); } else poster();
-    return { stop: () => { cancelAnimationFrame(raf); playing = false; }, pause, play: () => (playing ? 0 : resume()), restart: () => go(0), seek: (n, tt) => { go(n); pause(); tick(tt); }, box };
+    return { stop: () => { cancelAnimationFrame(raf); playing = false; VOICE.stop(box); }, pause, play: () => (playing ? 0 : resume()), restart: () => go(0), seek: (n, tt) => { go(n); pause(); tick(tt); }, box };
   }
-  return { mount };
+  return { mount, TA };
 })();

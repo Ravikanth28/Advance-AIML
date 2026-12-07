@@ -1,24 +1,29 @@
-/* ML Traps 😱 · topics 23–44 · guess first, then the reveal (format: js/shorts.js) */
+/* ML Traps 😱 · topics 26–47 · guess first, then the reveal (format: js/shorts.js) */
 SHORTS.push(
-  { id: 'trap-23', s: 'trap', ep: 23, topic: 23, title: '95% accurate test… only **28%** chance?! 😱',
+  { id: 'trap-23', s: 'trap', ep: 23, topic: 26, title: '95% accurate test… only **28%** chance?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: '95% accurate test… only **28%** chance?! 😱', emo: '🧪',
         cap: 'A dengue card test is "95% accurate". Arun\'s card says positive. Everyone panics.',
-        tg: 'Dengue card test "95% accurate". Arun-oda card positive nu solludhu. Ellarum bayapadraanga.' },
+        tg: 'Dengue card test "95% accurate". Arun-oda card positive nu solludhu. Ellarum bayapadraanga.',
+        ta: 'ஒரு டெங்கு கார்டு டெஸ்ட், 95% அக்யூரேட். அருணுக்கு ரிசல்ட் பாசிட்டிவ். வீடே பதறுது!' },
       { t: 'guess', dur: 13, hold: 2.4, title: 'Guess **before** you scroll',
         q: 'The card catches 95% of dengue and clears 95% of healthy kids. In Arun\'s school, **2 in 100** kids have dengue. Arun is **positive**. Chance he really has dengue?',
         opts: ['about 95%', 'about 28%'], ans: 1,
         why: 'Picture 10,000 kids: 200 have dengue → **190** positive. 9,800 are healthy → **490** false positives. 190 ÷ 680 = **28%**.',
         whyTg: '10,000 kids-a yosinga: 200 per-kku dengue → **190** positive. 9,800 healthy → **490** false positive. 190 ÷ 680 = **28%**.',
-        cap: 'Most people say 95%. Tap your answer.', tg: 'Neraya per 95% solluvaanga. Unga answer-a tap pannunga.' },
+        cap: 'Most people say 95%. Tap your answer.', tg: 'Neraya per 95% solluvaanga. Unga answer-a tap pannunga.',
+        ta: 'கார்டு 95% சரியா காட்டும். ஆனா அருண் ஸ்கூல்ல நூத்துல ரெண்டு பேருக்கு தான் டெங்கு. நிஜமா டெங்கு இருக்க சான்ஸ் எவ்வளவு? கெஸ் பண்ணி டேப் பண்ணுங்க!',
+        whyTa: 'பத்தாயிரம் பசங்கள்ல 200 பேருக்கு டெங்கு, அதுல 190 பாசிட்டிவ். 9,800 ஹெல்தி பசங்கள்லயும் 490 பேருக்கு பொய்யா பாசிட்டிவ். 190-ஐ 680-ஆல வகுத்தா 28% தான்!' },
       { t: 'flow', dur: 7, title: 'Why? Healthy kids are **many**', boxes: ['10,000 kids', '200 dengue → **190** +', '9,800 healthy → **490** +', '190 ÷ 680 = **28%**'],
         cap: 'Like one crowd with a few thieves: even a good alarm rings more often for the many honest people.',
-        tg: 'Oru koottathula konjam thirudargal: nalla alarm-um adhigama honest makkalukku dhaan adikkum.' },
+        tg: 'Oru koottathula konjam thirudargal: nalla alarm-um adhigama honest makkalukku dhaan adikkum.',
+        ta: 'ஏன் இப்படி? ஹெல்தி பசங்க ரொம்ப அதிகம். கூட்டத்துல கொஞ்சம் திருடங்க இருந்தா, நல்ல அலாரம் கூட நல்லவங்களுக்கு தான் அதிகமா அடிக்கும்.' },
       { t: 'code', dur: 7, title: 'Check it in **Python** 🐍', code: 'sens, spec, prior = 0.95, 0.95, 0.02\nev = sens * prior + (1 - spec) * (1 - prior)\nprint(round(sens * prior / ev, 2))', out: '0.28',
         cap: 'Bayes: posterior = likelihood × prior ÷ evidence. The base rate is the trap.',
-        tg: 'Bayes: posterior = likelihood × prior ÷ evidence. Base rate dhaan trap.' },
+        tg: 'Bayes: posterior = likelihood × prior ÷ evidence. Base rate dhaan trap.',
+        ta: 'பைதான்ல செக் பண்ணலாம். லைக்லிஹுட் பெருக்கல் ப்ரையர், வகுத்தல் எவிடன்ஸ். ஆன்சர் 0.28. இங்க பேஸ் ரேட் தான் ட்ராப்!' },
     ] },
-  { id: 'trap-24', s: 'trap', ep: 24, topic: 24, title: 'One **new word** turns Amma into spam?! 😱',
+  { id: 'trap-24', s: 'trap', ep: 24, topic: 27, title: 'One **new word** turns Amma into spam?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Amma\'s SMS marked **spam**?! 😱', emo: '👩‍🦳',
         cap: 'Amma texts "lottery ticket for temple, come early". The spam filter blocks it. Why?',
@@ -36,7 +41,7 @@ SHORTS.push(
         cap: 'Add 1 to each count: unseen words get a small chance, not zero. Amma\'s SMS is safe again.',
         tg: 'Ovvoru count-kum 1 add pannunga: pudhu word-ku chinna chance, zero illa. Amma SMS safe.' },
     ] },
-  { id: 'trap-25', s: 'trap', ep: 25, topic: 25, title: '5 friends vote… still **70%**?! 😱',
+  { id: 'trap-25', s: 'trap', ep: 25, topic: 28, title: '5 friends vote… still **70%**?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: '5 friends, **one** answer? 😱', emo: '👥',
         cap: 'Five friends each get quiz answers right 70% of the time. They vote. Better than one?',
@@ -54,7 +59,7 @@ SHORTS.push(
         cap: 'Chance that at least 3 of 5 are right. An ensemble needs models that disagree.',
         tg: '5-la kuraindhadhu 3 correct aagura chance. Ensemble-ku disagree panra models venum.' },
     ] },
-  { id: 'trap-26', s: 'trap', ep: 26, topic: 26, title: 'Pick 100 from 100… only **63** different?! 😱',
+  { id: 'trap-26', s: 'trap', ep: 26, topic: 29, title: 'Pick 100 from 100… only **63** different?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: '100 chits, **100 picks** 😱', emo: '🎲',
         cap: '100 roll-number chits in a box. Pick one, note it, put it back. Do it 100 times.',
@@ -72,7 +77,7 @@ SHORTS.push(
         cap: 'Test each tree on the rows it never saw. Bagging grades itself, no extra data needed.',
         tg: 'Ovvoru tree-um paarkkadha rows-la test pannunga. Bagging thaane mark podum, extra data venaam.' },
     ] },
-  { id: 'trap-27', s: 'trap', ep: 27, topic: 27, title: '16 features… a forest looks at only **4**?! 😱',
+  { id: 'trap-27', s: 'trap', ep: 27, topic: 30, title: '16 features… a forest looks at only **4**?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: '16 clues, but the forest uses **4**? 😱', emo: '🌲',
         cap: 'Your placement data has 16 columns. Each split in a random forest gets to see only some.',
@@ -90,7 +95,7 @@ SHORTS.push(
         cap: 'Random rows plus random columns: that double randomness is the whole trick.',
         tg: 'Random rows plus random columns: indha double randomness dhaan muzhu trick.' },
     ] },
-  { id: 'trap-28', s: 'trap', ep: 28, topic: 28, title: 'A model that is wrong 70%… is **useful**?! 😱',
+  { id: 'trap-28', s: 'trap', ep: 28, topic: 31, title: 'A model that is wrong 70%… is **useful**?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Wrong 70% of the time… **keep** it? 😱', emo: '🙃',
         cap: 'In AdaBoost, one weak model gets 70% of the weighted points wrong. Throw it away?',
@@ -107,7 +112,7 @@ SHORTS.push(
         cap: 'α = ½ ln((1 − ε) / ε). A coin toss gets zero say. A reliable liar gets a flipped say.',
         tg: 'α = ½ ln((1 − ε) / ε). Coin toss-ku zero. Eppovum poi sollravan-ku flip panna vote.' },
     ] },
-  { id: 'trap-29', s: 'trap', ep: 29, topic: 29, title: 'Add λ and the leaf **halves**?! 😱',
+  { id: 'trap-29', s: 'trap', ep: 29, topic: 32, title: 'Add λ and the leaf **halves**?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'XGBoost leaf: **2.0** or less? 😱', emo: '🍃',
         cap: 'An XGBoost leaf holds 6 rows. Their gradients add up to −12. What does the leaf predict?',
@@ -122,7 +127,7 @@ SHORTS.push(
         cap: 'With 60 rows λ barely matters. With 6 rows the leaf is halved. Few rows → trusted less.',
         tg: '60 rows-ku λ konjam dhaan. 6 rows-ku leaf paadhi aagum. Kammi rows → kammi nambikkai.' },
     ] },
-  { id: 'trap-30', s: 'trap', ep: 30, topic: 30, title: '1 lakh values, only **254** checks?! 😱',
+  { id: 'trap-30', s: 'trap', ep: 30, topic: 33, title: '1 lakh values, only **254** checks?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'How is LightGBM so **fast**? 😱', emo: '⚡',
         cap: 'An income column has 1,00,000 different values. A tree must find the best place to split.',
@@ -140,7 +145,7 @@ SHORTS.push(
         cap: 'About 394 times fewer checks per column. That is the "light" in LightGBM.',
         tg: 'Ovvoru column-kum 394 madangu kammi checks. Adhu dhaan LightGBM-oda "light".' },
     ] },
-  { id: 'trap-31', s: 'trap', ep: 31, topic: 31, title: 'The manager trusts the **wrong** expert 😱',
+  { id: 'trap-31', s: 'trap', ep: 31, topic: 34, title: 'The manager trusts the **wrong** expert 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Who will the manager **trust**? 😱', emo: '🧑‍💼',
         cap: 'Stacking: a meta-model learns which base model to trust. But which data does it learn from?',
@@ -160,7 +165,7 @@ SHORTS.push(
         cap: 'Each base model predicts only rows it never trained on. Then the manager sees the truth.',
         tg: 'Ovvoru base model-um train pannadha rows-a mattum predict pannum. Appo manager-ku unmai theriyum.' },
     ] },
-  { id: 'trap-32', s: 'trap', ep: 32, topic: 32, title: 'Friend is going, still **skip** class?! 😱',
+  { id: 'trap-32', s: 'trap', ep: 32, topic: 35, title: 'Friend is going, still **skip** class?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Go to class or **skip**? 😱', emo: '☔',
         cap: 'A neuron decides for Karthik: rain, exam today, friend going. Each clue has a weight.',
@@ -177,7 +182,7 @@ SHORTS.push(
         cap: 'A big negative weight (rain) beats a small positive one (friend). Weights are opinions.',
         tg: 'Periya negative weight (mazhai) chinna positive (friend)-a beat pannum. Weights dhaan opinions.' },
     ] },
-  { id: 'trap-33', s: 'trap', ep: 33, topic: 33, title: 'ReLU of −3 is **3**?! 😱',
+  { id: 'trap-33', s: 'trap', ep: 33, topic: 36, title: 'ReLU of −3 is **3**?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Switch or **volume knob**? 😱', emo: '🔊',
         cap: 'Two famous activations: ReLU and sigmoid. Feed them −3, 0 and 2. Easy marks?',
@@ -194,7 +199,7 @@ SHORTS.push(
         cap: 'Sigmoid and tanh are volume knobs that flatten out. ReLU is a one-way gate.',
         tg: 'Sigmoid, tanh volume knob maadhiri, flat aagum. ReLU one-way gate.' },
     ] },
-  { id: 'trap-34', s: 'trap', ep: 34, topic: 34, title: '3 → 4 → 2 has **26** numbers to learn?! 😱',
+  { id: 'trap-34', s: 'trap', ep: 34, topic: 37, title: '3 → 4 → 2 has **26** numbers to learn?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Count the **knobs** 😱', emo: '🕸️',
         cap: 'A tiny network: 3 inputs, 4 hidden neurons, 2 outputs. How many numbers does it learn?',
@@ -213,7 +218,7 @@ SHORTS.push(
         cap: 'A 28×28 handwritten digit network already learns over one lakh numbers.',
         tg: '28×28 handwritten digit network-e oru lakh-ku mela numbers kathukkum.' },
     ] },
-  { id: 'trap-35', s: 'trap', ep: 35, topic: 35, title: 'z = 0… pass or **fail**? 😱',
+  { id: 'trap-35', s: 'trap', ep: 35, topic: 38, title: 'z = 0… pass or **fail**? 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Exactly **on the line** 😱', emo: '📏',
         cap: 'A perceptron predicts pass (1) or fail (0). Priya lands exactly on its line: z = 0.',
@@ -228,7 +233,7 @@ SHORTS.push(
         cap: 'The perceptron only learns from mistakes. Check the > sign: it decides the borderline cases.',
         tg: 'Perceptron mistakes-la irundhu dhaan kathukkum. > sign-a paarunga: borderline-a adhu dhaan decide pannum.' },
     ] },
-  { id: 'trap-36', s: 'trap', ep: 36, topic: 36, title: 'Hebb\'s rule… weight **explodes**?! 😱',
+  { id: 'trap-36', s: 'trap', ep: 36, topic: 39, title: 'Hebb\'s rule… weight **explodes**?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Fire together, wire **forever**? 😱', emo: '🔥',
         cap: 'Hebb: when input and output fire together, make the link stronger. Run it 5 times.',
@@ -243,7 +248,7 @@ SHORTS.push(
         cap: 'Plain Hebb has no brake: the weight keeps growing. Oja\'s rule adds a brake that keeps it in check.',
         tg: 'Plain Hebb-ku brake illa: weight valandhe pogum. Oja\'s rule oru brake podum.' },
     ] },
-  { id: 'trap-37', s: 'trap', ep: 37, topic: 37, title: 'Answer is right… weight **still** changes?! 😱',
+  { id: 'trap-37', s: 'trap', ep: 37, topic: 40, title: 'Answer is right… weight **still** changes?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Right answer, still **learning**? 😱', emo: '🎯',
         cap: 'Target is 1. The neuron outputs 0.4. A step function would round it to 1: "correct".',
@@ -258,7 +263,7 @@ SHORTS.push(
         cap: 'The perceptron stops at "correct". The delta rule keeps going until the output is close to the target.',
         tg: 'Perceptron "correct"-la nikkum. Delta rule output target-ku pakkathula varra varai pogum.' },
     ] },
-  { id: 'trap-38', s: 'trap', ep: 38, topic: 38, title: 'One neuron **cannot** do XOR 😱',
+  { id: 'trap-38', s: 'trap', ep: 38, topic: 41, title: 'One neuron **cannot** do XOR 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Tea or coffee, **not both** ☕ 😱', emo: '🤔',
         cap: 'Canteen offer: free biscuit if you buy tea OR coffee, but not both. That is XOR.',
@@ -278,7 +283,7 @@ SHORTS.push(
         cap: 'Add a hidden layer and XOR becomes easy. That is the next topic.',
         tg: 'Hidden layer serthaa XOR easy. Adhu adutha topic.' },
     ] },
-  { id: 'trap-39', s: 'trap', ep: 39, topic: 39, title: '10 layers… still **one line**?! 😱',
+  { id: 'trap-39', s: 'trap', ep: 39, topic: 42, title: '10 layers… still **one line**?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Deep network, **flat** brain? 😱', emo: '🧠',
         cap: 'Arjun stacks 10 layers to solve XOR. He forgets the activation functions.',
@@ -298,7 +303,7 @@ SHORTS.push(
         cap: 'The bend (activation) between layers is what makes depth useful.',
         tg: 'Layers naduvula irukkura bend (activation) dhaan depth-a useful aakkudhu.' },
     ] },
-  { id: 'trap-40', s: 'trap', ep: 40, topic: 40, title: 'Deeper network… **fewer** weights?! 😱',
+  { id: 'trap-40', s: 'trap', ep: 40, topic: 43, title: 'Deeper network… **fewer** weights?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Wide or **deep**: which is bigger? 😱', emo: '🏗️',
         cap: 'Two designs for 100 inputs and 10 classes. One is wide, one is deep.',
@@ -315,7 +320,7 @@ SHORTS.push(
       { t: 'bars', dur: 5, title: 'Parameters', items: [['A 100-50-10', 1, '5,560'], ['B 100-25-25-10', 0.618, '3,435', 'good']],
         cap: 'Depth is not size. Count before you guess.', tg: 'Depth-um size-um onnu illa. Guess panradhukku munnaadi count pannunga.' },
     ] },
-  { id: 'trap-41', s: 'trap', ep: 41, topic: 41, title: '95% accurate and catches **zero** fraud 😱',
+  { id: 'trap-41', s: 'trap', ep: 41, topic: 44, title: '95% accurate and catches **zero** fraud 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'A lazy model gets **95%**?! 😱', emo: '💳',
         cap: 'A bank checks 1,000 card payments. 50 are fraud. A lazy model says "safe" to every one.',
@@ -330,7 +335,7 @@ SHORTS.push(
         cap: 'Accuracy hides the problem. Cross-entropy −ln p hits a confident wrong answer very hard.',
         tg: 'Accuracy problem-a maraikkum. Cross-entropy −ln p confident-aana thappu answer-a gattiyaa adikkum.' },
     ] },
-  { id: 'trap-42', s: 'trap', ep: 42, topic: 42, title: 'Chain rule: **8** or 24?! 😱',
+  { id: 'trap-42', s: 'trap', ep: 42, topic: 45, title: 'Chain rule: **8** or 24?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Sambar too salty: blame **how much**? 😱', emo: '🍲',
         cap: 'Salt changes the masala, the masala changes the taste. Backprop follows that chain.',
@@ -345,7 +350,7 @@ SHORTS.push(
         cap: 'Backprop multiplies the local slopes from the loss back to each weight. Skip one, and the blame is wrong.',
         tg: 'Backprop loss-la irundhu ovvoru weight varai local slopes-a multiply pannum. Onnu vittaa blame thappu.' },
     ] },
-  { id: 'trap-43', s: 'trap', ep: 43, topic: 43, title: 'Error is −0.2… delta is **−0.032**?! 😱',
+  { id: 'trap-43', s: 'trap', ep: 43, topic: 46, title: 'Error is −0.2… delta is **−0.032**?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Off by 0.2, fix by **0.2**? 😱', emo: '✍️',
         cap: 'A sigmoid output neuron says 0.8. The target is 1. How big is its delta?',
@@ -362,7 +367,7 @@ SHORTS.push(
         cap: 'A saturated sigmoid passes almost no blame back. That is the vanishing gradient in one line.',
         tg: 'Saturate aana sigmoid kitta thatta blame anuppaadhu. Adhu dhaan vanishing gradient, oru line-la.' },
     ] },
-  { id: 'trap-44', s: 'trap', ep: 44, topic: 44, title: 'Momentum makes steps **10×** bigger?! 😱',
+  { id: 'trap-44', s: 'trap', ep: 44, topic: 47, title: 'Momentum makes steps **10×** bigger?! 😱',
     scenes: [
       { t: 'ask', dur: 4, title: 'Rolling down a **flat** slope ⛷️ 😱', emo: '⛷️',
         cap: 'The gradient stays 1.0 on a long flat stretch. Momentum keeps 90% of the last step.',
@@ -376,5 +381,22 @@ SHORTS.push(
       { t: 'bars', dur: 7, title: 'Step size **builds up**', items: [['after 1 step', 0.1, '1.00'], ['after 5', 0.41, '4.10'], ['after 10', 0.651, '6.51'], ['after 50', 0.995, '9.95', 'good']],
         cap: 'On flat ground momentum speeds you up 10×. In a valley the swings cancel. That is why it helps.',
         tg: 'Flat-la momentum 10× speed kudukkum. Valley-la aattam cancel aagum. Adhaan help pannudhu.' },
+    ] },
+  { id: 'trap-45', s: 'trap', ep: 45, topic: 48, title: 'Dropout drops half… and the rest **double**? 😱',
+    scenes: [
+      { t: 'ask', dur: 4, title: 'Guess **before** you scroll', emo: '🎲',
+        cap: 'Dropout switches off random neurons while training. Keep probability 0.5. What happens to the ones that stay?',
+        tg: 'Dropout training-la random neurons-a off pannum. Keep probability 0.5. Irukkuradhukku enna aagum?' },
+      { t: 'guess', dur: 13, hold: 2.4, tag: '⚠️ INTERVIEW QUESTION · even toppers get trapped!', title: 'What does it **print**?',
+        code: 'import numpy as np\na = np.array([2.0, 4.0, 6.0, 8.0])\nmask = np.array([1, 0, 1, 0])\nprint(a * mask / 0.5)',
+        opts: ['[2. 0. 6. 0.]', '[ 4.  0. 12.  0.]'], ans: 1,
+        why: '**Inverted dropout** divides the survivors by the keep probability 0.5, so the expected total stays the same.',
+        whyTg: '**Inverted dropout** irukkura neurons-a keep probability 0.5-aal divide pannum, so expected total maaraadhu.',
+        cap: 'Most people say the survivors keep their value. Tap your answer.',
+        tg: 'Neraya per survivors adhe value nu solluvaanga. Unga answer-a tap pannunga.' },
+      { t: 'table', dur: 8, title: 'Training vs **test** time', heads: ['', 'Training', 'Test'],
+        rows: [['Neurons', 'half off', 'all on'], ['Scale', '÷ 0.5', 'none'], ['Sum (avg)', '20', '20']], hl: [2], step: 0.5,
+        cap: 'Because of the ÷ 0.5 in training, the test network needs no change: the average sum is 20 both times.',
+        tg: 'Training-la ÷ 0.5 irukkuradhaala test network-la edhuvum maatha vendaam: average sum rendu time-um 20.' },
     ] },
 );

@@ -32,6 +32,13 @@
 .sctl .sp{background:var(--sk);color:#06302d;border-color:var(--sk);font-weight:700;min-width:44px}
 .sctl .langbtn{background:rgba(255,255,255,.07);color:var(--sw);border-color:rgba(255,255,255,.2)}
 .sgrow{flex:1}
+/* Tamil voice: on/off, speed, and the "tap for voice" hint when the browser blocks sound before the first tap */
+.sctl .svoice{font-size:1em;min-width:40px}
+.sctl .svoice.off{opacity:.55}
+.sctl .sspeed{min-width:46px;font-weight:700;font-variant-numeric:tabular-nums}
+.svhint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;border:0;border-radius:999px;padding:9px 16px;
+  background:var(--sk2);color:#3a2500;font-weight:700;font-size:.9em;box-shadow:0 6px 18px -6px rgba(0,0,0,.5);animation:spulse 2s infinite;white-space:nowrap}
+.svhint[hidden]{display:none}
 .sty.paused .sbot,.sty.paused .splay,.sty.paused .eye{animation-play-state:paused}
 
 /* everything with a time appears on cue */

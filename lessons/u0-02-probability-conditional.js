@@ -421,7 +421,7 @@ const SLIDES = [
     <div class="fbox">${tex(R`P(\text{Sick} \mid +) = \frac{90}{585} = 0.1538 \qquad \text{(only about 15\%!)}`)}</div>
     <p>The same thing with formulas is <b>Bayes' rule</b>: the multiplication rule written both ways, with the total probability below.</p>
     <div class="fbox">${tex(R`P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)} = \frac{0.9 \times 0.01}{0.9 \times 0.01 + 0.05 \times 0.99} = \frac{0.009}{0.0585} = 0.1538`)}</div>
-    <div class="remember">Because healthy people are so many, their 5% false alarms (495) outnumber the real cases (90). Unit III, Topics 23–24 (Bayes' theorem and naive Bayes) goes deep; here we only need the idea: <b>P(A | B) and P(B | A) are different, and Bayes connects them.</b></div>`,
+    <div class="remember">Because healthy people are so many, their 5% false alarms (495) outnumber the real cases (90). Unit III, Topics 26–27 (Bayes' theorem and naive Bayes) goes deep; here we only need the idea: <b>P(A | B) and P(B | A) are different, and Bayes connects them.</b></div>`,
     tb: `
     <p class="big">Oru disease <b>1%</b> makkalukku irukku. Oru test sick aanavangala <b>90%</b> pidikkum, aana healthy aanavangalukkum <b>5%</b> "positive" sollum. Ravi-ku positive. Avan nijamaave sick-aa irukka chance?</p>
     <p>Niraiya per 90% nu guess pannuvaanga. Badhilaa <b>10,000 per</b>-a vechu ennunga (natural frequencies):</p>
@@ -432,7 +432,7 @@ const SLIDES = [
     <div class="fbox">${tex(R`P(\text{Sick} \mid +) = \frac{90}{585} = 0.1538 \qquad \text{(kittatthatta 15\% mattum!)}`)}</div>
     <p>Idhaye formulas-la ezhudhunaa <b>Bayes rule</b>: multiplication rule-a rendu vazhiyilum ezhudhi, keezha total probability.</p>
     <div class="fbox">${tex(R`P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)} = \frac{0.9 \times 0.01}{0.9 \times 0.01 + 0.05 \times 0.99} = \frac{0.009}{0.0585} = 0.1538`)}</div>
-    <div class="remember">Healthy makkal romba adhigam, so avangaloda 5% false alarms (495) real cases (90)-a vida adhigam. Unit III, Topics 23–24 (Bayes theorem, naive Bayes) aazhamaa pogum; inga idea mattum podhum: <b>P(A | B)-um P(B | A)-um vera vera, Bayes avangala connect pannum.</b></div>`,
+    <div class="remember">Healthy makkal romba adhigam, so avangaloda 5% false alarms (495) real cases (90)-a vida adhigam. Unit III, Topics 26–27 (Bayes theorem, naive Bayes) aazhamaa pogum; inga idea mattum podhum: <b>P(A | B)-um P(B | A)-um vera vera, Bayes avangala connect pannum.</b></div>`,
     help: { say: 'Imagine 10,000 people, split them by sick/healthy, then by test result. Among all positives, count the sick ones.',
       formula: [[R`P(B \mid A) = \frac{P(A \mid B)P(B)}{P(A)}`, L2s('Bayes\' rule', 'Bayes rule')], [R`P(A) = P(A\mid B)P(B) + P(A\mid B')P(B')`, L2s('the denominator, by total probability', 'denominator, total probability-aal')]],
       symbols: [[T(R`P(\text{Sick})`), L2s('prior: chance before the test (prevalence)', 'prior: test-ku munnaadi chance (prevalence)'), '0.01'], [T(R`P(+\mid\text{Sick})`), L2s('sensitivity: the test catches the sick', 'sensitivity: test sick-a pidikkum'), '0.90'], [T(R`P(+\mid\text{Healthy})`), L2s('false positive rate', 'false positive rate'), '0.05'], [T(R`P(\text{Sick}\mid +)`), L2s('posterior: chance after a positive test', 'posterior: positive-ku appuram chance'), '0.1538']],
@@ -479,7 +479,7 @@ const SLIDES = [
       <tr><td>All 200 students</td><td>142 Pass, 58 Fail</td><td>0.71, 0.29</td><td>0.869</td><td>0.412</td></tr>
       <tr><td>High attendance only</td><td>102 Pass, 18 Fail</td><td>0.85, 0.15</td><td>0.610</td><td>0.255</td></tr>
       <tr><td>Low attendance only</td><td>40 Pass, 40 Fail</td><td>0.50, 0.50</td><td>1.000</td><td>0.500</td></tr></table>
-    <p>The p<sub>i</sub> inside the High group are <b>conditional probabilities</b> ${T(R`P(\text{Pass} \mid \text{High})`)}. A tree that asks "attendance high?" first makes the High branch purer (entropy 0.610 &lt; 0.869). Topic 9 (entropy), Topic 14 (Gini) build directly on these p<sub>i</sub>.</p>
+    <p>The p<sub>i</sub> inside the High group are <b>conditional probabilities</b> ${T(R`P(\text{Pass} \mid \text{High})`)}. A tree that asks "attendance high?" first makes the High branch purer (entropy 0.610 &lt; 0.869). Topic 12 (entropy), Topic 17 (Gini) build directly on these p<sub>i</sub>.</p>
     <div class="remember">Every impurity measure of a decision tree is a formula in the class proportions p<sub>i</sub>, and those are just probabilities from counting.</div>`,
     tb: `
     <p>Endha group examples-kullayum class ${T('i')}-oda pangu oru probability:</p>
@@ -489,10 +489,10 @@ const SLIDES = [
       <tr><td>Ella 200 students</td><td>142 Pass, 58 Fail</td><td>0.71, 0.29</td><td>0.869</td><td>0.412</td></tr>
       <tr><td>High attendance mattum</td><td>102 Pass, 18 Fail</td><td>0.85, 0.15</td><td>0.610</td><td>0.255</td></tr>
       <tr><td>Low attendance mattum</td><td>40 Pass, 40 Fail</td><td>0.50, 0.50</td><td>1.000</td><td>0.500</td></tr></table>
-    <p>High group-kulla irukura p<sub>i</sub> = <b>conditional probabilities</b> ${T(R`P(\text{Pass} \mid \text{High})`)}. "Attendance high-aa?" nu modhalla kekkura tree High branch-a purer aakkum (entropy 0.610 &lt; 0.869). Topic 9 (entropy), Topic 14 (Gini) indha p<sub>i</sub> mela dhaan kattapadudhu.</p>
+    <p>High group-kulla irukura p<sub>i</sub> = <b>conditional probabilities</b> ${T(R`P(\text{Pass} \mid \text{High})`)}. "Attendance high-aa?" nu modhalla kekkura tree High branch-a purer aakkum (entropy 0.610 &lt; 0.869). Topic 12 (entropy), Topic 17 (Gini) indha p<sub>i</sub> mela dhaan kattapadudhu.</p>
     <div class="remember">Decision tree-oda ovvoru impurity measure-um class proportions p<sub>i</sub>-la oru formula; avai counting-la vara probabilities dhaan.</div>`,
     help: { say: 'Count each class in the group and divide by the group size. These p_i always add to 1, and they are the only input that entropy and Gini need.',
-      formula: [[R`p_i = n_i / n`, L2s('class proportion', 'class proportion')], [R`\text{Gini} = 1 - \sum_i p_i^2`, L2s('Gini impurity (Topic 14)', 'Gini impurity (Topic 14)')]],
+      formula: [[R`p_i = n_i / n`, L2s('class proportion', 'class proportion')], [R`\text{Gini} = 1 - \sum_i p_i^2`, L2s('Gini impurity (Topic 17)', 'Gini impurity (Topic 17)')]],
       steps: [['Play Tennis proportions:', R`p_{yes} = \tfrac{9}{14} = 0.643,\ p_{no} = \tfrac{5}{14} = 0.357`], ['They add to 1:', R`0.643 + 0.357 = 1`], ['Gini:', R`1 - (0.643^2 + 0.357^2) = 1 - \tfrac{81 + 25}{196} = 0.459`], ['High group (a conditional probability):', R`p_{pass} = P(\text{Pass}\mid\text{High}) = 0.85`], ['Gini of the High group:', R`1 - (0.85^2 + 0.15^2) = 1 - 0.745 = 0.255`]],
       answer: 'p_i = count ÷ group size. Play Tennis: 0.643, 0.357 → Gini 0.459, entropy 0.940.',
       tg: { say: 'Group-la ovvoru class-ayum enni group size-aal divide pannunga. Indha p_i eppovum add panna 1; entropy, Gini-ku venumaana ore input idhu dhaan.',
@@ -638,7 +638,7 @@ const MATHLAB = [
       pick(0);
     } },
 
-  { t: 'Bayes preview: the medical test', tag: 'Preview of Topic 23',
+  { t: 'Bayes preview: the medical test', tag: 'Preview of Topic 26',
     intro: { word: 'Prior, likelihood and posterior', plain: 'The <b>prior</b> is the chance of disease before the test (how common it is). The test result updates it to the <b>posterior</b>, the chance after the test. A rare disease stays fairly unlikely even after a positive test.',
       maths: `${T(R`P(D\mid +) = \frac{P(+\mid D)P(D)}{P(+\mid D)P(D) + P(+\mid D')P(D')}`)}`,
       ml: 'Naive Bayes classifiers (Unit III) use exactly this update: start from class proportions (priors), multiply by how likely the features are in each class, and normalise.',
@@ -683,11 +683,11 @@ const MATHLAB = [
   { t: 'Class proportions p<sub>i</sub>, entropy and Gini', tag: 'Link to trees',
     intro: { word: 'Class proportion p<sub>i</sub>', plain: 'In a group of n examples with k of class Yes, p = k / n is the probability that a randomly picked example is Yes. Entropy and Gini turn this p into one "how mixed" number.',
       maths: `${T(R`p = k/n`)}, ${T(R`H(p) = -p\log_2 p - (1-p)\log_2(1-p)`)}, ${T(R`\text{Gini}(p) = 1 - p^2 - (1-p)^2`)}.`,
-      ml: 'Decision trees (Topics 9, 13, 14) compute these numbers at every node from the class counts. A pure node (p = 0 or 1) needs no more questions.',
+      ml: 'Decision trees (Topics 12, 16, 17) compute these numbers at every node from the class counts. A pure node (p = 0 or 1) needs no more questions.',
       eg: 'k = 9, n = 14 → p = 0.643, H = 0.940, Gini = 0.459.',
       tg: { plain: 'n examples group-la k Yes-na, p = k / n = random-aa edukkura example Yes-aa irukka probability. Entropy, Gini indha p-a oru "evlo mix" number-aa maathum.',
         maths: `${T(R`p = k/n`)}, ${T(R`H(p) = -p\log_2 p - (1-p)\log_2(1-p)`)}, ${T(R`\text{Gini}(p) = 1 - p^2 - (1-p)^2`)}.`,
-        ml: 'Decision trees (Topics 9, 13, 14) ovvoru node-layum class counts-la irundhu indha numbers-a kandupidikkum. Pure node (p = 0 illa 1)-ku innum questions venaam.',
+        ml: 'Decision trees (Topics 12, 16, 17) ovvoru node-layum class counts-la irundhu indha numbers-a kandupidikkum. Pure node (p = 0 illa 1)-ku innum questions venaam.',
         eg: 'k = 9, n = 14 → p = 0.643, H = 0.940, Gini = 0.459.' } },
     say: 'Move <b>n</b> (group size) and <b>k</b> (number of Yes). The blue curve is entropy, the purple dashed curve is Gini; the dot is your group. Zones: green = nearly pure (p ≤ 0.1 or ≥ 0.9), amber = somewhat mixed, red = very mixed (0.3 to 0.7).',
     say_tg: '<b>n</b> (group size), <b>k</b> (Yes ennikkai)-a nagatthunga. Blue curve = entropy, purple dashed = Gini; dot = unga group. Zones: green = kittatthatta pure (p ≤ 0.1 illa ≥ 0.9), amber = konjam mix, red = romba mix (0.3–0.7).',
@@ -1264,7 +1264,7 @@ const EXAM = {
       a: `If ${T(R`B_1, \ldots, B_k`)} are mutually exclusive and together cover S (a partition), then for any event A: ${T(R`P(A) = \sum_{i=1}^{k} P(B_i)\,P(A\mid B_i)`)}. Example: ${T(R`P(\text{Pass}) = 0.6(0.85) + 0.4(0.5) = 0.71`)}.`,
       tg: { q: 'Total probability law sollunga.', a: 'Partition B_i (overlap illa, S-a cover) irundhaa P(A) = Σ P(B_i)P(A | B_i). Students example-oda ezhudhunga.' } },
     { q: 'State Bayes\' theorem and name its terms.', co: CO, k: 'K1',
-      a: `${T(R`P(B\mid A) = \frac{P(A\mid B)\,P(B)}{P(A)}`)}, with ${T(R`P(A) = \sum_i P(A\mid B_i)P(B_i)`)}. P(B) = <b>prior</b>, P(A | B) = <b>likelihood</b>, P(A) = <b>evidence</b> (normaliser), P(B | A) = <b>posterior</b>. (Detailed study: Unit III, Topics 23–24.)`,
+      a: `${T(R`P(B\mid A) = \frac{P(A\mid B)\,P(B)}{P(A)}`)}, with ${T(R`P(A) = \sum_i P(A\mid B_i)P(B_i)`)}. P(B) = <b>prior</b>, P(A | B) = <b>likelihood</b>, P(A) = <b>evidence</b> (normaliser), P(B | A) = <b>posterior</b>. (Detailed study: Unit III, Topics 26–27.)`,
       tg: { q: 'Bayes theorem sollunga, adhoda terms-ku peru vainga.', a: 'Formula + prior, likelihood, evidence, posterior. Denominator total probability nu kooda ezhudhunga.' } },
     { q: 'Explain with an example why P(A | B) is generally not equal to P(B | A).', co: CO, k: 'K2',
       a: `Medical test, prevalence 1%, sensitivity 90%, false positive rate 5%: ${T(R`P(+\mid D) = 0.9`)} but ${T(R`P(D\mid +) = \tfrac{0.009}{0.0585} = 0.1538`)}. They divide the same joint by different worlds: ${T(R`P(A\mid B) = P(A\cap B)/P(B)`)}, ${T(R`P(B\mid A) = P(A\cap B)/P(A)`)}.`,
@@ -1366,7 +1366,7 @@ const EXAM = {
         <li><b>Union</b> <span class="mk">1 mark</span> ${T(R`0.3 + 0.25 - 0.2 = 0.35`)}.</li>
         <li><b>Independence</b> <span class="mk">2 marks</span> ${T(R`0.8 \ne 0.3`)} (or ${T(R`0.2 \ne 0.3 \times 0.25 = 0.075`)}) → dependent.</li>
         <li><b>Bayes</b> <span class="mk">2 marks</span> ${T(R`\frac{0.6667 \times 0.3}{0.25} = 0.8`)} ✓.</li>
-        <li><b>ML use</b> <span class="mk">1 mark</span> spam filters (naive Bayes, Topic 24) combine such conditional probabilities of words.</li></ol>`,
+        <li><b>ML use</b> <span class="mk">1 mark</span> spam filters (naive Bayes, Topic 27) combine such conditional probabilities of words.</li></ol>`,
       tg: { q: '300 emails table-la spam, "free" probabilities, independence, Bayes check, ML use.', a: 'Plan: totals → marginals → rendu conditionals (vera denominators) → union → test → Bayes vechu 0.8 thirumba → spam filter connection.' } },
   ],
 };
@@ -1498,7 +1498,7 @@ const FORMULAS = [
   ['Conditional probability', R`P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{n_{AB}}{n_B}`, 'Shrink the world to B, then measure A inside it.'],
   ['Multiplication rule', R`P(A \cap B) = P(B)\,P(A \mid B)`, 'Independent events: P(A ∩ B) = P(A) P(B), i.e. P(A | B) = P(A).'],
   ['Law of total probability', R`P(A) = \sum_i P(B_i)\,P(A \mid B_i)`, 'B_i do not overlap and cover everything; add every path of the tree.'],
-  ['Bayes\' rule (preview)', R`P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)}`, 'Turns the condition around. Details in Unit III, Topics 23–24.'],
+  ['Bayes\' rule (preview)', R`P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)}`, 'Turns the condition around. Details in Unit III, Topics 26–27.'],
   ['Expected value', R`E[X] = \sum_x x\,P(X = x)`, 'Probability-weighted average; class proportions p_i = n_i / n feed entropy and Gini.'],
 ];
 const PH_TG = {
@@ -1508,7 +1508,7 @@ const PH_TG = {
   'Shrink the world to B, then measure A inside it.': `Ulagatha B-ku surukki, adhukkulla A-va measure pannunga.`,
   'Independent events: P(A ∩ B) = P(A) P(B), i.e. P(A | B) = P(A).': `Independent events: P(A ∩ B) = P(A) P(B), adhaavadhu P(A | B) = P(A).`,
   'B_i do not overlap and cover everything; add every path of the tree.': `B_i overlap aagaadhu, ellathayum cover pannum; tree-oda ovvoru path-ayum add pannunga.`,
-  'Turns the condition around. Details in Unit III, Topics 23–24.': `Condition-a thiruppum. Vivaram Unit III, Topics 23–24-la.`,
+  'Turns the condition around. Details in Unit III, Topics 26–27.': `Condition-a thiruppum. Vivaram Unit III, Topics 26–27-la.`,
   'Probability-weighted average; class proportions p_i = n_i / n feed entropy and Gini.': `Probability-aal weight panna average; class proportions p_i = n_i / n entropy, Gini-ku pogum.`,
 };
 

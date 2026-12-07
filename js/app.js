@@ -86,7 +86,7 @@ const PY = (() => {
       return new Promise(resolve => {
         const id = ++seq;
         pending[id] = { resolve, onStatus: opt.onStatus, limit: opt.limit || (/\b(sympy|sklearn|scipy)\b/.test(code) ? 45000 : 12000), timer: null };
-        worker.postMessage({ id, code, input: input || '', tests: opt.tests || [], trace: !!opt.trace });
+        worker.postMessage({ id, code, input: input || '', tests: opt.tests || [], trace: !!opt.trace, files: opt.files || null });   // files: { 'data.csv': text }
       });
     },
   };
@@ -398,22 +398,30 @@ function askStudent(canCancel){
 }
 /* ═════════ send this student's progress to the teacher's Google Sheet (COURSE.sheet) ═════════
    One small row per student: register number, name, section, topics done, current topic, % of every topic.
-   Sent at most once a minute while working, and at once when a topic is finished. */
+   Sent every 2–8 minutes while working (a random moment for each student, 5 min on average), and at once when the
+   student registers, finishes a topic or closes the tab. 300 students at once ≈ 1 update a second, which one Apps Script
+   handles (it saves one update at a time). Every update carries the whole progress, so a lost one is healed by the next. */
 const SYNC = (() => {
   let timer = null, dirty = false;
   const body = () => {
     const me = ACCESS.student(), p = progLoad(), pct = {};
     READY.forEach(n => { const g = ACCESS.got(n, p), ps = (p[n] || {}).passed; if (g || ps) pct[n] = Math.max(ps ? Math.round(COURSE.doneAt * 100) : 0, Math.min(100, Math.round(g / SUMMARY[n].n * 100))); });
-    return JSON.stringify({ reg: me.reg, name: me.name, sec: me.sec || '', done: READY.filter(n => ACCESS.done(n, p)).length, of: READY.length, cur: curLesson ? curLesson.num : '', pct });
+    return JSON.stringify({ reg: me.reg, name: me.name, sec: me.sec || '', done: READY.filter(n => ACCESS.done(n, p)).length, of: READY.length, cur: curLesson ? curLesson.num : '', pct, scheme: 48, proj: typeof PROJ === 'object' ? PROJ.summary() : {} });   // proj: stages done per unit project (Apps Script v3 ignores it)
   };
+  /* an older Apps Script (before version 3) still uses the 45-topic numbering: keep the progress here until the teacher updates it */
+  let sheetV = 0;
+  const ask = async () => { if (sheetV >= 3) return sheetV; try { const r = await fetch(COURSE.sheet + (COURSE.sheet.includes('?') ? '&' : '?') + 'ping=1', { cache: 'no-store' }); sheetV = (await r.json()).version || 1; } catch { sheetV = 0; } return sheetV; };
   const can = () => COURSE.sheet && !isTeacher() && ACCESS.student();
-  const now = () => {
-    clearTimeout(timer); timer = null; dirty = false;
+  const now = async () => {
+    clearTimeout(timer); timer = null;
     if (!can()) return;
+    if ((await ask()) < 3){ dirty = true; return; }
+    dirty = false;
     fetch(COURSE.sheet, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body(), keepalive: true }).catch(() => { dirty = true; });
   };
-  const soon = () => { dirty = true; if (!timer && can()) timer = setTimeout(now, 60000); };
-  window.addEventListener('pagehide', () => { if (dirty && can() && navigator.sendBeacon){ navigator.sendBeacon(COURSE.sheet, new Blob([body()], { type: 'text/plain' })); dirty = false; } });
+  const wait = () => 120000 + Math.random() * 360000;   // 2–8 min, so a class that starts together does not send together
+  const soon = () => { dirty = true; if (!timer && can()) timer = setTimeout(now, wait()); };
+  window.addEventListener('pagehide', () => { if (dirty && can() && sheetV >= 3 && navigator.sendBeacon){ navigator.sendBeacon(COURSE.sheet, new Blob([body()], { type: 'text/plain' })); dirty = false; } });
   return { now, soon };
 })();
 /* ═════════ projector mode: bigger text, sidebar hidden ═════════ */
@@ -445,7 +453,8 @@ function renderSide(){
     h += `<div class="grp">Unit ${u.id} · ${u.name}${u.co !== '—' ? ` <span class="co">${u.co}</span>` : ''}</div>`;
     COURSE.list.filter(x => x.unit === u).forEach(({ num, name }) => {
       const L = SUMMARY[num], lk = L && !ACCESS.open(num, P), dn = L && !isTeacher() && ACCESS.done(num, P), nx = L && !isTeacher() && !lk && !dn;
-      h += `<div class="tp ${L ? 'ready' : 'soon'}${lk ? ' locked' : ''}${dn ? ' dn' : ''}${nx ? ' nx' : ''}${curLesson && curLesson.num === num ? ' on' : ''}" title="${esc(((COURSE.hooks || {})[num] || '').replace(/\*\*/g, ''))}" data-n="${num}"><span class="k">${dn ? '✓' : num}</span><span>${name}</span>${L ? (lk ? '<span class="soonl">🔒</span>' : '') : '<span class="soonl">soon</span>'}</div>`;
+      h += `<div class="tp ${L ? 'ready' : 'soon'}${lk ? ' locked' : ''}${dn ? ' dn' : ''}${nx ? ' nx' : ''}${curLesson && curLesson.num === num ? ' on' : ''}" title="${esc(((COURSE.hooks || {})[num] || '').replace(/\*\*/g, ''))}" data-n="${num}"><span class="k">${dn ? '✓' : num}</span><span>${name}</span>${L ? (lk ? '<span class="soonl">🔒</span>' : L.bug !== undefined && !((P[num] || {}).tryit || {})[L.bug] ? '<span class="soonl bugl" title="A bug hunt is waiting in Try it yourself">🐞</span>' : '') : '<span class="soonl">soon</span>'}</div>`;
+      if (L && typeof PROJ === 'object') h += PROJ.sideRow(num);   // 📦 the unit project, right after the unit's last topic
     });
   });
   const side = document.getElementById('side'); side.innerHTML = h;
@@ -499,7 +508,7 @@ const PROG_KEY = COURSE.key + '-v1';
 let PROG_MEM = {};
 const progLoad = () => { try { return JSON.parse(localStorage.getItem(PROG_KEY)) || {}; } catch { return PROG_MEM; } };
 const progSave = p => { PROG_MEM = p; try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch {} };
-const progTopic = (p, num) => (p[num] = Object.assign({ predict: {}, numeric: {}, tryit: {}, code: {}, fill: {}, qc: {} }, p[num] || {}));
+const progTopic = (p, num) => (p[num] = Object.assign({ predict: {}, numeric: {}, tryit: {}, code: {}, fill: {}, qc: {}, pg: {} }, p[num] || {}));
 const POS_KEY = COURSE.key + '-pos';
 const posAll = () => { try { return JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch { return {}; } };
 const posGet = num => posAll()[num] || {};
@@ -613,8 +622,9 @@ function toast(html, ok){
 /* called once, when a topic first reaches the "done" mark */
 function topicFinished(num){
   SYNC.now(); renderSide();
-  const nx = READY[READY.indexOf(num) + 1];
-  if (nx) toast(L2(`🎉 Topic ${num} done! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> is open now.`, `🎉 Topic ${num} mudinjidhu! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> ippo open.`), true);
+  const nx = READY[READY.indexOf(num) + 1], pj = typeof PROJ === 'object' && PROJ.byAfter(num);
+  const pjMsg = pj ? L2(` 📦 The <b>Unit ${pj.unit} project</b> is open too (in the topic list).`, ` 📦 <b>Unit ${pj.unit} project</b>-um ippo open (topic list-la).`) : '';
+  if (nx) toast(L2(`🎉 Topic ${num} done! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> is open now.`, `🎉 Topic ${num} mudinjidhu! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> ippo open.`) + pjMsg, true);
   else toast(L2('🎉 You finished every topic!', '🎉 Ella topic-um mudichiteenga!'), true);
   document.querySelectorAll('.topicnav [data-go]').forEach(b => { if (ACCESS.open(+b.dataset.go)){ b.classList.remove('lockd'); b.textContent = b.textContent.replace('🔒 ', ''); } });
 }
@@ -632,19 +642,20 @@ function showLesson(num){
   window.scrollTo(0, 0);
   const u = unitOf(L.num), m = document.getElementById('main');
   const TABS = ['Learn', 'Maths lab', 'Run and trace', 'Practice', 'Try it yourself', 'Exam prep'];
-  m.innerHTML = `<div class="thead"><div class="tinfo"><div class="crumb"><span class="lv">Unit ${u.id}</span><span class="lv a">${L.co || u.co}</span><span class="lv k">${L.k || u.k}</span> Topic ${L.num} of ${COURSE.total} ${LANGBTN} ${isTeacher() ? '<button class="unlockbtn on" id="unlockAll" title="Teacher mode is on: every topic is open. Click to lock again.">👩‍🏫 Teacher · lock again</button>' : '<button class="unlockbtn" id="unlockAll" title="Teachers: enter the PIN to open every topic">🔓 Unlock all</button>'}</div><h1 class="lt">${L.title}</h1>${(COURSE.hooks || {})[L.num] ? `<div class="lhook">${COURSE.hooks[L.num]}</div>` : ''}<p class="ls">${L.sub}</p>${(COURSE.stories || []).includes(L.num) ? `<a class="shlink" href="shorts.html?topic=${L.num}">📱 ${L2("Shorts for this topic", "Indha topic-oda Shorts")}</a>` : ""}</div>
-     <div class="pcard"><div class="ptop"><span>Your progress</span><b id="pct">0%</b></div><div class="meter"><span id="pbar"></span></div><div class="pstats" id="score"></div>
-       <div class="ptools"><button class="btn sm" id="pSheet">🖨 Worksheet</button><button class="btn sm" id="pKey">🔑 Answer key</button><button class="btn sm ghost" id="pReset" title="Reset my progress">↺ Reset</button></div>
+  m.innerHTML = `<div class="thead"><div class="tinfo"><div class="crumb"><span class="lv">Unit ${u.id}</span><span class="lv a">${L.co || u.co}</span><span class="lv k">${L.k || u.k}</span> Topic ${L.num} of ${COURSE.total} ${LANGBTN} ${isTeacher() ? '<button class="unlockbtn on" id="unlockAll" title="Teacher mode is on: every topic is open. Click to lock again.">👩‍🏫 Teacher · lock again</button>' : '<button class="unlockbtn" id="unlockAll" title="Teachers: enter the PIN to open every topic">🔓 Unlock all</button>'}</div><h1 class="lt">${L.title}</h1>${(COURSE.hooks || {})[L.num] ? `<div class="lhook">${COURSE.hooks[L.num]}</div>` : ''}<p class="ls">${L.sub}</p></div>
+     <div class="tstrip"><div class="tacts">${(COURSE.stories || []).includes(L.num) && !(COURSE.noShorts || []).includes(L.num) ? `<a class="shlink" href="shorts.html?topic=${L.num}" title="Short videos for this topic">📱 Shorts</a>` : ""}${typeof PROJ === 'object' ? PROJ.link(L.num) : ''}<button class="btn sm" id="pSheet">🖨 Worksheet</button><button class="btn sm" id="pKey">🔑 Answer key</button><button class="btn sm ghost" id="pReset" title="Reset my progress">↺ Reset</button></div>
+       <div class="tprog"><span class="plab">${L2('Your progress', 'Unga progress')}</span><div class="meter"><span id="pbar"></span></div><b id="pct">0%</b></div>
+       <div class="pstats" id="score"></div>
        <div class="lockmsg" id="pLock"></div></div></div>
    <div class="tabs" id="tabs">${TABS.map((t, i) => `<button data-t="${i}"><span class="tn">${i + 1}</span>${t}</button>`).join('')}</div>
    ${TABS.map((_, i) => `<section class="pane" id="p${i}"></section>`).join('')}`;
-  const nNum = (L.numeric || []).length;
+  const nNum = (L.numeric || []).length, nPg = typeof PLAYGROUND === 'object' ? PLAYGROUND.count(L.num) : 0;   // nPg: ML Playground challenges (Maths lab)
   const updateScore = () => {
     const g = progGet(L.num), c = o => Object.keys(o).length;
     const part = (label, got, total) => `<div class="st ${got === total ? 'full' : ''}"><b>${got}/${total}</b><span>${label}</span></div>`;
-    const got = c(g.predict) + c(g.numeric) + c(g.tryit), all = L.predict.length + nNum + L.tryit.length;
+    const got = c(g.predict) + c(g.numeric) + c(g.tryit) + c(g.pg), all = L.predict.length + nNum + L.tryit.length + nPg;
     const pc = Math.round(got / all * 100);
-    m.querySelector('#score').innerHTML = part('Predict', c(g.predict), L.predict.length) + part('Calculate', c(g.numeric), nNum) + part('Code', c(g.tryit), L.tryit.length);
+    m.querySelector('#score').innerHTML = part('Predict', c(g.predict), L.predict.length) + part('Calculate', c(g.numeric), nNum) + part('Code', c(g.tryit), L.tryit.length) + (nPg ? part('Playground', c(g.pg), nPg) : '');
     m.querySelector('#pct').textContent = pc + '%'; m.querySelector('#pbar').style.width = pc + '%';
   };
   updateScore();
@@ -695,24 +706,25 @@ function showLesson(num){
     p0.querySelector('#sPrev').disabled = k === 0;
     p0.querySelector('#sNext').textContent = k < L.slides.length - 1 ? 'Next ▶' : 'Go to the Maths lab ▶';
   };
-  if (SL.scenes) STORY.mount(p0, SL, { badge: `🎬 Unit ${u.id} · EP ${L.num - COURSE.units.slice(0, COURSE.units.indexOf(u)).reduce((s, x) => s + x.topics.length, 0)}`, brand: COURSE.short, seen: !!pos0.story, onPlay: () => posSet(L.num, { story: 1 }), onDone: () => { k = 0; draw(); p0.querySelector('#slide').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  if (SL.scenes) STORY.mount(p0, SL, { voiceId: 's' + String(L.num).padStart(2, '0'), badge: `🎬 Unit ${u.id} · EP ${L.num - COURSE.units.slice(0, COURSE.units.indexOf(u)).reduce((s, x) => s + x.topics.length, 0)}`, brand: COURSE.short, seen: !!pos0.story, onPlay: () => posSet(L.num, { story: 1 }), onDone: () => { k = 0; draw(); p0.querySelector('#slide').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   p0.querySelector('#sPrev').onclick = () => { if (k > 0){ k--; draw(); } };
   p0.querySelector('#sNext').onclick = () => { if (k < L.slides.length - 1){ k++; draw(); } else showTab(1); };
   draw();
 
   /* 2 Maths lab: interactive graphs, sliders and a "solve it by hand" calculator */
   const p1 = m.querySelector('#p1');
-  p1.innerHTML = `<p class="intro">${L2('Play with the maths. Move the <b>sliders</b>, type your <b>own numbers</b>, and watch every step of the formula being filled in. This is the working you write in the exam.', 'Maths-oda vilaiyaadunga. <b>Sliders</b>-a nagatthunga, <b>unga numbers</b> type pannunga, formula-voda ovvoru step-um fill aagradha paarunga. Idhu dhaan exam-la ezhudhura working.')}</p>`;
+  p1.innerHTML = `<p class="intro">${L2('Play with the maths. Move the <b>sliders</b>, type your <b>own numbers</b>, and watch every step of the formula being filled in. This is the working you write in the exam.', 'Maths-oda vilaiyaadunga. <b>Sliders</b>-a nagatthunga, <b>unga numbers</b> type pannunga, formula-voda ovvoru step-um fill aagradha paarunga. Idhu dhaan exam-la ezhudhura working.')}</p>${nPg ? `<p class="intro">${L2(`The last tool, <b>🎮 ML Playground</b>, trains a real model on 100 points: ${nPg} short challenges where you predict first, then try. They count towards finishing the topic.`, `Kadaisi tool <b>🎮 ML Playground</b> 100 points-la oru nijamaana model-a train pannum: ${nPg} chinna challenges, modhalla predict, appuram try. Ivaiyum topic mudikka count aagum.`)}</p>` : ''}`;
   const mlBox = document.createElement('div'); let stopLab = null;
-  p1.appendChild(qnav((L.mathlab || []).map(w => w.t), j => {
+  const LAB = (L.mathlab || []).concat(nPg ? [PLAYGROUND.tool(L.num, { done: () => progGet(L.num).pg, mark: i => { progMark(L.num, 'pg', i); updateScore(); } })] : []);   // 🎮 ML Playground comes last
+  p1.appendChild(qnav(LAB.map(w => w.t), j => {
     if (stopLab) stopLab(); stopLab = null;
-    const w = L.mathlab[j];
+    const w = LAB[j];
     const it = w.intro, g = (it && it.tg) || {};
     const intro = it ? `<div class="mlintro"><div class="mlword">${it.word}</div><div class="mli3"><div><h5>${L2('🙂 What it is (easy)', '🙂 Idhu enna? (easy-aa)')}</h5><p>${L2(it.plain, g.plain)}</p></div><div><h5>${L2('∑ In maths', '∑ Maths-la')}</h5><p>${L2(it.maths, g.maths)}</p></div><div><h5>${L2('🤖 In machine learning', '🤖 ML-la epdi use aagudhu')}</h5><p>${L2(it.ml, g.ml)}</p></div></div>${it.eg ? `<div class="mleg"><b>${L2('Example:', 'Udhaaranam:')}</b> ${L2(it.eg, g.eg)}</div>` : ''}<div class="mlnow">${L2('Now see it on the graph ↓', 'Ippo graph-la paarkalaam ↓')}</div></div>` : '';
     mlBox.innerHTML = `<div class="card"><div class="qhrow"><h3>${w.t}</h3><span class="qhr">${LANGBTN}${w.tag ? `<span class="lv a">${w.tag}</span>` : ''}</span></div>${intro}<p><b>${L2('How to use it:', 'Epdi use pannanum:')}</b> ${L2(w.say, w.say_tg)}</p><div class="mlhost"></div></div>`;
     stopLab = w.widget(mlBox.querySelector('.mlhost')) || null;
   }));
-  p1.appendChild(mlBox); if (L.mathlab && L.mathlab.length) p1.querySelector('.qnav button').click();
+  p1.appendChild(mlBox); if (LAB.length) p1.querySelector('.qnav button').click();
   p1.insertAdjacentHTML('beforeend', next(2, 'Run and trace the code')); wireNext(p1);
 
   /* 3 Run and trace */
@@ -804,15 +816,16 @@ function showLesson(num){
 
   /* 5 Try it yourself (coding tasks; the last ones are real-world problems) */
   const p4 = m.querySelector('#p4');
-  p4.innerHTML = `<p class="intro">${L2('Write the code yourself. <b>Run and check</b> runs it and tests your answer (the checks also call your functions with other numbers). <b>🔍 Trace step by step</b> runs <b>your</b> code one line at a time, so you can find mistakes. Tasks get harder from left to right; the last ones are real-world problems.', 'Code-a neengale ezhudhunga. <b>Run and check</b> run panni unga answer-a test pannum (vera numbers-oda kooda unga functions-a call pannum). <b>🔍 Trace step by step</b> <b>unga</b> code-a oru line oru line-aa run pannum, so mistakes kandupidikkalaam. Left-la irundhu right pogum bodhu tasks kashtam aagum; kadaisi tasks real-world problems.')} ${LANGBTN}</p>`;
+  p4.innerHTML = `<p class="intro">${L2('Write the code yourself. <b>Run and check</b> runs it and tests your answer (the checks also call your functions with other numbers). <b>🔍 Trace step by step</b> runs <b>your</b> code one line at a time, so you can find mistakes. Tasks get harder from left to right; the last ones are real-world problems.', 'Code-a neengale ezhudhunga. <b>Run and check</b> run panni unga answer-a test pannum (vera numbers-oda kooda unga functions-a call pannum). <b>🔍 Trace step by step</b> <b>unga</b> code-a oru line oru line-aa run pannum, so mistakes kandupidikkalaam. Left-la irundhu right pogum bodhu tasks kashtam aagum; kadaisi tasks real-world problems.')}${L.tryit.some(t => t.label === 'Bug hunt') ? ' ' + L2('The <b>🐞 Bug hunt</b> gives you code that runs but gives a wrong answer, like a real mistake at work: find the wrong line and fix it.', '<b>🐞 Bug hunt</b> run aagura aana thappaana answer kudukkura code-a kudukkum, velai-la nadakkura real mistake maadhiri: thappaana line-a kandupidichu fix pannunga.') : ''} ${LANGBTN}</p>`;
   const trBox = document.createElement('div');
-  p4.appendChild(qnav(L.tryit.map(t => t.label), j => {
-    const t = L.tryit[j];
-    trBox.innerHTML = `<div class="card"><div class="qhrow"><h3>Task ${j + 1}${t.title ? ' · ' + t.title : ''}</h3><span class="lv ${/Challenge|Real|Project/.test(t.label) ? 'a' : ''}">${t.label}</span></div>${t.story ? `<p>${L2(t.story, (t.tg || {}).story)}</p>` : ''}${t.table || ''}<p class="task">${L2(t.task, (t.tg || {}).task)}</p>${t.tg && t.tg.plan ? `<div class="note tg"><b>🧭 Epdi start pannalaam:</b> ${t.tg.plan}</div>` : ''}<div class="te"></div>${t.input ? `<div class="inbox"><label>⌨ Input: what the user types, one line per input() (Run uses this box; Run and check uses the test input)</label><textarea data-k="in" data-b="in" rows="3" spellcheck="false">${esc(t.input)}</textarea></div>` : ''}
+  const isBug = t => t.label === 'Bug hunt';
+  p4.appendChild(qnav(L.tryit.map(t => isBug(t) ? '🐞 Bug hunt' : t.label), j => {
+    const t = L.tryit[j], bug = isBug(t);
+    trBox.innerHTML = `<div class="card${bug ? ' bugcard' : ''}"><div class="qhrow"><h3>Task ${j + 1}${t.title ? ' · ' + t.title : ''}</h3><span class="lv ${bug ? 'bug' : /Challenge|Real|Project/.test(t.label) ? 'a' : ''}">${bug ? '🐞 Bug hunt' : t.label}</span></div>${bug ? `<div class="bugrule">${L2('🐞 This code <b>runs without an error</b>, but its answer is <b>wrong</b>. Run it, compare the output with the story, find the line that is wrong and fix it. Do not rewrite everything.', '🐞 Indha code <b>error illaama run aagudhu</b>, aana answer <b>thappu</b>. Run panni, output-a story-oda compare panni, thappaana line-a kandupidichu fix pannunga. Ellaathaiyum thirumba ezhudha vendaam.')}</div>` : ''}${t.story ? `<p>${L2(t.story, (t.tg || {}).story)}</p>` : ''}${t.table || ''}<p class="task">${L2(t.task, (t.tg || {}).task)}</p>${t.tg && t.tg.plan ? `<div class="note tg"><b>🧭 Epdi start pannalaam:</b> ${t.tg.plan}</div>` : ''}<div class="te"></div>${t.input ? `<div class="inbox"><label>⌨ Input: what the user types, one line per input() (Run uses this box; Run and check uses the test input)</label><textarea data-k="in" data-b="in" rows="3" spellcheck="false">${esc(t.input)}</textarea></div>` : ''}
       <div class="runbar">${t.input ? '<button class="btn" data-k="run" data-b="run">▶ Run</button>' : ''}<button class="btn pri" data-k="check" data-b="check">✓ Run and check</button>${TRACE_BTN}<span class="grow"></span><button class="btn ghost" data-k="hint">💡 Hint</button><button class="btn ghost" data-k="reset" data-b="reset">↺ Start again</button></div>
       ${TRACE_BAR}<div data-b="trv"></div>
       <div class="outlab">Output</div><div class="out" data-k="out" data-b="out">Write your code, then press Run and check.</div><div data-k="alerts"></div><ul class="tests">${t.tests.map(([l]) => `<li>${l}</li>`).join('')}</ul>
-      <div class="note" data-k="hintbox" hidden>${L2(t.hint, (t.tg || {}).hint)}</div><details class="sol"><summary>Show a solution</summary><pre class="cb">${esc(t.sol)}</pre></details></div>`;
+      <div class="note" data-k="hintbox" hidden>${L2(t.hint, (t.tg || {}).hint)}</div>${bug && t.why ? `<div class="bugwhy" data-k="why" hidden><b>${L2('🐞 Bug fixed! What was wrong, and why it matters in ML:', '🐞 Bug fix aachu! Enna thappu, ML-la adhu yen mukkiyam:')}</b> ${L2(t.why, (t.tg || {}).why)}</div>` : ''}<details class="sol"><summary>Show a solution</summary><pre class="cb">${esc(t.sol)}</pre></details></div>`;
     const cm = editor(trBox.querySelector('.te'), progCode(L.num, 'tryit' + j) || t.starter, 'my_answer.py');
     cm.on('change', () => progCode(L.num, 'tryit' + j, cm.getValue()));
     attachTracer(cm, k2 => trBox.querySelector(`[data-b="${k2}"]`), () => (t.input ? trBox.querySelector('[data-k="in"]').value : ''));
@@ -824,13 +837,13 @@ function showLesson(num){
       trBox.querySelectorAll('.tests li').forEach((li, i) => { all = all && ok[i]; li.className = ok[i] ? 'ok' : 'no'; li.textContent = (ok[i] ? '✓ ' : '✗ ') + t.tests[i][0]; });
       const al = all ? [] : alertsFor(cm.getValue(), first, L);
       q('alerts').innerHTML = al.length ? `<div class="alertbox"><b>🔎 ${L2('A common mistake spotted in your code:', 'Unga code-la oru common mistake kandupidichen:')}</b><ul>${al.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
-      if (all){ markDone(trNav, j); progMark(L.num, 'tryit', j); updateScore(); }
+      if (all){ markDone(trNav, j); progMark(L.num, 'tryit', j); updateScore(); if (q('why')) q('why').hidden = false; if (bug) renderSide(); }
     });
     if (t.input) q('run').onclick = () => busy([q('run'), q('check')], 'Running…', async st => { q('out').innerHTML = fmtRes(await PY.run(cm.getValue(), q('in').value, { onStatus: st })); });
     q('hint').onclick = () => { q('hintbox').hidden = false; };
     q('reset').onclick = () => cm.setValue(t.starter);
     posSet(L.num, { tr: j });
-    if (progGet(L.num).tryit[j]){ trBox.querySelectorAll('.tests li').forEach((li, i) => { li.className = 'ok'; li.textContent = '✓ ' + t.tests[i][0]; }); q('out').textContent = L2('✓ You solved this task earlier. Your code is saved above.', '✓ Indha task-a munnaadiye solve panniteenga. Unga code mela save aagi irukku.'); }
+    if (progGet(L.num).tryit[j]){ if (q('why')) q('why').hidden = false; trBox.querySelectorAll('.tests li').forEach((li, i) => { li.className = 'ok'; li.textContent = '✓ ' + t.tests[i][0]; }); q('out').textContent = L2('✓ You solved this task earlier. Your code is saved above.', '✓ Indha task-a munnaadiye solve panniteenga. Unga code mela save aagi irukku.'); }
   }));
   const trNav = p4.lastElementChild;
   p4.appendChild(trBox); startAt(trNav, L.num, 'tr', progGet(L.num).tryit); Object.keys(progGet(L.num).tryit).forEach(j => markDone(trNav, +j));
@@ -870,7 +883,9 @@ window.addEventListener('DOMContentLoaded', () => {   // wait for mathkit.js (lo
   try { if (localStorage.getItem('ml-lab-projector')) setProjector(true); } catch {}
   if (!READY.includes(last) || !ACCESS.open(last)) last = READY.filter(n => ACCESS.open(n)).pop();
   if (READY.includes(askT) && !ACCESS.open(askT)) setTimeout(() => toast(lockMsg(askT)), 400);
-  openLesson(last);
+  const qs = new URLSearchParams(location.search), csvAsk = qs.get('csv');                   // lab.html?project=u0, lab.html?csv=u0 (📂 own data)
+  const askP = typeof PROJ === 'object' ? PROJ.meta(qs.get('project') || csvAsk) : null;
+  if (askP && PROJ.isOpen(askP)) csvAsk ? PROJ.openCsv(askP.id) : PROJ.open(askP.id); else { openLesson(last); if (askP) setTimeout(() => toast(PROJ.lockText(askP)), 400); }
   const pl = progLoad()[last], had = pl && ['predict', 'numeric', 'tryit', 'fill', 'qc'].some(x => Object.keys(pl[x] || {}).length);
   if (had) setTimeout(() => toast(L2(`✓ Welcome back! Your answers are saved. You are back where you stopped in Topic ${last}.`, `✓ Welcome back! Unga answers save aagi irukku. Topic ${last}-la neenga niruthuna idathula irundhe continue pannalaam.`), true), 600);
   if (new URLSearchParams(location.search).get('formulas')) openFormulaSheet();

@@ -1,6 +1,6 @@
-/* Real-life Decode 🤯 · topics 23–44 · how does the app you use every day do it? (format: js/shorts.js) */
+/* Real-life Decode 🤯 · topics 26–47 · how does the app you use every day do it? (format: js/shorts.js) */
 SHORTS.push(
-  { id: 'decode-23', s: 'decode', ep: 23, topic: 23, title: 'Why does the doctor order a **second test**? 🩺',
+  { id: 'decode-23', s: 'decode', ep: 23, topic: 26, title: 'Why does the doctor order a **second test**? 🩺',
     scenes: [
       { t: 'ask', dur: 5, title: 'Positive. Why a **second test**? 🩺', emo: '🩺',
         cap: 'Arun\'s dengue card says positive. The doctor still says: do one more test. Is the doctor wasting money?',
@@ -15,7 +15,7 @@ SHORTS.push(
         cap: 'Same function, called twice. Sensitivity and specificity are both 95%.',
         tg: 'Orey function, rendu thadava call. Sensitivity, specificity rendum 95%.' },
     ] },
-  { id: 'decode-24', s: 'decode', ep: 24, topic: 24, title: 'How does your phone know it\'s **spam**? 📱',
+  { id: 'decode-24', s: 'decode', ep: 24, topic: 27, title: 'How does your phone know it\'s **spam**? 📱',
     scenes: [
       { t: 'phone', dur: 5, title: 'How does your phone know it\'s **spam**? 📱', from: 'VK-WINNER', msg: 'Congratulations! You WIN ₹10 lakh FREE. Click now!', badge: '🚫 Suspected spam', bad: true,
         cap: 'Nobody read this SMS for you. A small formula did, in a millisecond.',
@@ -33,7 +33,7 @@ SHORTS.push(
         cap: 'That is Naive Bayes: multiply the word chances as if they were independent, pick the bigger score.',
         tg: 'Idhu dhaan Naive Bayes: words independent nu vechu chances-a multiply panni, periya score-a edukkum.' },
     ] },
-  { id: 'decode-25', s: 'decode', ep: 25, topic: 25, title: 'Quiz show: why trust the **audience poll**? 🎤',
+  { id: 'decode-25', s: 'decode', ep: 25, topic: 28, title: 'Quiz show: why trust the **audience poll**? 🎤',
     scenes: [
       { t: 'ask', dur: 5, title: 'Stuck? Ask the **audience** 🎤', emo: '🎤',
         cap: 'On a TV quiz, each person in the audience is right only 60% of the time. Should you still trust the poll?',
@@ -48,7 +48,7 @@ SHORTS.push(
         cap: 'Add up the chances that more than half are right. Each voter is right 60% of the time.',
         tg: 'Paadhikku mela per correct-a irukka chance-a koottunga. Ovvoruthar-um 60% correct.' },
     ] },
-  { id: 'decode-26', s: 'decode', ep: 26, topic: 26, title: 'Weather app: where does **"70% rain"** come from? 🌧️',
+  { id: 'decode-26', s: 'decode', ep: 26, topic: 29, title: 'Weather app: where does **"70% rain"** come from? 🌧️',
     scenes: [
       { t: 'phone', dur: 6, title: 'Where does **70%** come from? 🌧️', from: 'Weather', msg: '🌧️ 70% chance of rain in Chennai after 4 pm', badge: '☂️ Carry an umbrella',
         cap: 'The sky will not rain 70%. So what does the number mean?',
@@ -63,7 +63,7 @@ SHORTS.push(
         cap: 'Pick 100 rows with replacement: each bag skips about 37% of rows, so every model sees a different slice.',
         tg: 'Replacement-oda 100 rows edutha, ovvoru bag-um 37% rows-a miss pannum. So ovvoru model-um vera slice paakkum.' },
     ] },
-  { id: 'decode-27', s: 'decode', ep: 27, topic: 27, title: 'Card blocked at 2 am: who **decided**? 💳',
+  { id: 'decode-27', s: 'decode', ep: 27, topic: 30, title: 'Card blocked at 2 am: who **decided**? 💳',
     scenes: [
       { t: 'phone', dur: 6, title: 'Card blocked at **2 am** 💳', from: 'Your Bank', msg: '₹48,000 spent in Dubai at 2:14 am. Was this you?', badge: '🚨 Card blocked: fraud suspected', bad: true,
         cap: 'No bank officer was awake at 2 am. A forest of 100 trees voted in a few milliseconds.',
@@ -79,7 +79,7 @@ SHORTS.push(
         cap: 'A Random Forest is just many varied trees plus a majority vote.',
         tg: 'Random Forest-na neraya vera vera trees + oru majority vote. Avlo dhaan.' },
     ] },
-  { id: 'decode-28', s: 'decode', ep: 28, topic: 28, title: 'How does your camera draw a **box** on faces? 📸',
+  { id: 'decode-28', s: 'decode', ep: 28, topic: 31, title: 'How does your camera draw a **box** on faces? 📸',
     scenes: [
       { t: 'ask', dur: 5, title: 'A yellow box on every **face** 📸', emo: '📸',
         cap: 'Your camera finds faces 30 times a second. The classic trick behind it (Viola–Jones, 2001) is AdaBoost.',
@@ -94,7 +94,7 @@ SHORTS.push(
         cap: 'Lower error, bigger α. The final face check is the α-weighted vote of all the rules.',
         tg: 'Error kammi-na α periyadhu. Final face check ellaa rules-oda α-weighted vote.' },
     ] },
-  { id: 'decode-29', s: 'decode', ep: 29, topic: 29, title: 'Food app: how does it guess **37 min**? 🛵',
+  { id: 'decode-29', s: 'decode', ep: 29, topic: 32, title: 'Food app: how does it guess **37 min**? 🛵',
     scenes: [
       { t: 'phone', dur: 5, title: 'How does it guess **37 min**? 🛵', from: 'Food app', msg: 'Your biryani arrives in 37 min 🛵 (raining in your area)', badge: '⏱️ Guessed by boosted trees',
         cap: 'The app did not ask the rider. Boosted trees fixed a plain guess, one mistake at a time.',
@@ -110,7 +110,7 @@ SHORTS.push(
         cap: 'XGBoost repeats this for hundreds of trees, each fixing what is still wrong. The app rounds it to 37 min.',
         tg: 'XGBoost idha nooru kanakkaana trees-ku pannum, ovvonnum meedhi errors-a sari pannum. App 37 min nu round pannudhu.' },
     ] },
-  { id: 'decode-30', s: 'decode', ep: 30, topic: 30, title: 'UPI fraud check in **milliseconds**: how? ⚡',
+  { id: 'decode-30', s: 'decode', ep: 30, topic: 33, title: 'UPI fraud check in **milliseconds**: how? ⚡',
     scenes: [
       { t: 'ask', dur: 5, title: 'Crores of payments, **no waiting** ⚡', emo: '⚡',
         cap: 'Every UPI payment is checked for fraud before it goes through. Training on crores of rows must be fast too.',
@@ -126,7 +126,7 @@ SHORTS.push(
         cap: 'LightGBM trains on 28% of the rows with almost the same accuracy. Histograms plus GOSS make it fast.',
         tg: 'LightGBM 28% rows-la train aagi kittathatta adhe accuracy kudukkum. Histogram + GOSS = speed.' },
     ] },
-  { id: 'decode-31', s: 'decode', ep: 31, topic: 31, title: 'Cricket app: **58%** win chance, from what? 🏏',
+  { id: 'decode-31', s: 'decode', ep: 31, topic: 34, title: 'Cricket app: **58%** win chance, from what? 🏏',
     scenes: [
       { t: 'phone', dur: 5, title: '**58%** win chance, from what? 🏏', from: 'Cricket app', msg: 'Live win chance · Chennai 58% · Mumbai 42%', badge: '📊 Updated after every ball',
         cap: 'One number on screen. Behind it, three expert models and one manager model.',
@@ -142,7 +142,7 @@ SHORTS.push(
         cap: '0.35 + 0.12 + 0.11 = 0.58. A simple linear meta-learner; real ones may use logistic regression.',
         tg: '0.35 + 0.12 + 0.11 = 0.58. Idhu simple linear meta-learner; nijathula logistic regression-um use pannuvaanga.' },
     ] },
-  { id: 'decode-32', s: 'decode', ep: 32, topic: 32, title: 'How does your mail app mark a mail **Important**? 📧',
+  { id: 'decode-32', s: 'decode', ep: 32, topic: 35, title: 'How does your mail app mark a mail **Important**? 📧',
     scenes: [
       { t: 'phone', dur: 5, title: 'Why is this one **Important**? 📧', from: 'Mail', msg: 'From: HOD · URGENT: lab exam moved to Monday', badge: '⭐ Marked important',
         cap: 'Your mail app put a star on it before you opened it. One artificial neuron is enough to explain how.',
@@ -158,7 +158,7 @@ SHORTS.push(
         cap: 'Weighted sum, plus bias, then a decision. Every neural network is built from this one block.',
         tg: 'Weighted sum, bias, appuram oru decision. Ellaa neural network-um indha oru block-la dhaan.' },
     ] },
-  { id: 'decode-33', s: 'decode', ep: 33, topic: 33, title: 'Face unlock says **97% sure**: why not just yes? 🔓',
+  { id: 'decode-33', s: 'decode', ep: 33, topic: 36, title: 'Face unlock says **97% sure**: why not just yes? 🔓',
     scenes: [
       { t: 'ask', dur: 5, title: '**97%** sure it\'s you 🔓', emo: '🔓',
         cap: 'Face unlock does not just say yes or no. It says how sure it is, and opens only above a safe level.',
@@ -173,7 +173,7 @@ SHORTS.push(
         cap: 'The activation function turns a raw score into the output. Sigmoid for "how sure", ReLU inside deep networks.',
         tg: 'Activation function raw score-a output-a maathum. "Evlo sure"-ku sigmoid, deep networks ulla ReLU.' },
     ] },
-  { id: 'decode-34', s: 'decode', ep: 34, topic: 34, title: 'Post office PIN reader: how many **numbers** inside? ✉️',
+  { id: 'decode-34', s: 'decode', ep: 34, topic: 37, title: 'Post office PIN reader: how many **numbers** inside? ✉️',
     scenes: [
       { t: 'ask', dur: 5, title: 'A machine reads your **PIN code** ✉️', emo: '✉️',
         cap: 'Sorting machines read handwritten PIN codes. Each digit photo is 28 × 28 = 784 pixels.',
@@ -188,7 +188,7 @@ SHORTS.push(
         cap: 'Over one lakh numbers, all learnt from example digits. The topology decides how many there are.',
         tg: 'Oru lakh-ku mela numbers, ellaam example digits-la kathukkiddhu. Topology dhaan evlo nu decide pannum.' },
     ] },
-  { id: 'decode-35', s: 'decode', ep: 35, topic: 35, title: 'Mango sorting machine: **ripe** or not? 🥭',
+  { id: 'decode-35', s: 'decode', ep: 35, topic: 38, title: 'Mango sorting machine: **ripe** or not? 🥭',
     scenes: [
       { t: 'ask', dur: 5, title: 'Ripe or **not**? 🥭', emo: '🥭',
         cap: 'A Krishnagiri mango factory: a camera scores colour and softness, and a perceptron decides ripe or not.',
@@ -204,7 +204,7 @@ SHORTS.push(
         cap: 'After enough mangoes the line between ripe and not ripe stops moving.',
         tg: 'Neraya mangoes appuram ripe/not ripe line nagaradhu ninnudum.' },
     ] },
-  { id: 'decode-36', s: 'decode', ep: 36, topic: 36, title: 'Why does the app play **song B** after song A? 🎵',
+  { id: 'decode-36', s: 'decode', ep: 36, topic: 39, title: 'Why does the app play **song B** after song A? 🎵',
     scenes: [
       { t: 'ask', dur: 5, title: 'Song A, then always **song B** 🎵', emo: '🎵',
         cap: 'You play the same two songs together every night. Soon the app starts B as soon as A ends.',
@@ -220,7 +220,7 @@ SHORTS.push(
         cap: 'Four nights together, four steps of 0.1. Real recommenders are bigger, but the co-play idea is the same.',
         tg: 'Naalu raathiri sendhu, naalu 0.1 steps. Nijamaana recommenders periyadhu, aana idea idhe.' },
     ] },
-  { id: 'decode-37', s: 'decode', ep: 37, topic: 37, title: 'Maps said 20 min, it took 26: how does it **fix itself**? 🗺️',
+  { id: 'decode-37', s: 'decode', ep: 37, topic: 40, title: 'Maps said 20 min, it took 26: how does it **fix itself**? 🗺️',
     scenes: [
       { t: 'phone', dur: 5, title: 'ETA wrong by **6 min** 🗺️', from: 'Maps', msg: 'ETA 20 min to T. Nagar · light traffic', badge: '⏱️ Took 26 min → model updated', bad: true,
         cap: 'The trip took 6 minutes longer than promised. The model does not throw its guess away. It moves it by part of the error.',
@@ -236,7 +236,7 @@ SHORTS.push(
         cap: 'No big jumps, no ignoring the error. Each fix is in proportion to the mistake.',
         tg: 'Periya jump-um illa, error-a ignore pannavum illa. Ovvoru fix-um mistake-ku proportion-a.' },
     ] },
-  { id: 'decode-38', s: 'decode', ep: 38, topic: 38, title: 'Staircase light: why can\'t **one neuron** learn it? 💡',
+  { id: 'decode-38', s: 'decode', ep: 38, topic: 41, title: 'Staircase light: why can\'t **one neuron** learn it? 💡',
     scenes: [
       { t: 'ask', dur: 5, title: 'One switch below, one **above** 💡', emo: '💡',
         cap: 'Your staircase light has two switches. Flip either one and the light changes. Can one neuron learn this?',
@@ -252,7 +252,7 @@ SHORTS.push(
         cap: 'This line gets (1,1) wrong. Every other line also misses at least one corner.',
         tg: 'Indha line (1,1)-a thappa sollum. Vera endha line-um kuraindhadhu oru corner-a miss pannum.' },
     ] },
-  { id: 'decode-39', s: 'decode', ep: 39, topic: 39, title: 'Staircase light, solved by **2 layers** 💡',
+  { id: 'decode-39', s: 'decode', ep: 39, topic: 42, title: 'Staircase light, solved by **2 layers** 💡',
     scenes: [
       { t: 'ask', dur: 5, title: 'Add a **hidden layer** 💡', emo: '🧠',
         cap: 'One neuron failed the staircase light. Two small neurons in a hidden layer, then one output, solve it.',
@@ -267,7 +267,7 @@ SHORTS.push(
         cap: 'A multi-layer feed-forward network: input → hidden → output. Hidden layers make curved boundaries possible.',
         tg: 'Multi-layer feed-forward network: input → hidden → output. Hidden layers curve-aana boundary-a saathiyam aakkum.' },
     ] },
-  { id: 'decode-40', s: 'decode', ep: 40, topic: 40, title: 'Why is the handwriting model only a few **MB**? ⌨️',
+  { id: 'decode-40', s: 'decode', ep: 40, topic: 43, title: 'Why is the handwriting model only a few **MB**? ⌨️',
     scenes: [
       { t: 'ask', dur: 5, title: 'How **big** is the brain? ⌨️', emo: '⌨️',
         cap: 'Your phone reads handwritten digits offline. Its size is the number of weights and biases × 4 bytes.',
@@ -282,7 +282,7 @@ SHORTS.push(
         cap: 'Start small. Grow the layers only if the validation accuracy is not good enough.',
         tg: 'Chinnadha start pannunga. Validation accuracy podhalaina mattum layers-a koottunga.' },
     ] },
-  { id: 'decode-41', s: 'decode', ep: 41, topic: 41, title: 'Weather app said **90% rain**. It stayed dry ☀️',
+  { id: 'decode-41', s: 'decode', ep: 41, topic: 44, title: 'Weather app said **90% rain**. It stayed dry ☀️',
     scenes: [
       { t: 'phone', dur: 5, title: '90% rain… stayed **dry** ☀️', from: 'Weather', msg: 'Tomorrow: 90% chance of rain ☔ Carry an umbrella', badge: '☀️ It stayed dry all day', bad: true,
         cap: 'How do you score a forecast that was this sure and this wrong?',
@@ -297,7 +297,7 @@ SHORTS.push(
         cap: 'That is why classifiers train on cross-entropy, not on accuracy.',
         tg: 'Adhanaala dhaan classifiers accuracy-la illa, cross-entropy-la train aagudhu.' },
     ] },
-  { id: 'decode-42', s: 'decode', ep: 42, topic: 42, title: 'Tap "Not interested": how does the feed **fix itself**? 📲',
+  { id: 'decode-42', s: 'decode', ep: 42, topic: 45, title: 'Tap "Not interested": how does the feed **fix itself**? 📲',
     scenes: [
       { t: 'phone', dur: 5, title: 'You tapped **Not interested** 📲', from: 'Video app', msg: 'You tapped: Not interested in this video', badge: '✓ Fewer videos like this',
         cap: 'One tap is one error at the output. Backpropagation sends the blame back to every weight that caused it.',
@@ -313,7 +313,7 @@ SHORTS.push(
         cap: 'w moves from 3 to 2.2, so the next output is closer to the target. A real network does this for millions of weights.',
         tg: 'w 3-la irundhu 2.2-ku nagarudhu, adutha output target-ku pakkam. Nijamaana network idha million weights-ku pannum.' },
     ] },
-  { id: 'decode-43', s: 'decode', ep: 43, topic: 43, title: 'Face unlock after a **new haircut** 💇',
+  { id: 'decode-43', s: 'decode', ep: 43, topic: 46, title: 'Face unlock after a **new haircut** 💇',
     scenes: [
       { t: 'ask', dur: 5, title: 'New haircut, phone **hesitates** 💇', emo: '💇',
         cap: 'The phone is only 62% sure it is you. You unlock with the PIN, so the target is 1. Watch one backprop step.',
@@ -329,7 +329,7 @@ SHORTS.push(
         cap: 'Forward pass, error, backward pass, update. Repeat for every example.',
         tg: 'Forward pass, error, backward pass, update. Ovvoru example-kum repeat.' },
     ] },
-  { id: 'decode-44', s: 'decode', ep: 44, topic: 44, title: 'Cycling down the ghat: why stop **pedalling**? 🚲',
+  { id: 'decode-44', s: 'decode', ep: 44, topic: 47, title: 'Cycling down the ghat: why stop **pedalling**? 🚲',
     scenes: [
       { t: 'ask', dur: 5, title: 'Downhill, no **pedalling** 🚲', emo: '🚲',
         cap: 'On a long gentle slope you stop pedalling and still speed up. Training a network can use the same trick: momentum.',
@@ -343,5 +343,21 @@ SHORTS.push(
       { t: 'code', dur: 8, title: 'Momentum in **Python** 🐍', code: 'grad, eta, beta = 0.1, 1, 0.9\nplain = mom = v = 0\nfor step in range(10):\n    plain += eta * grad\n    v = beta * v + eta * grad\n    mom += v\nprint(round(plain, 2), round(mom, 2))', out: '1.0 4.14',
         cap: 'Momentum rolls through flat parts and small bumps, so backpropagation trains faster.',
         tg: 'Momentum flat parts, chinna bumps-a thaandi pogum, so backpropagation fast-a train aagum.' },
+    ] },
+  { id: 'decode-45', s: 'decode', ep: 45, topic: 48, title: 'Why the RTO tests you on a **new road** 🚗',
+    scenes: [
+      { t: 'ask', dur: 5, title: 'Why does the RTO test you on a **new road**? 🚗', emo: '🪪',
+        cap: 'Vijay practised one route 50 times and knows every pothole. The licence test uses a road he has never seen. Why?',
+        tg: 'Vijay oru route-a 50 thadava practice pannaan, ovvoru kuzhiyum theriyum. Licence test avan paakkaadha road-la. Yen?' },
+      { t: 'table', dur: 8, title: 'Same driver, two **roads**', heads: ['Road', 'Mistakes', 'Means'],
+        rows: [['Practice route', '0', 'memorised'], ['New road', '7', 'not ready'], ['After city drives', '1', 'generalises']], hl: [2], step: 0.55,
+        cap: 'Zero mistakes on the route he memorised tells us nothing. Only a new road shows whether he can really drive.',
+        tg: 'Mugappaadam panna route-la zero mistakes onnum sollaadhu. Pudhu road dhaan unmaiyaa ottuvaana nu kaattum.' },
+      { t: 'flow', dur: 7, title: 'ML does the **same** with data', boxes: ['**Train**: learn the weights', '**Validation**: tune and stop early', '**Test**: open once, at the end', 'Test score = the **real** skill'],
+        cap: 'A model is also tested on data it never trained on. The test set is the new road.',
+        tg: 'Model-um train aagaadha data-la dhaan test aagum. Test set dhaan andha pudhu road.' },
+      { t: 'code', dur: 7, title: 'A 70 / 15 / 15 split in **Python** 🐍', code: 'n = 10000\ntrain = int(n * 0.7)\nval = int(n * 0.15)\ntest = n - train - val\nprint(train, val, test)', out: '7000 1500 1500',
+        cap: '10,000 photos: 7,000 to learn from, 1,500 to tune with, and 1,500 kept locked until the very end.',
+        tg: '10,000 photos: 7,000 kathukka, 1,500 tune panna, 1,500 kadaisi varaikkum lock.' },
     ] },
 );

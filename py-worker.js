@@ -200,9 +200,11 @@ async function boot(){
 const booting = boot().catch(e => { postMessage({ status: 'failed', msg: String(e && e.message || e) }); throw e; });
 
 onmessage = async ev => {
-  const { id, code, input, tests, trace } = ev.data;
+  const { id, code, input, tests, trace, files } = ev.data;
   try {
     await booting;
+    // files the program may open, e.g. the student's own CSV as data.csv (📂 Bring your own CSV); they stay in this browser
+    Object.entries(files || {}).forEach(([name, text]) => py.FS.writeFile(name, text));
     // load numpy / pandas / matplotlib / scikit-learn … from the CDN the first time a program imports them
     const needs = [];
     await py.loadPackagesFromImports(code, { messageCallback: m => { if (/Loading/.test(m)) { needs.push(m); postMessage({ id, status: 'packages', msg: m }); } } });

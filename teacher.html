@@ -206,8 +206,8 @@ td.nm small{color:var(--muted)}
 <div class="tip" id="tip" hidden></div>
 <main id="app"></main>
 
-<script src="js/course.js?v=28"></script>
-<script src="js/summary.js?v=28"></script>
+<script src="js/course.js?v=54"></script>
+<script src="js/summary.js?v=54"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -250,8 +250,10 @@ async function load(quiet){
     const r = await fetch(COURSE.sheet + (COURSE.sheet.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(PIN) + '&t=' + Date.now(), { cache: 'no-store' });
     const d = await r.json();
     if (!d.ok) throw new Error(d.error === 'wrong key' ? 'The sheet refused the PIN. Check that KEY in the Apps Script is the same as the teacher PIN.' : (d.error || 'The sheet sent an error.'));
-    ROWS = d.rows.map(x => ({ ...x, lastT: Date.parse(x.last) || 0, done: Math.min(NT, x.done) }));
-    VERSION = d.version || 1; SHEET_URL = d.url || ''; LOADED = Date.now();
+    VERSION = d.version || 1;
+    /* a sheet from before version 3 has 45 topic columns: old topics 8–45 are now 11–48 */
+    const renum = x => VERSION >= 3 ? x : { ...x, pct: [...x.pct.slice(0, 7), '', '', '', ...x.pct.slice(7)], cur: Number(x.cur) >= 8 ? Number(x.cur) + 3 : x.cur };
+    ROWS = d.rows.map(renum).map(x => ({ ...x, lastT: Date.parse(x.last) || 0, done: Math.min(NT, x.done) })); SHEET_URL = d.url || ''; LOADED = Date.now();
     if (SHEET_URL){ $('sheetBtn').href = SHEET_URL; $('sheetBtn').hidden = false; }
     [...SEL].forEach(g => { if (!ROWS.some(r => r.reg === g)) SEL.delete(g); });
     if (!$('rows')) view(); else draw();
@@ -270,7 +272,7 @@ function view(){
   const secs = [...new Set(data().map(r => r.sec).filter(Boolean))].sort();
   $('app').innerHTML = `<div class="facts" id="facts"></div>
     ${DEMO ? '<div class="banner demo">✨ <b>Demo data:</b> 20 fake students made up on this screen, to show how the dashboard looks. They are not in the Google Sheet. Press <b>✨ Real data</b> to go back.</div>' : ''}
-    ${VERSION < 2 ? `<div class="banner"><b>Update the Apps Script to turn on Delete and the "Open Google Sheet" button.</b> Paste the new <code>tools/teacher_sheet.gs</code> into Extensions → Apps Script, then Deploy → Manage deployments → ✏ Edit → Version: <b>New version</b> → Deploy. The link stays the same.</div>` : ''}
+    ${VERSION < 3 ? `<div class="banner"><b>Update the Apps Script to version 3.</b> The lab now has 48 topics (3 machine-learning basics topics were added to Unit 0). Until the script is updated, students' progress stays in their browsers and is not sent to the sheet. Version 3 moves the old columns to the new topic numbers by itself. Paste the new <code>tools/teacher_sheet.gs</code> into Extensions → Apps Script, then Deploy → Manage deployments → ✏ Edit → Version: <b>New version</b> → Deploy. The link stays the same.</div>` : ''}
     <div class="charts" id="charts"></div>
     <div class="tools"><input id="q" type="search" placeholder="🔍 Search name or register number">
       <select id="sec"><option value="">All sections</option>${secs.map(s => `<option>${esc(s)}</option>`).join('')}</select>

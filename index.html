@@ -168,8 +168,8 @@ footer a{color:var(--acc);font-weight:600;text-decoration:none}
   <footer><span id="fcode"></span><span>Runs in the browser · no installation · Python by Pyodide</span><a href="teacher.html">👩‍🏫 Teacher dashboard</a></footer>
 </div>
 
-<script src="js/course.js?v=28"></script>
-<script src="js/summary.js?v=28"></script>
+<script src="js/course.js?v=54"></script>
+<script src="js/summary.js?v=54"></script>
 <script>
 /* SUMMARY (js/summary.js) lists every ready lesson, so the home page does not download the lessons */
 const LESSONS = Object.keys(SUMMARY).map(n => ({ num: +n, ...SUMMARY[n] }));
@@ -195,7 +195,7 @@ $('cos').innerHTML = COS.map(([c, t, k]) => `<div class="co"><b>${c}</b><span>${
   let done = 0, all = 0;
   LESSONS.forEach(L => {
     all += L.n;
-    const p = prog[L.num] || {}; done += cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit);
+    const p = prog[L.num] || {}; done += cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit) + cnt(p.pg);
   });
   const pct = all ? Math.round(done / all * 100) : 0;
   $('pbar').style.width = pct + '%'; $('ppct').textContent = pct + '%';
@@ -215,7 +215,7 @@ $('cos').innerHTML = COS.map(([c, t, k]) => `<div class="co"><b>${c}</b><span>${
       <ul class="tl">${ts.map(t => {
         const hk = (COURSE.hooks || {})[t.num], nm = x => `<span class="tn2">${x}${hk ? `<small class="hk">${hk}</small>` : ''}</span>`;
         if (!ready.has(t.num)) return `<li><span class="n">${t.num}</span>${nm(t.name)}<span class="st soon">soon</span></li>`;
-        const L = LESSONS.find(x => x.num === t.num), p = prog[t.num] || {}, d = cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit), a = L.n;
+        const L = LESSONS.find(x => x.num === t.num), p = prog[t.num] || {}, d = cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit) + cnt(p.pg), a = L.n;
         if (!ACCESS.open(t.num, prog)) return `<li class="locked" title="Finish the topic before it to open this one"><span class="n">${t.num}</span>${nm(t.name)}<span class="st soon">🔒</span></li>`;
         if (!ACCESS.isTeacher() && ACCESS.done(t.num, prog)) return `<li class="ready dn"><span class="n">✓</span><a href="lab.html?topic=${t.num}">${nm(t.name)}</a><span class="st go">✓ done</span></li>`;
         return `<li class="ready${ACCESS.isTeacher() ? '' : ' nx'}"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${nm(t.name)}</a><span class="st go">${d ? `${d}/${a} done` : (ACCESS.isTeacher() ? 'Open ▶' : 'Start here ▶')}</span></li>`;

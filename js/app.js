@@ -165,7 +165,7 @@ function explainStep(steps, k, lines){
 }
 
 /* ═════════ quick check under a slide: { q, opts: [text or [en, tg]], ans: index, why, hint, tg: { q, why, hint } } ═════════ */
-function quickCheck(host, c){
+function quickCheck(host, c, saved, onRight){
   const g = c.tg || {};
   host.innerHTML = `<div class="qcheck"><div class="qch">✋ ${L2('Quick check: answer this before you go on', 'Quick check: adutha slide-ku poradhukku munnaadi idha answer pannunga')}</div><div class="qcq">${L2(c.q, g.q)}</div><div class="opts">${c.opts.map((o, i) => `<button data-qc="${i}">${Array.isArray(o) ? L2(o[0], o[1]) : o}</button>`).join('')}</div><div class="qcfb"></div></div>`;
   const fb = host.querySelector('.qcfb');
@@ -175,7 +175,9 @@ function quickCheck(host, c){
     b.classList.add(ok ? 'ok' : 'no');
     fb.className = 'qcfb ' + (ok ? 'ok' : 'no');
     fb.innerHTML = ok ? `✓ ${L2('Right!', 'Correct-u!')} ${L2(c.why, g.why)}` : `✗ ${L2('Not quite. Hint:', 'Konjam thappu. Hint:')} ${L2(c.hint, g.hint)}`;
+    if (ok && onRight) onRight();
   });
+  if (saved){ const b = host.querySelector(`[data-qc="${c.ans}"]`); if (b) b.classList.add('ok'); fb.className = 'qcfb ok'; fb.innerHTML = `✓ ${L2('You answered this earlier.', 'Idha munnaadiye correct-aa answer panniteenga.')} ${L2(c.why, g.why)}`; }
 }
 /* ═════════ mistake alerts for Try it: the code and the error are checked against known mistakes ═════════
    rule = { code: /must match the code/, no: /must NOT match the code/, err: /must match the error/, en, tg } */
@@ -442,8 +444,8 @@ function renderSide(){
   COURSE.units.forEach(u => {
     h += `<div class="grp">Unit ${u.id} · ${u.name}${u.co !== '—' ? ` <span class="co">${u.co}</span>` : ''}</div>`;
     COURSE.list.filter(x => x.unit === u).forEach(({ num, name }) => {
-      const L = SUMMARY[num], lk = L && !ACCESS.open(num, P), dn = L && !isTeacher() && ACCESS.done(num, P);
-      h += `<div class="tp ${L ? 'ready' : 'soon'}${lk ? ' locked' : ''}${dn ? ' dn' : ''}${curLesson && curLesson.num === num ? ' on' : ''}" data-n="${num}"><span class="k">${dn ? '✓' : num}</span><span>${name}</span>${L ? (lk ? '<span class="soonl">🔒</span>' : '') : '<span class="soonl">soon</span>'}</div>`;
+      const L = SUMMARY[num], lk = L && !ACCESS.open(num, P), dn = L && !isTeacher() && ACCESS.done(num, P), nx = L && !isTeacher() && !lk && !dn;
+      h += `<div class="tp ${L ? 'ready' : 'soon'}${lk ? ' locked' : ''}${dn ? ' dn' : ''}${nx ? ' nx' : ''}${curLesson && curLesson.num === num ? ' on' : ''}" title="${esc(((COURSE.hooks || {})[num] || '').replace(/\*\*/g, ''))}" data-n="${num}"><span class="k">${dn ? '✓' : num}</span><span>${name}</span>${L ? (lk ? '<span class="soonl">🔒</span>' : '') : '<span class="soonl">soon</span>'}</div>`;
     });
   });
   const side = document.getElementById('side'); side.innerHTML = h;
@@ -497,7 +499,18 @@ const PROG_KEY = COURSE.key + '-v1';
 let PROG_MEM = {};
 const progLoad = () => { try { return JSON.parse(localStorage.getItem(PROG_KEY)) || {}; } catch { return PROG_MEM; } };
 const progSave = p => { PROG_MEM = p; try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch {} };
-const progTopic = (p, num) => (p[num] = Object.assign({ predict: {}, numeric: {}, tryit: {}, code: {}, fill: {} }, p[num] || {}));
+const progTopic = (p, num) => (p[num] = Object.assign({ predict: {}, numeric: {}, tryit: {}, code: {}, fill: {}, qc: {} }, p[num] || {}));
+const POS_KEY = COURSE.key + '-pos';
+const posAll = () => { try { return JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch { return {}; } };
+const posGet = num => posAll()[num] || {};
+const posSet = (num, patch) => { const a = posAll(); a[num] = Object.assign(a[num] || {}, patch); try { localStorage.setItem(POS_KEY, JSON.stringify(a)); } catch {} };
+/* open the question the student was on, else the first one not yet solved */
+function startAt(nav, num, key, solved){
+  const bs = nav.querySelectorAll('button'); if (!bs.length) return;
+  let j = posGet(num)[key];
+  if (!(j >= 0 && j < bs.length)){ j = [...bs.keys()].find(i => !(solved || {})[i]); if (j === undefined) j = 0; }
+  bs[j].click();
+}
 const progGet = num => progTopic(progLoad(), num);
 function progMark(num, part, j){
   const p = progLoad(), was = ACCESS.done(num, p); progTopic(p, num)[part][j] = 1;
@@ -506,7 +519,7 @@ function progMark(num, part, j){
   if (now && !was) topicFinished(num); else SYNC.soon();
 }
 function progCode(num, key, code){ const p = progLoad(); const t = progTopic(p, num); if (code === undefined) return t.code[key]; t.code[key] = code; progSave(p); }
-function progReset(num){ const p = progLoad(), keep = (p[num] || {}).passed; delete p[num]; if (keep) p[num] = { passed: 1 }; progSave(p); }   // a finished topic stays finished, so later topics stay open
+function progReset(num){ const p = progLoad(), keep = (p[num] || {}).passed; delete p[num]; if (keep) p[num] = { passed: 1 }; progSave(p); const a = posAll(); delete a[num]; try { localStorage.setItem(POS_KEY, JSON.stringify(a)); } catch {} }   // a finished topic stays finished, so later topics stay open
 function markDone(nav, j){ const b = nav && nav.querySelectorAll('button')[j]; if (!b) return; b.classList.add('okd'); b.querySelector('.q').textContent = '✓'; }
 
 /* ═════════ printing: worksheet, answer key, formula sheet ═════════ */
@@ -579,6 +592,11 @@ function loadLesson(num){
   if (LESSONS.some(x => x.num === num)) return Promise.resolve();
   return loading[num] = loading[num] || new Promise(done => { const sc = document.createElement('script'); sc.src = 'lessons/' + fileOf(num) + '.js?v=' + COURSE.ver; sc.onload = sc.onerror = done; document.body.appendChild(sc); });
 }
+const storyLoading = {};
+function loadStory(num){
+  if (!(COURSE.stories || []).includes(num) || STORIES[num]) return Promise.resolve();
+  return storyLoading[num] = storyLoading[num] || new Promise(done => { const sc = document.createElement('script'); sc.src = 'stories/s' + String(num).padStart(2, '0') + '.js?v=' + COURSE.ver; sc.onload = sc.onerror = done; document.body.appendChild(sc); });
+}
 /* "finish N more exercises in Topic X" */
 function lockMsg(num){
   const pv = READY.filter(n => ACCESS.open(n)).pop(), left = Math.max(1, ACCESS.need(pv) - ACCESS.got(pv));   // the topic the student is on now
@@ -603,7 +621,7 @@ function topicFinished(num){
 async function openLesson(num){
   if (!ACCESS.open(num)){ toast(lockMsg(num)); if (curLesson) return; num = READY.filter(n => ACCESS.open(n)).pop(); }
   const m0 = document.getElementById('main');
-  if (!LESSONS.some(x => x.num === num)){ m0.innerHTML = `<div class="card"><p>Loading Topic ${num}…</p></div>`; await loadLesson(num); }
+  if (!LESSONS.some(x => x.num === num) || ((COURSE.stories || []).includes(num) && !STORIES[num])){ if (!LESSONS.some(x => x.num === num)) m0.innerHTML = `<div class="card"><p>Loading Topic ${num}…</p></div>`; await Promise.all([loadLesson(num), loadStory(num)]); }
   if (!LESSONS.some(x => x.num === num)){ m0.innerHTML = `<div class="card"><h2>Could not load Topic ${num}</h2><p>Check your internet connection and reload the page.</p></div>`; return; }
   showLesson(num); SYNC.soon();
   const i = READY.indexOf(num); if (READY[i + 1]) setTimeout(() => loadLesson(READY[i + 1]), 3000);   // fetch the next topic quietly in the background
@@ -614,7 +632,7 @@ function showLesson(num){
   window.scrollTo(0, 0);
   const u = unitOf(L.num), m = document.getElementById('main');
   const TABS = ['Learn', 'Maths lab', 'Run and trace', 'Practice', 'Try it yourself', 'Exam prep'];
-  m.innerHTML = `<div class="thead"><div class="tinfo"><div class="crumb"><span class="lv">Unit ${u.id}</span><span class="lv a">${L.co || u.co}</span><span class="lv k">${L.k || u.k}</span> Topic ${L.num} of ${COURSE.total} ${LANGBTN} ${isTeacher() ? '<button class="unlockbtn on" id="unlockAll" title="Teacher mode is on: every topic is open. Click to lock again.">👩‍🏫 Teacher · lock again</button>' : '<button class="unlockbtn" id="unlockAll" title="Teachers: enter the PIN to open every topic">🔓 Unlock all</button>'}</div><h1 class="lt">${L.title}</h1><p class="ls">${L.sub}</p></div>
+  m.innerHTML = `<div class="thead"><div class="tinfo"><div class="crumb"><span class="lv">Unit ${u.id}</span><span class="lv a">${L.co || u.co}</span><span class="lv k">${L.k || u.k}</span> Topic ${L.num} of ${COURSE.total} ${LANGBTN} ${isTeacher() ? '<button class="unlockbtn on" id="unlockAll" title="Teacher mode is on: every topic is open. Click to lock again.">👩‍🏫 Teacher · lock again</button>' : '<button class="unlockbtn" id="unlockAll" title="Teachers: enter the PIN to open every topic">🔓 Unlock all</button>'}</div><h1 class="lt">${L.title}</h1>${(COURSE.hooks || {})[L.num] ? `<div class="lhook">${COURSE.hooks[L.num]}</div>` : ''}<p class="ls">${L.sub}</p>${(COURSE.stories || []).includes(L.num) ? `<a class="shlink" href="shorts.html?topic=${L.num}">📱 ${L2("Shorts for this topic", "Indha topic-oda Shorts")}</a>` : ""}</div>
      <div class="pcard"><div class="ptop"><span>Your progress</span><b id="pct">0%</b></div><div class="meter"><span id="pbar"></span></div><div class="pstats" id="score"></div>
        <div class="ptools"><button class="btn sm" id="pSheet">🖨 Worksheet</button><button class="btn sm" id="pKey">🔑 Answer key</button><button class="btn sm ghost" id="pReset" title="Reset my progress">↺ Reset</button></div>
        <div class="lockmsg" id="pLock"></div></div></div>
@@ -645,7 +663,7 @@ function showLesson(num){
   m.querySelector('#unlockAll').onclick = () => isTeacher() ? lockAgain() : askTeacherPin(() => { showLesson(L.num); toast('👩‍🏫 Teacher mode: every topic and the answer keys are open on this device.', true); }, 'Teachers only. Enter the PIN to open every topic and the answer keys on this device.');
   m.querySelector('#pReset').onclick = () => { if (confirm('Clear your saved answers and code for this topic?')){ progReset(L.num); openLesson(L.num); } };
   const tabs = [...m.querySelectorAll('#tabs button')];
-  const showTab = i => { tabs.forEach((b, j) => b.classList.toggle('on', i === j)); TABS.forEach((_, j) => m.querySelector('#p' + j).classList.toggle('on', i === j)); m.querySelectorAll('.CodeMirror').forEach(c => c.CodeMirror.refresh()); window.scrollTo(0, 0); if (i === 5) unlockPrint(); };
+  const showTab = i => { tabs.forEach((b, j) => b.classList.toggle('on', i === j)); TABS.forEach((_, j) => m.querySelector('#p' + j).classList.toggle('on', i === j)); m.querySelectorAll('.CodeMirror').forEach(c => c.CodeMirror.refresh()); window.scrollTo(0, 0); if (i === 5) unlockPrint(); posSet(L.num, { tab: i }); };
   tabs.forEach((b, i) => b.onclick = () => showTab(i));
   const next = (i, label) => `<div class="topicnav"><span></span><button class="btn pri" data-next="${i}">${label} ▶</button></div>`;
   const wireNext = pane => pane.querySelectorAll('[data-next]').forEach(b => b.onclick = () => showTab(+b.dataset.next));
@@ -653,14 +671,23 @@ function showLesson(num){
   /* 1 Learn: slides, each may carry a step-by-step derivation */
   const p0 = m.querySelector('#p0');
   p0.innerHTML = `<div class="slide" id="slide"></div><div class="deckbar"><button class="btn" id="sPrev">◀ Previous</button><div class="dots" id="dots"></div><button class="btn pri" id="sNext">Next ▶</button></div>`;
-  let k = 0, stopAnim = null;
+  const SL = STORIES[L.num] || {};
+  const recapCard = () => {
+    const items = SL.recap || L.slides.filter(x => /new word|algorithm/i.test(x.k)).map(x => x.t).slice(0, 6);
+    return items.length ? `<div class="lrecap"><h4>✅ ${L2('What you learnt in this topic', 'Indha topic-la neenga kathukkittadhu')}</h4><ul>${items.map(x => `<li>✓ ${x}</li>`).join('')}</ul></div>` : '';
+  };
+  const pos0 = posGet(L.num);
+  let k = pos0.slide >= 0 && pos0.slide < L.slides.length ? pos0.slide : 0, stopAnim = null;
   const draw = () => {
+    posSet(L.num, { slide: k });
     if (stopAnim) stopAnim(); stopAnim = null;
     const s = L.slides[k], el = p0.querySelector('#slide');
     el.className = 'slide' + (s.real ? ' real' : '') + (s.derive ? ' deriv' : '');
-    el.innerHTML = `${s.help ? `<span class="mh-corner">${LANGBTN}<button class="mh-btn" id="sMath">∑ Explain the maths</button></span>` : ''}<div class="kick">${s.k}</div><h2>${s.t}</h2>${L2b(s.b, s.tb)}${s.derive ? '<div class="dhost"></div>' : ''}${s.after || ''}${s.check ? '<div class="qchost"></div>' : ''}<div class="pn">${k + 1} / ${L.slides.length}</div>`;
+    const one = (SL.one || [])[k], lastS = k === L.slides.length - 1;
+    el.innerHTML = `${s.help ? `<span class="mh-corner">${LANGBTN}<button class="mh-btn" id="sMath">∑ Explain the maths</button></span>` : ''}<div class="kick">${s.k}</div><h2>${s.t}</h2>${one ? `<div class="one1">💡 <b>${L2('In one line:', 'Ore line-la:')}</b> ${one}</div>` : ''}${L2b(s.b, s.tb)}${s.derive ? '<div class="dhost"></div>' : ''}${s.after || ''}${s.check ? '<div class="qchost"></div>' : ''}${lastS ? recapCard() : ''}<div class="pn">${k + 1} / ${L.slides.length}</div>`;
     if (s.help) el.querySelector('#sMath').onclick = () => openMath(s.help, s.t, 'learn');
-    if (s.check) quickCheck(el.querySelector('.qchost'), s.check);
+    const sk = k;
+    if (s.check) quickCheck(el.querySelector('.qchost'), s.check, (progGet(L.num).qc || {})[sk], () => { const p = progLoad(); progTopic(p, L.num).qc[sk] = 1; progSave(p); });
     if (s.derive){ const dg = s.derive.tg || {}; MK.derive(el.querySelector('.dhost'), s.derive.steps.map(([w, t], i) => [L2(w, (dg.steps || [])[i]), t]), L2(s.derive.title, dg.title)); }
     el.querySelectorAll('[data-anim]').forEach(a => { const fn = (L.anims && L.anims[a.dataset.anim]) || ANIMS[a.dataset.anim]; if (fn) stopAnim = fn(a); });
     p0.querySelector('#dots').innerHTML = L.slides.map((_, j) => `<span class="${j === k ? 'on' : ''}" data-j="${j}" title="${esc(L.slides[j].t)}"></span>`).join('');
@@ -668,6 +695,7 @@ function showLesson(num){
     p0.querySelector('#sPrev').disabled = k === 0;
     p0.querySelector('#sNext').textContent = k < L.slides.length - 1 ? 'Next ▶' : 'Go to the Maths lab ▶';
   };
+  if (SL.scenes) STORY.mount(p0, SL, { badge: `🎬 Unit ${u.id} · EP ${L.num - COURSE.units.slice(0, COURSE.units.indexOf(u)).reduce((s, x) => s + x.topics.length, 0)}`, brand: COURSE.short, seen: !!pos0.story, onPlay: () => posSet(L.num, { story: 1 }), onDone: () => { k = 0; draw(); p0.querySelector('#slide').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   p0.querySelector('#sPrev').onclick = () => { if (k > 0){ k--; draw(); } };
   p0.querySelector('#sNext').onclick = () => { if (k < L.slides.length - 1){ k++; draw(); } else showTab(1); };
   draw();
@@ -705,13 +733,16 @@ function showLesson(num){
   const p3 = m.querySelector('#p3');
   p3.innerHTML = `<h3 class="psec">A. ${L2('Predict the output', 'Output enna nu guess pannunga')}</h3><p class="intro">${L2('Read the code and decide what it prints <b>before</b> you choose an answer.', 'Code-a padichu, answer choose panradhukku <b>munnaadi</b> enna print aagum nu yosinga.')} ${LANGBTN}</p>`;
   const prBox = document.createElement('div');
-  p3.appendChild(qnav(L.predict.map(q => q.lv === 'a' ? 'Advanced' : 'Basic'), j => {
+  const traps = SL.traps || [];
+  p3.appendChild(qnav(L.predict.map((q, j) => (q.lv === 'a' ? 'Advanced' : 'Basic') + (traps.includes(j) ? '<span class="trp" title="Interview trap">⚠</span>' : '')), j => {
     const q = L.predict[j];
-    prBox.innerHTML = `<div class="card"><div class="qhrow"><h3>Question ${j + 1}</h3><span class="lv ${q.lv === 'a' ? 'a' : ''}">${q.lv === 'a' ? 'Advanced' : 'Basic'}</span></div><pre class="cb">${esc(q.code)}</pre><p><b>${L2('What does it print?', 'Enna print aagum?')}</b></p><div class="opts">${q.opts.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="why note"><b>Answer: ${esc(q.ans)}.</b> ${L2(q.why, q.why_tg)}</div></div>`;
+    prBox.innerHTML = `<div class="card"><div class="qhrow"><h3>Question ${j + 1}</h3><span>${traps.includes(j) ? `<span class="lv trap" title="A favourite interview question: most people get it wrong">⚠ Interview trap</span> ` : ''}<span class="lv ${q.lv === 'a' ? 'a' : ''}">${q.lv === 'a' ? 'Advanced' : 'Basic'}</span></span></div><pre class="cb">${esc(q.code)}</pre><p><b>${L2('What does it print?', 'Enna print aagum?')}</b></p><div class="opts">${q.opts.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="why note"><b>Answer: ${esc(q.ans)}.</b> ${L2(q.why, q.why_tg)}</div></div>`;
+    posSet(L.num, { pr: j });
+    if (progGet(L.num).predict[j]){ prBox.querySelectorAll('.opts button').forEach(b => { if (b.dataset.o === q.ans) b.classList.add('ok'); }); prBox.querySelector('.why').classList.add('on'); }
     prBox.querySelectorAll('.opts button').forEach(b => b.onclick = () => { prBox.querySelectorAll('.opts button').forEach(x => x.classList.remove('ok', 'no')); b.classList.add(b.dataset.o === q.ans ? 'ok' : 'no'); if (b.dataset.o === q.ans){ prBox.querySelector('.why').classList.add('on'); progMark(L.num, 'predict', j); markDone(prNav, j); updateScore(); } else { prBox.querySelector('.why').classList.remove('on'); } });
   }));
   const prNav = p3.lastElementChild;
-  p3.appendChild(prBox); prNav.querySelector('button').click(); Object.keys(progGet(L.num).predict).forEach(j => markDone(prNav, +j));
+  p3.appendChild(prBox); startAt(prNav, L.num, 'pr', progGet(L.num).predict); Object.keys(progGet(L.num).predict).forEach(j => markDone(prNav, +j));
   if (nNum){
     p3.insertAdjacentHTML('beforeend', `<h3 class="psec">B. ${L2('Calculate', 'Calculate pannunga')}</h3><p class="intro">${L2('Work it out on paper (or in the Maths lab), then type the number. Answers are checked to 3 decimal places; you may type a fraction like <code>9/14</code>. Stuck? Use the hint, then <b>Show the working</b>.', 'Paper-la (illa Maths lab-la) solve panni number-a type pannunga. 3 decimal places varaikkum check aagum; <code>9/14</code> maadhiri fraction-um type pannalaam. Maattikitta? Hint paarunga, appuram <b>Show the working</b>.')}</p>`);
     const nuBox = document.createElement('div');
@@ -729,11 +760,13 @@ function showLesson(num){
         else { fb.className = 'numfb no'; fb.innerHTML = `✗ ${L2(`Not yet: ${esc(MK.nice(v))} is not right.`, `Innum illa: ${esc(MK.nice(v))} correct illa.`)} ${q.trap && q.trap(v) ? L2(q.trap(v), q.tg && q.tg.trap) : L2('Check each step, or open the hint.', 'Ovvoru step-um check pannunga, illa hint open pannunga.')}`; }
       };
       n('check').onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+      posSet(L.num, { nu: j });
+      if (progGet(L.num).numeric[j]){ inp.value = MK.nice(q.ans); n('fb').className = 'numfb ok'; n('fb').innerHTML = `✓ ${L2('You solved this earlier', 'Idha munnaadiye solve panniteenga')}: <b>${L2(q.answer || q.ans, (q.tg || {}).answer)}</b>`; }
       n('hint').onclick = () => { n('hintbox').hidden = false; };
       n('work').onclick = () => { n('workbox').hidden = !n('workbox').hidden; };
     }));
     const nuNav = p3.lastElementChild;
-    p3.appendChild(nuBox); nuNav.querySelector('button').click(); Object.keys(progGet(L.num).numeric).forEach(j => markDone(nuNav, +j));
+    p3.appendChild(nuBox); startAt(nuNav, L.num, 'nu', progGet(L.num).numeric); Object.keys(progGet(L.num).numeric).forEach(j => markDone(nuNav, +j));
   }
   if ((L.fill || []).length){
     p3.insertAdjacentHTML('beforeend', `<h3 class="psec">C. ${L2('Fill in the working', 'Working-a fill pannunga')}</h3><p class="intro">${L2('The exam working, one box at a time. Type the number for each step and press ✓. The next box opens only when this one is right, so you find out <b>exactly</b> which step you got wrong.', 'Exam working, oru box oru box-aa. Ovvoru step-ukkum number type panni ✓ press pannunga. Indha box correct aanaa dhaan adutha box open aagum, so <b>endha step</b>-la thappu nu sariyaa therinjidum.')}</p>`);
@@ -758,9 +791,14 @@ function showLesson(num){
         };
         btn.onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); };
       });
+      posSet(L.num, { fi: j });
+      if ((progGet(L.num).fill || {})[j]){
+        lis.forEach((li, i) => { const inp = li.querySelector('input'); inp.value = MK.nice(f.steps[i].ans); inp.disabled = true; li.querySelector('[data-f="ok"]').disabled = true; li.classList.remove('locked'); li.classList.add('ok'); const fb = li.querySelector('.ffb'); fb.className = 'ffb ok'; fb.innerHTML = '✓'; });
+        fiBox.querySelector('[data-f="done"]').hidden = false;
+      }
     }));
     const fiNav = p3.lastElementChild;
-    p3.appendChild(fiBox); fiNav.querySelector('button').click(); Object.keys(progGet(L.num).fill || {}).forEach(j => markDone(fiNav, +j));
+    p3.appendChild(fiBox); startAt(fiNav, L.num, 'fi', progGet(L.num).fill); Object.keys(progGet(L.num).fill || {}).forEach(j => markDone(fiNav, +j));
   }
   p3.insertAdjacentHTML('beforeend', next(4, 'Write your own code')); wireNext(p3);
 
@@ -791,9 +829,11 @@ function showLesson(num){
     if (t.input) q('run').onclick = () => busy([q('run'), q('check')], 'Running…', async st => { q('out').innerHTML = fmtRes(await PY.run(cm.getValue(), q('in').value, { onStatus: st })); });
     q('hint').onclick = () => { q('hintbox').hidden = false; };
     q('reset').onclick = () => cm.setValue(t.starter);
+    posSet(L.num, { tr: j });
+    if (progGet(L.num).tryit[j]){ trBox.querySelectorAll('.tests li').forEach((li, i) => { li.className = 'ok'; li.textContent = '✓ ' + t.tests[i][0]; }); q('out').textContent = L2('✓ You solved this task earlier. Your code is saved above.', '✓ Indha task-a munnaadiye solve panniteenga. Unga code mela save aagi irukku.'); }
   }));
   const trNav = p4.lastElementChild;
-  p4.appendChild(trBox); trNav.querySelector('button').click(); Object.keys(progGet(L.num).tryit).forEach(j => markDone(trNav, +j));
+  p4.appendChild(trBox); startAt(trNav, L.num, 'tr', progGet(L.num).tryit); Object.keys(progGet(L.num).tryit).forEach(j => markDone(trNav, +j));
   p4.insertAdjacentHTML('beforeend', next(5, 'Exam prep')); wireNext(p4);
 
   /* 6 Exam prep: university-style questions with model answers */
@@ -810,7 +850,7 @@ function showLesson(num){
   const prevL = nm(READY[at - 1]), nextL = nm(READY[at + 1]);
   p5.insertAdjacentHTML('beforeend', `<div class="topicnav">${prevL ? `<button class="btn" data-go="${prevL.num}">◀ Topic ${prevL.num}: ${prevL.title}</button>` : '<span></span>'}${nextL ? `<button class="btn pri${ACCESS.open(nextL.num) ? '' : ' lockd'}" data-go="${nextL.num}">${ACCESS.open(nextL.num) ? '' : '🔒 '}Next topic ${nextL.num}: ${nextL.title} ▶</button>` : ''}</div>`);
   p5.querySelectorAll('[data-go]').forEach(b => b.onclick = () => openLesson(+b.dataset.go));
-  showTab(0);
+  const t0 = posGet(L.num).tab; showTab(t0 >= 0 && t0 < TABS.length ? t0 : 0);
 }
 
 /* ═════════ start: load Python in the background, then the lesson files ═════════ */
@@ -831,6 +871,8 @@ window.addEventListener('DOMContentLoaded', () => {   // wait for mathkit.js (lo
   if (!READY.includes(last) || !ACCESS.open(last)) last = READY.filter(n => ACCESS.open(n)).pop();
   if (READY.includes(askT) && !ACCESS.open(askT)) setTimeout(() => toast(lockMsg(askT)), 400);
   openLesson(last);
+  const pl = progLoad()[last], had = pl && ['predict', 'numeric', 'tryit', 'fill', 'qc'].some(x => Object.keys(pl[x] || {}).length);
+  if (had) setTimeout(() => toast(L2(`✓ Welcome back! Your answers are saved. You are back where you stopped in Topic ${last}.`, `✓ Welcome back! Unga answers save aagi irukku. Topic ${last}-la neenga niruthuna idathula irundhe continue pannalaam.`), true), 600);
   if (new URLSearchParams(location.search).get('formulas')) openFormulaSheet();
   if (!isTeacher() && !ACCESS.student()) askStudent(false); else SYNC.soon();
 });

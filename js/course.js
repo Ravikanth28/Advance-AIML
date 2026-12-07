@@ -20,7 +20,7 @@ const COURSE = {
     { id: 'V', name: 'Feed-forward neural network', co: 'CO5', k: 'K3', note: 'Demonstrate the backpropagation neural network.',
       topics: ['Multi-layer feed-forward network', 'MLP architecture', 'Error metrics: MSE, CE, MCE', 'Backpropagation: the derivation', 'Backpropagation: a worked example', 'Enhancing backpropagation', 'Generalisation'] },
   ],
-  ver: '20',   // bump this after changing any lesson or js file, so browsers fetch the new copy
+  ver: '28',   // bump this after changing any lesson or js file, so browsers fetch the new copy
   files: ['u0-01-logarithms-information', 'u0-02-probability-conditional', 'u0-03-vectors-dot-product', 'u0-04-matrices', 'u0-05-derivatives-chain-rule', 'u0-06-python-numpy', 'u0-07-pandas-plotting', 'u1-08-decision-tree-representation', 'u1-09-entropy-information-gain', 'u1-10-id3-algorithm', 'u1-11-hypothesis-space-inductive-bias', 'u1-12-overfitting-pruning', 'u1-13-c45-gain-ratio', 'u1-14-cart-gini-index', 'u1-15-incremental-tree-induction', 'u1-16-hidden-markov-model', 'u2-17-rule-induction', 'u2-18-oner', 'u2-19-sequential-covering', 'u2-20-association-rules', 'u2-21-apriori', 'u2-22-eclat', 'u3-23-bayes-theorem', 'u3-24-naive-bayes', 'u3-25-why-ensembles-work', 'u3-26-bagging', 'u3-27-random-forest', 'u3-28-adaboost', 'u3-29-xgboost', 'u3-30-lightgbm', 'u3-31-stacking', 'u4-32-artificial-neuron', 'u4-33-activation-functions', 'u4-34-network-topology', 'u4-35-perceptron', 'u4-36-hebbian-learning', 'u4-37-perceptron-delta-rules', 'u4-38-single-layer-network', 'u5-39-multilayer-feedforward', 'u5-40-mlp-architecture', 'u5-41-error-metrics', 'u5-42-backprop-derivation', 'u5-43-backprop-worked-example', 'u5-44-enhancing-backprop'],
   books: [
     'Tom M. Mitchell, "Machine Learning", McGraw Hill, 1997.',
@@ -28,6 +28,25 @@ const COURSE = {
     'Henrik Brink, Joseph W. Richards, Mark Fetherolf, "Real-World Machine Learning", Manning, 2017.',
   ],
 };
+/* one catchy line per topic (real life first), shown under the title and as the topic-list tooltip */
+COURSE.hooks = {
+  1: '64 roll numbers, 6 questions. How? 🎯', 2: 'It is raining ☔: will the bus be late? Count the chances', 3: 'Do you and your friend like the same films? 🎬 One number tells',
+  4: 'One photo = one big table of numbers 🖼️', 5: 'Which way is downhill? ⛰️ The slope guides every model', 6: '1 lakh marks, 1 line of code ⚡',
+  7: 'Your whole class marksheet in 3 lines 📊', 8: 'Loan approved or rejected? 🏦 A tree of yes/no questions', 9: 'Fever camp, 20 patients, one question. Which helps most? 🩺',
+  10: '14 days of weather → one tree that decides 🌳', 11: 'Millions of possible trees. Why choose a small one? ✂️', 12: 'Memorised last year\'s paper, failed this year? 😅',
+  13: 'Roll number splits perfectly… and is useless 🤯', 14: 'How mixed is the box of marbles? 🔴🔵', 15: 'New data every day: rebuild the tree each time? 🔄',
+  16: 'Guess the weather from your friend\'s umbrella ☂️', 17: 'IF fever AND cough THEN …? Rules learnt from data 📋', 18: 'Can ONE question be enough? ☝️',
+  19: 'Learn one rule, remove those rows, repeat 🧹', 20: 'Bread in the cart → butter too? 🛒', 21: '10 items = 1,023 combinations. Skip most of them ✂️',
+  22: 'Find frequent items by matching bill numbers 🧾', 23: 'The test says positive. Are you really sick? 🧪', 24: '"WIN free cash!" How does your phone know it is spam? 📱',
+  25: '1 friend or 100 friends: who guesses better? 👥', 26: 'Same data, shuffled 100 ways → 100 votes 🎲', 27: 'Can 100 trees beat 1 expert? 🌲🌲🌲',
+  28: 'Extra attention for the ones who got it wrong ✍️', 29: 'The algorithm that keeps winning Kaggle 🏆', 30: 'Same accuracy, many times faster? ⚡',
+  31: 'A manager who learns which expert to trust 🧑‍💼', 32: 'Go to class today? ☔📚 Inputs × weights → decide', 33: 'On/off switch or volume knob? 🔊',
+  34: 'One neuron is weak. Connect them in layers 🕸️', 35: 'Who will fail the model exam? A line that learns from mistakes 📚', 36: 'Fire together, wire together 🔥',
+  37: 'Wrong by a little or a lot? Fix it by that much 📏', 38: 'Why one layer cannot learn XOR 🤔', 39: 'Add a hidden layer and XOR is easy 🧠',
+  40: 'How many layers? How many neurons? 🏗️', 41: '95% accurate and still useless? 😱', 42: 'Sambar too salty 🍲: which ingredient to blame?',
+  43: 'Every number, every step, by hand ✍️', 44: 'Stuck on a flat slope? Add momentum ⛷️', 45: 'Good on practice papers, good in the exam? 📝',
+};
+COURSE.stories = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44];   // topics with a 60-second story (stories/sNN.js)
 /* topic number → { unit, name } (numbers run 1 … 45 across the units) */
 COURSE.list = [];
 COURSE.units.forEach(u => u.topics.forEach(t => COURSE.list.push({ num: COURSE.list.length + 1, unit: u, name: t })));

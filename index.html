@@ -70,6 +70,31 @@ h2{font-family:var(--serif);font-size:1.5em;margin:34px 0 12px}
 .tl .st.soon{color:var(--muted);font-weight:500}
 .tl .st.go{color:var(--acc)}
 .ucount{font-size:.78em;color:var(--muted);margin-top:8px}
+/* metro line: green = done, orange = the topic to do now, grey dashes = locked */
+.tl li{position:relative}
+.tl li::before{content:'';position:absolute;left:18.5px;top:0;bottom:0;width:3px;background:#dfe7e5}
+.tl li:first-child::before{top:50%}.tl li:last-child::before{bottom:50%}
+.tl li .n{position:relative;z-index:1;background:var(--panel)}
+.tl li.dn::before{background:var(--acc)}
+.tl li.locked::before{background:repeating-linear-gradient(#dfe7e5 0 4px,transparent 4px 8px)}
+.tl li.locked .n{border-style:dashed;color:#9aa5a2;background:#f6f7f6}
+.tl li.dn .n{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tl li.nx .n{background:#fff7ed;color:#b45309;border:2px solid var(--amber);font-weight:700;animation:hnx 2s infinite}
+.tl li.nx .st.go{color:#b45309}
+@keyframes hnx{0%{box-shadow:0 0 0 0 rgba(217,119,6,.45)}70%{box-shadow:0 0 0 8px rgba(217,119,6,0)}100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}}
+.tn2{display:flex;flex-direction:column;min-width:0}
+.tl .hk{display:block;font-size:.78em;font-weight:500;color:var(--muted);line-height:1.35;margin-top:1px}
+.tl li.nx .hk{color:#b45309}
+/* the bridge unit is wide: its stations run left to right */
+@media (min-width:861px){
+  .bridge .tl{display:flex!important;align-items:flex-start;gap:0}
+  .bridge .tl li{flex:1;flex-direction:column;text-align:center;gap:6px;padding:4px 6px}
+  .bridge .tl li::before{left:0;right:0;top:16px;bottom:auto;width:auto;height:3px}
+  .bridge .tl li:first-child::before{left:50%;top:16px}.bridge .tl li:last-child::before{right:50%;bottom:auto}
+  .bridge .tl li.locked::before{background:repeating-linear-gradient(90deg,#dfe7e5 0 4px,transparent 4px 8px)}
+  .bridge .tl li .tn2{align-items:center}.bridge .tl li a{flex:none}
+  .bridge .tl .st{margin-left:0}
+}
 .cos{display:grid;gap:8px}
 .co{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:.92em}
 .co b{flex:none;color:var(--acc);width:42px}
@@ -105,7 +130,7 @@ footer a{color:var(--acc);font-weight:600;text-decoration:none}
       <h1 id="title"></h1>
       <p class="sub" id="sub"></p>
       <p class="lead">An interactive lab for the whole syllabus. Each topic teaches the <b>maths first</b>: derivations step by step, graphs you can move, and your own numbers worked out exactly as in the exam. Then you <b>run real Python</b> (NumPy, pandas, matplotlib) in the browser, trace it line by line, practise, and prepare Part A and Part B answers.</p>
-      <div class="btns"><a class="btn pri" id="start" href="lab.html">▶ Open the lab</a><a class="btn" href="lab.html?formulas=1">📐 Formula sheet</a></div>
+      <div class="btns"><a class="btn pri" id="start" href="lab.html">▶ Open the lab</a><a class="btn" href="lab.html?formulas=1">📐 Formula sheet</a><a class="btn" href="shorts.html">📱 ML Shorts</a></div>
     </div>
     <div class="card prog">
       <h3>Your progress</h3>
@@ -143,8 +168,8 @@ footer a{color:var(--acc);font-weight:600;text-decoration:none}
   <footer><span id="fcode"></span><span>Runs in the browser · no installation · Python by Pyodide</span><a href="teacher.html">👩‍🏫 Teacher dashboard</a></footer>
 </div>
 
-<script src="js/course.js?v=20"></script>
-<script src="js/summary.js?v=20"></script>
+<script src="js/course.js?v=28"></script>
+<script src="js/summary.js?v=28"></script>
 <script>
 /* SUMMARY (js/summary.js) lists every ready lesson, so the home page does not download the lessons */
 const LESSONS = Object.keys(SUMMARY).map(n => ({ num: +n, ...SUMMARY[n] }));
@@ -188,11 +213,12 @@ $('cos').innerHTML = COS.map(([c, t, k]) => `<div class="co"><b>${c}</b><span>${
     const ts = COURSE.list.filter(t => t.unit === u), r = ts.filter(t => ready.has(t.num)).length;
     return `<div class="unit${u.id === '0' ? ' bridge' : ''}"><div class="uh"><span class="uid">${u.id}</span><h3>${u.id === '0' ? 'Unit 0 · ' : 'Unit ' + u.id + ' · '}${u.name}</h3>${u.co !== '—' ? `<span class="tag">${u.co}</span>` : ''}<span class="tag k">${u.k}</span></div><p class="unote">${u.note}</p>
       <ul class="tl">${ts.map(t => {
-        if (!ready.has(t.num)) return `<li><span class="n">${t.num}</span><span>${t.name}</span><span class="st soon">soon</span></li>`;
+        const hk = (COURSE.hooks || {})[t.num], nm = x => `<span class="tn2">${x}${hk ? `<small class="hk">${hk}</small>` : ''}</span>`;
+        if (!ready.has(t.num)) return `<li><span class="n">${t.num}</span>${nm(t.name)}<span class="st soon">soon</span></li>`;
         const L = LESSONS.find(x => x.num === t.num), p = prog[t.num] || {}, d = cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit), a = L.n;
-        if (!ACCESS.open(t.num, prog)) return `<li class="locked" title="Finish the topic before it to open this one"><span class="n">${t.num}</span><span>${t.name}</span><span class="st soon">🔒</span></li>`;
-        if (!ACCESS.isTeacher() && ACCESS.done(t.num, prog)) return `<li class="ready"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${t.name}</a><span class="st go">✓ done</span></li>`;
-        return `<li class="ready"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${t.name}</a><span class="st go">${d ? `${d}/${a} done` : 'Open ▶'}</span></li>`;
+        if (!ACCESS.open(t.num, prog)) return `<li class="locked" title="Finish the topic before it to open this one"><span class="n">${t.num}</span>${nm(t.name)}<span class="st soon">🔒</span></li>`;
+        if (!ACCESS.isTeacher() && ACCESS.done(t.num, prog)) return `<li class="ready dn"><span class="n">✓</span><a href="lab.html?topic=${t.num}">${nm(t.name)}</a><span class="st go">✓ done</span></li>`;
+        return `<li class="ready${ACCESS.isTeacher() ? '' : ' nx'}"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${nm(t.name)}</a><span class="st go">${d ? `${d}/${a} done` : (ACCESS.isTeacher() ? 'Open ▶' : 'Start here ▶')}</span></li>`;
       }).join('')}</ul><div class="ucount">${ts.length} topics · ${r} ready</div></div>`;
   }).join('') + `<div class="unit info"><div class="uh"><span class="uid">🔓</span><h3>How topics open</h3></div>
     <ol class="steps"><li>Start with <b>Topic 1</b>. The other topics show 🔒.</li><li>Finish <b>${Math.round(COURSE.doneAt * 100)}%</b> of a topic's exercises (Predict, Calculate, Code). The next topic opens at once.</li><li>A finished topic shows <b>✓ done</b> and stays done, even after Reset.</li><li>Your teacher sees how many topics you finished. Teachers can open every topic with the PIN.</li></ol>

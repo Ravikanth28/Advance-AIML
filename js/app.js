@@ -448,13 +448,18 @@ function renderSide(){
     <div class="sidetools"><input class="tsearch" id="tsearch" type="search" placeholder="🔍 Search topics (e.g. entropy)" autocomplete="off"></div><div class="sres" id="sres"></div>`;
   const P = progLoad(), me = ACCESS.student();
   h += isTeacher() ? `<div class="who t">👩‍🏫 <b>Teacher mode</b>: every topic is open <button class="linkbtn" id="tLock">Lock again</button></div>`
-    : `<div class="who">👤 ${me ? `<b>${esc(me.name)}</b> · ${esc(me.reg)}${me.sec ? ' · ' + esc(me.sec) : ''} <button class="linkbtn" id="meEdit">change</button>` : '<button class="linkbtn" id="meEdit">Enter your name</button>'}<div class="whod">${ACCESS.ready().filter(n => ACCESS.done(n, P)).length} of ${ACCESS.ready().length} topics done · finish ${Math.round(COURSE.doneAt * 100)}% of a topic to open the next</div></div>`;
+    : `<div class="who">👤 ${me ? `<b>${esc(me.name)}</b> · ${esc(me.reg)}${me.sec ? ' · ' + esc(me.sec) : ''} <button class="linkbtn" id="meEdit">change</button>` : '<button class="linkbtn" id="meEdit">Enter your name</button>'}<div class="whod">${ACCESS.ready().filter(n => ACCESS.done(n, P)).length} of ${ACCESS.ready().length} topics done · ${L2(`Unit 0 is open · from Unit I, finish ${Math.round(COURSE.doneAt * 100)}% of a topic to open the next`, `Unit 0 open · Unit I-la irundhu, oru topic-la ${Math.round(COURSE.doneAt * 100)}% mudicha adutha topic open aagum`)}</div></div>`;
+  /* students see the open topics and the one next locked topic; the topics after it stay hidden (not even counted) until they come up */
+  const NEXT = ACCESS.nexts(P), see = num => SUMMARY[num] ? ACCESS.shown(num, P) : (isTeacher() || ACCESS.free(num));
   COURSE.units.forEach(u => {
+    const vis = COURSE.list.filter(x => x.unit === u && see(x.num));
+    if (!vis.length) return;
     h += `<div class="grp">Unit ${u.id} · ${u.name}${u.co !== '—' ? ` <span class="co">${u.co}</span>` : ''}</div>`;
-    COURSE.list.filter(x => x.unit === u).forEach(({ num, name }) => {
-      const L = SUMMARY[num], lk = L && !ACCESS.open(num, P), dn = L && !isTeacher() && ACCESS.done(num, P), nx = L && !isTeacher() && !lk && !dn;
+    vis.forEach(({ num, name }) => {
+      const L = SUMMARY[num], lk = L && !ACCESS.open(num, P), dn = L && !isTeacher() && ACCESS.done(num, P), nx = L && NEXT.includes(num);
       h += `<div class="tp ${L ? 'ready' : 'soon'}${lk ? ' locked' : ''}${dn ? ' dn' : ''}${nx ? ' nx' : ''}${curLesson && curLesson.num === num ? ' on' : ''}" title="${esc(((COURSE.hooks || {})[num] || '').replace(/\*\*/g, ''))}" data-n="${num}"><span class="k">${dn ? '✓' : num}</span><span>${name}</span>${L ? (lk ? '<span class="soonl">🔒</span>' : L.bug !== undefined && !((P[num] || {}).tryit || {})[L.bug] ? '<span class="soonl bugl" title="A bug hunt is waiting in Try it yourself">🐞</span>' : '') : '<span class="soonl">soon</span>'}</div>`;
       if (L && typeof PROJ === 'object') h += PROJ.sideRow(num);   // 📦 the unit project, right after the unit's last topic
+      if (L && typeof NOTES === 'object') h += NOTES.sideRow(num);  // 📘 the unit notes (PDF, PPT), under the project
     });
   });
   const side = document.getElementById('side'); side.innerHTML = h;
@@ -476,6 +481,7 @@ function applySearch(){
   const words = q.split(/\s+/).filter(Boolean);
   const hit = text => words.every(w => text.toLowerCase().includes(w));
   side.querySelectorAll('.tp').forEach(e => {
+    if (e.classList.contains('more')){ e.classList.toggle('hide', words.length > 0); return; }
     const n = +e.dataset.n, L = SUMMARY[n];
     const text = e.innerText + ' ' + (L ? L.title + ' ' + L.sub + ' ' + L.words + ' ' + L.formulas.map(f => f[0]).join(' ') : '');
     e.classList.toggle('hide', words.length > 0 && !hit(text));
@@ -622,9 +628,12 @@ function toast(html, ok){
 /* called once, when a topic first reaches the "done" mark */
 function topicFinished(num){
   SYNC.now(); renderSide();
-  const nx = READY[READY.indexOf(num) + 1], pj = typeof PROJ === 'object' && PROJ.byAfter(num);
+  const ch = ACCESS.chain(), free = ACCESS.free(num), pj = typeof PROJ === 'object' && PROJ.byAfter(num);
+  const nx = free ? null : ch[ch.indexOf(num) + 1], after = nx && ch[ch.indexOf(nx) + 1];   // Unit 0 topics were open already: they open nothing new
   const pjMsg = pj ? L2(` 📦 The <b>Unit ${pj.unit} project</b> is open too (in the topic list).`, ` 📦 <b>Unit ${pj.unit} project</b>-um ippo open (topic list-la).`) : '';
-  if (nx) toast(L2(`🎉 Topic ${num} done! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> is open now.`, `🎉 Topic ${num} mudinjidhu! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> ippo open.`) + pjMsg, true);
+  const peek = after ? L2(` Topic ${after} now shows 🔒 in the list.`, ` Topic ${after} ippo list-la 🔒-oda theriyum.`) : '';
+  if (nx) toast(L2(`🎉 Topic ${num} done! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> is open now.`, `🎉 Topic ${num} mudinjidhu! <b>Topic ${nx}: ${SUMMARY[nx].title}</b> ippo open.`) + peek + pjMsg, true);
+  else if (free) toast(L2(`🎉 Topic ${num} done!`, `🎉 Topic ${num} mudinjidhu!`) + pjMsg, true);
   else toast(L2('🎉 You finished every topic!', '🎉 Ella topic-um mudichiteenga!'), true);
   document.querySelectorAll('.topicnav [data-go]').forEach(b => { if (ACCESS.open(+b.dataset.go)){ b.classList.remove('lockd'); b.textContent = b.textContent.replace('🔒 ', ''); } });
 }
@@ -643,7 +652,7 @@ function showLesson(num){
   const u = unitOf(L.num), m = document.getElementById('main');
   const TABS = ['Learn', 'Maths lab', 'Run and trace', 'Practice', 'Try it yourself', 'Exam prep'];
   m.innerHTML = `<div class="thead"><div class="tinfo"><div class="crumb"><span class="lv">Unit ${u.id}</span><span class="lv a">${L.co || u.co}</span><span class="lv k">${L.k || u.k}</span> Topic ${L.num} of ${COURSE.total} ${LANGBTN} ${isTeacher() ? '<button class="unlockbtn on" id="unlockAll" title="Teacher mode is on: every topic is open. Click to lock again.">👩‍🏫 Teacher · lock again</button>' : '<button class="unlockbtn" id="unlockAll" title="Teachers: enter the PIN to open every topic">🔓 Unlock all</button>'}</div><h1 class="lt">${L.title}</h1>${(COURSE.hooks || {})[L.num] ? `<div class="lhook">${COURSE.hooks[L.num]}</div>` : ''}<p class="ls">${L.sub}</p></div>
-     <div class="tstrip"><div class="tacts">${(COURSE.stories || []).includes(L.num) && !(COURSE.noShorts || []).includes(L.num) ? `<a class="shlink" href="shorts.html?topic=${L.num}" title="Short videos for this topic">📱 Shorts</a>` : ""}${typeof PROJ === 'object' ? PROJ.link(L.num) : ''}<button class="btn sm" id="pSheet">🖨 Worksheet</button><button class="btn sm" id="pKey">🔑 Answer key</button><button class="btn sm ghost" id="pReset" title="Reset my progress">↺ Reset</button></div>
+     <div class="tstrip"><div class="tacts">${(COURSE.stories || []).includes(L.num) && !(COURSE.noShorts || []).includes(L.num) ? `<a class="shlink" href="shorts.html?topic=${L.num}" title="Short videos for this topic">📱 Shorts</a>` : ""}${typeof PROJ === 'object' ? PROJ.link(L.num) : ''}${typeof NOTES === 'object' ? NOTES.link(L.num) : ''}<button class="btn sm" id="pSheet">🖨 Worksheet</button><button class="btn sm" id="pKey">🔑 Answer key</button><button class="btn sm ghost" id="pReset" title="Reset my progress">↺ Reset</button></div>
        <div class="tprog"><span class="plab">${L2('Your progress', 'Unga progress')}</span><div class="meter"><span id="pbar"></span></div><b id="pct">0%</b></div>
        <div class="pstats" id="score"></div>
        <div class="lockmsg" id="pLock"></div></div></div>
@@ -881,11 +890,14 @@ window.addEventListener('DOMContentLoaded', () => {   // wait for mathkit.js (lo
   const askT = Number(new URLSearchParams(location.search).get('topic'));
   if (READY.includes(askT)) last = askT;
   try { if (localStorage.getItem('ml-lab-projector')) setProjector(true); } catch {}
-  if (!READY.includes(last) || !ACCESS.open(last)) last = READY.filter(n => ACCESS.open(n)).pop();
+  if (!READY.includes(last) || !ACCESS.open(last)) last = ACCESS.nexts()[0] || READY.filter(n => ACCESS.open(n)).pop();   // a new student starts at Topic 1
   if (READY.includes(askT) && !ACCESS.open(askT)) setTimeout(() => toast(lockMsg(askT)), 400);
   const qs = new URLSearchParams(location.search), csvAsk = qs.get('csv');                   // lab.html?project=u0, lab.html?csv=u0 (📂 own data)
   const askP = typeof PROJ === 'object' ? PROJ.meta(qs.get('project') || csvAsk) : null;
-  if (askP && PROJ.isOpen(askP)) csvAsk ? PROJ.openCsv(askP.id) : PROJ.open(askP.id); else { openLesson(last); if (askP) setTimeout(() => toast(PROJ.lockText(askP)), 400); }
+  const askN = typeof NOTES === 'object' && !askP ? NOTES.meta(qs.get('notes')) : null;           // lab.html?notes=u1 (📘 unit notes)
+  if (askP && PROJ.isOpen(askP)) csvAsk ? PROJ.openCsv(askP.id) : PROJ.open(askP.id);
+  else if (askN && NOTES.isOpen(askN)) NOTES.open(askN.id);
+  else { openLesson(last); if (askP) setTimeout(() => toast(PROJ.lockText(askP)), 400); if (askN) setTimeout(() => toast(NOTES.lockText(askN)), 400); }
   const pl = progLoad()[last], had = pl && ['predict', 'numeric', 'tryit', 'fill', 'qc'].some(x => Object.keys(pl[x] || {}).length);
   if (had) setTimeout(() => toast(L2(`✓ Welcome back! Your answers are saved. You are back where you stopped in Topic ${last}.`, `✓ Welcome back! Unga answers save aagi irukku. Topic ${last}-la neenga niruthuna idathula irundhe continue pannalaam.`), true), 600);
   if (new URLSearchParams(location.search).get('formulas')) openFormulaSheet();

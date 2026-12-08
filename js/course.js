@@ -20,7 +20,7 @@ const COURSE = {
     { id: 'V', name: 'Feed-forward neural network', co: 'CO5', k: 'K3', note: 'Demonstrate the backpropagation neural network.',
       topics: ['Multi-layer feed-forward network', 'MLP architecture', 'Error metrics: MSE, CE, MCE', 'Backpropagation: the derivation', 'Backpropagation: a worked example', 'Enhancing backpropagation', 'Generalisation'] },
   ],
-  ver: '54',   // bump this after changing any lesson or js file, so browsers fetch the new copy
+  ver: '59',   // bump this after changing any lesson or js file, so browsers fetch the new copy
   files: ['u0-01-logarithms-information', 'u0-02-probability-conditional', 'u0-03-vectors-dot-product', 'u0-04-matrices', 'u0-05-derivatives-chain-rule', 'u0-06-python-numpy', 'u0-07-pandas-plotting', 'u0-08-what-is-ml', 'u0-09-train-test-evaluate', 'u0-10-linear-logistic-regression', 'u1-11-decision-tree-representation', 'u1-12-entropy-information-gain', 'u1-13-id3-algorithm', 'u1-14-hypothesis-space-inductive-bias', 'u1-15-overfitting-pruning', 'u1-16-c45-gain-ratio', 'u1-17-cart-gini-index', 'u1-18-incremental-tree-induction', 'u1-19-hidden-markov-model', 'u2-20-rule-induction', 'u2-21-oner', 'u2-22-sequential-covering', 'u2-23-association-rules', 'u2-24-apriori', 'u2-25-eclat', 'u3-26-bayes-theorem', 'u3-27-naive-bayes', 'u3-28-why-ensembles-work', 'u3-29-bagging', 'u3-30-random-forest', 'u3-31-adaboost', 'u3-32-xgboost', 'u3-33-lightgbm', 'u3-34-stacking', 'u4-35-artificial-neuron', 'u4-36-activation-functions', 'u4-37-network-topology', 'u4-38-perceptron', 'u4-39-hebbian-learning', 'u4-40-perceptron-delta-rules', 'u4-41-single-layer-network', 'u5-42-multilayer-feedforward', 'u5-43-mlp-architecture', 'u5-44-error-metrics', 'u5-45-backprop-derivation', 'u5-46-backprop-worked-example', 'u5-47-enhancing-backprop', 'u5-48-generalisation'],
   books: [
     'Tom M. Mitchell, "Machine Learning", McGraw Hill, 1997.',
@@ -58,15 +58,22 @@ COURSE.projects = [
   { id: 'u4', unit: 'IV', after: 41, n: 5, title: 'A perceptron, and the task it cannot learn' },
   { id: 'u5', unit: 'V', after: 48, n: 6, title: 'A neural network from scratch, with early stopping' },
 ];
+/* 📘 units whose semester-exam notes are built (notes/<id>.html, .pdf, .pptx, .js by tools/build_notes.py; js/notes.js shows them).
+   They open with the unit's project. Add a unit's id here after building its notes. */
+COURSE.notes = ['u0', 'u1', 'u2', 'u3', 'u4', 'u5'];
 /* topic number → { unit, name } (numbers run 1 … 48 across the units) */
 COURSE.list = [];
 COURSE.units.forEach(u => u.topics.forEach(t => COURSE.list.push({ num: COURSE.list.length + 1, unit: u, name: t })));
 COURSE.total = COURSE.list.length;
 
 /* ═════════ shared by the home page, the lab and the teacher page ═════════
-   Student version: a topic opens only when the topic before it is done (70% of its exercises).
-   Teacher version: after the teacher PIN, every topic is open on that device (no rules).
+   Student version:
+   - the units in COURSE.freeUnits (Unit 0, the foundations) are open at all times, in any order;
+   - the other units form one chain: a topic opens only when the chain topic before it is done (70% of its exercises).
+     The student sees the open topics and the ONE next locked topic; the topics after it are hidden until they come up.
+   Teacher version: after the teacher PIN, every topic is open and shown on that device (no rules).
    This is a classroom lock, not real security: the page runs in the student's browser. */
+COURSE.freeUnits = ['0'];
 COURSE.sheet = 'https://script.google.com/macros/s/AKfycbyJvSO5Olw1Vy8FAbmW6a59U9jVNFkjEdr_u1rFEo16Jwl1suDI-aMAuuomGvVW08M9/exec';      // the teacher's Google Apps Script web-app URL (see docs/TEACHER_SETUP.md); '' = progress stays in the browser only
 COURSE.doneAt = 0.7;    // share of a topic's exercises that counts as "done"
 /* To change the PIN: open the lab, press F12, type  pinHash('your new PIN')  in the Console, paste the number below,
@@ -85,8 +92,15 @@ const ACCESS = {
   got(num, p = ACCESS.prog()){ const t = p[num] || {}, c = o => Object.keys(o || {}).length; return c(t.predict) + c(t.numeric) + c(t.tryit) + c(t.pg); },   // pg = ML Playground challenges
   need(num){ return Math.ceil(COURSE.doneAt * ((SUMMARY[num] || {}).n || 0)); },         // exercises needed to finish a topic
   done(num, p = ACCESS.prog()){ return !!(p[num] || {}).passed || ACCESS.got(num, p) >= ACCESS.need(num); },
-  prevOf(num){ const r = ACCESS.ready(), i = r.indexOf(num); return i > 0 ? r[i - 1] : null; },
+  free(num){ const t = COURSE.list[num - 1]; return !!t && (COURSE.freeUnits || []).includes(t.unit.id); },   // Unit 0: always open
+  chain(){ return ACCESS.ready().filter(n => !ACCESS.free(n)); },                                          // the topics that open one by one
+  prevOf(num){ if (ACCESS.free(num)) return null; const r = ACCESS.chain(), i = r.indexOf(num); return i > 0 ? r[i - 1] : null; },
   open(num, p = ACCESS.prog()){ if (ACCESS.isTeacher()) return true; const pv = ACCESS.prevOf(num); return pv === null || ACCESS.done(pv, p) || !!(p[pv] || {}).skip; },
+  /* shown in the topic lists: every open topic, and a locked one only when the topic before it is open (the next one to come) */
+  shown(num, p = ACCESS.prog()){ if (ACCESS.isTeacher() || ACCESS.open(num, p)) return true; const pv = ACCESS.prevOf(num); return pv !== null && ACCESS.open(pv, p); },
+  /* the topics to do now (orange in the lists): the first unfinished Unit 0 topic, and the open chain topic not yet done */
+  nexts(p = ACCESS.prog()){ if (ACCESS.isTeacher()) return []; const r = ACCESS.ready(), todo = n => ACCESS.open(n, p) && !ACCESS.done(n, p);
+    return [r.find(n => ACCESS.free(n) && todo(n)), ACCESS.chain().find(todo)].filter(n => n !== undefined); },
 };
 /* Dec 2026: three ML-basics topics (8, 9, 10) were added to Unit 0, so the old topics 8–45 are now 11–48.
    Move the progress saved in this browser once. A student who had already gone past Unit 0 keeps every topic open:

@@ -27,6 +27,7 @@ const PROJ = (() => {
 
   /* sidebar row after the topic row (renderSide), and the link in the topic's header strip */
   const sideRow = num => { const m = byAfter(num); if (!m) return ''; const op = isOpen(m), d = nDone(m.id);
+    if (!op && !ACCESS.free(m.after)) return '';   // from Unit I on, a project shows in the list once it opens (like the topics, nothing far ahead is shown)
     return `<div class="tp pj${op ? '' : ' locked'}${!curLesson && CUR === m.id ? ' on' : ''}" data-p="${m.id}" title="Unit ${m.unit} project: it joins the topics of the unit into one program"><span class="k">📦</span><span>${L2('Unit project', 'Unit project')}: ${m.title}</span><span class="soonl">${op ? (d >= m.n ? '✓' : `${d}/${m.n}`) : '🔒'}</span></div>`; };
   const link = num => { const m = byAfter(num); if (!m) return ''; const op = isOpen(m);
     return `<a class="shlink pjlink${op ? '' : ' lockd'}" href="lab.html?project=${m.id}" data-p="${m.id}">${op ? '📦' : '🔒'} ${L2(`Unit ${m.unit} project`, `Unit ${m.unit} project`)}</a>`; };
@@ -41,7 +42,7 @@ const PROJ = (() => {
     if (!PROJECTS.some(p => p.id === id)){ main.innerHTML = `<div class="card"><p>Loading the Unit ${m.unit} project…</p></div>`; await load(m); }
     const pj = PROJECTS.find(p => p.id === id);
     if (!pj){ main.innerHTML = '<div class="card"><h2>Could not load the project</h2><p>Check your internet connection and reload the page.</p></div>'; return; }
-    curLesson = null; CUR = id; renderSide(); window.scrollTo(0, 0);
+    curLesson = null; CUR = id; if (typeof NOTES === 'object') NOTES.clear(); renderSide(); window.scrollTo(0, 0);
     render(pj, m, main);
   }
 
@@ -145,5 +146,6 @@ const PROJ = (() => {
     if (typeof CSVLAB !== 'object'){ toast(L2('Could not load the page. Check the internet connection and try again.', 'Page load aagala. Internet connection-a check panni thirumba try pannunga.')); return; }
     CUR = id; CSVLAB.open(m);
   }
-  return { open, openCsv, sideRow, link, byAfter, meta, isOpen, summary, lockText, blocks };
+  const clear = () => { CUR = null; };   // another view (📘 unit notes) took the main area
+  return { open, openCsv, sideRow, link, byAfter, meta, isOpen, summary, lockText, blocks, clear };
 })();

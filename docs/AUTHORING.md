@@ -277,6 +277,51 @@ cd <scratch> && python <ml_lab>/tools/runjobs.py csv.json          # every gener
 The jobs run locally with your pandas and scikit-learn. Pyodide's versions are older, so also run each unit once in
 the browser with a sample.
 
+## 11 · 📘 Unit notes for the semester exam (the lead builds them; one set per unit)
+
+Every topic gets **notes written for the exam, in an open layout** (11 pt text, wide spacing; as many A4 pages as the
+topic needs, usually 3–4) and then **a Python program with its real output** (1–2 pages). A unit's notes come as a
+page to read or print (`notes/<unit>.html`), a PDF (the main product), a short PowerPoint for revision only (2 slides
+a topic, about 25 a unit), and `notes/<unit>.js` for the lab.
+Students see them in the lab with the unit project (when the unit's last topic is done): a 📘 row under the project row,
+and `lab.html?notes=u1`. Teachers find all units in the dashboard tab **📘 Unit notes** (view, PDF, PPT, copy link).
+
+**Source:** `notes/src/<unit>/<topic number>.md`, one file per topic. Copy `notes/src/u1/12.md`, the model topic.
+```
+---
+num: 12
+title: Entropy and information gain        (the topic's name in js/course.js)
+---
+## 1. Section heading                       (5–7 numbered sections, then "## Exam corner")
+Paragraphs, - and 1. lists (continue a line with 2 spaces), **bold**, *italic*, `code`, $inline maths$.
+$$H(S) = -\sum_{i=1}^{c} p_i \log_2 p_i$$   (display maths on its own line; \qquad puts two formulas on one line)
+| A | B |  then |---|---|  (a row that ends in |* is highlighted)
+> **Key point.** a callout
+::: cols  …  |||  …  :::                     (two columns)
+```tree  (2 spaces per level; "edge -> label" for a child)
+## Exam corner                              (**Part A (2 marks)**: 4 Q&A · **Part B (13 marks)**: 3 bullets)
+# Program: short title                      (then ONE ```python block, which the build RUNS,
+**How to read the output**                   then 3–4 bullets that quote the printed numbers)
+# Slides                                    (not on the page: exactly 2 slides for the deck)
+## Key ideas                                (3–4 short bullets + the main formula)
+## Worked example: name                     (1–2 sentences + one table, tree, or ::: cols)
+```
+The display maths is drawn by KaTeX on the page and by matplotlib on the slides: keep to plain TeX (`\frac`, `\sum`,
+`\text{}`, `\mid`, `\log_2`); no `cases`, `\underbrace`, `\boxed`, `\mathbb`.
+
+**Build and check**
+```
+python tools/build_notes.py u1 --only 12 --out notes/_draft/12 --no-pptx   # one topic, for writing (fast)
+python tools/build_notes.py u1                                            # the whole unit, into notes/
+```
+The build prints a page report: the notes pages and program pages of every topic, how full each last page is, and ✓.
+It warns `⚠ … last page almost empty` (shorten or lengthen the topic a little) and `⚠ … needs 2 slides` if a slide of
+`# Slides` does not fit. Lines of code up to 100 characters fit on the program page. A formula or table wider than the
+page is shrunk on its own (the page is printed from `notes/<unit>.html?print`); if the whole PDF still comes out smaller,
+the report says `⚠ the PDF is printed at NN %`: find the wide line and break it. Then add the unit's id to
+`COURSE.notes` in `js/course.js` (for example `['u1', 'u2']`) and bump `COURSE.ver`.
+Needs node, Chrome or Edge, python-pptx, matplotlib and PyMuPDF. Open the PPT once in PowerPoint to look at it.
+
 ## Checking your topic
 
 ```

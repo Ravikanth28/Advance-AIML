@@ -697,3 +697,64 @@ table.csvcols tr.dim td{opacity:.45}
 .csvlearn ol{padding-left:20px}.csvlearn li{margin:6px 0}
 .CodeMirror .pjcur{background:#fff6d6}
 #pjCsv{background:#fff4d6;border-color:#f3c969;color:#7a4b00;font-weight:700}#pjCsv:hover{background:#ffe9a8}
+/* ═════ 🧮 Scientific calculator (js/calc.js): round button bottom right, panel docked on one side ═════ */
+.calcfab{position:fixed;right:18px;bottom:18px;z-index:47;width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:1.55em;line-height:1;box-shadow:0 8px 22px rgba(15,118,110,.35);display:grid;place-items:center;transition:transform .15s}
+.calcfab:hover{transform:scale(1.07)}
+body.calc-open .calcfab{display:none}
+body.projector .calcfab{bottom:72px}
+.calc{position:fixed;top:0;bottom:0;right:0;width:360px;z-index:48;background:var(--panel);border-left:1px solid var(--line);box-shadow:-10px 0 34px rgba(16,24,40,.12);display:flex;flex-direction:column;gap:10px;padding:12px 14px 16px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
+.calc.l{right:auto;left:0;border-left:0;border-right:1px solid var(--line);box-shadow:10px 0 34px rgba(16,24,40,.12);transform:translateX(-105%)}
+body.calc-open .calc{transform:none;visibility:visible;transition:transform .22s}
+@media (min-width:1200px){.app{transition:padding .22s}body.calc-open:not(.calc-l) .app{padding-right:360px}body.calc-open.calc-l .app{padding-left:360px}}
+.calc-h{display:flex;align-items:center;gap:6px}
+.calc-sp{flex:1}
+.calc-h button{border:0;background:var(--soft);border-radius:8px;width:34px;height:34px;font-size:1.05em;line-height:1}
+.calc-h button:hover{background:var(--line)}
+.calc-d{background:var(--acc-bg);border:1px solid #cfe7e1;border-radius:12px;padding:8px 12px}
+.calc-top{display:flex;justify-content:space-between;gap:8px;font-size:.78em;color:var(--muted);min-height:1.35em}
+.calc-prev{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calc-mode{flex:none;font-weight:700;color:var(--acc);letter-spacing:.06em}
+.calc-in{width:100%;border:0;background:transparent;font-family:var(--mono);font-size:1.5em;text-align:right;color:var(--ink);padding:2px 0;outline:none}
+.calc-in::placeholder{color:#9aa5a2}
+.calc-row{display:flex;align-items:center;gap:8px;min-height:26px}
+.calc-out{flex:1;min-width:0;text-align:right;font-family:var(--mono);color:var(--acc-ink);font-weight:700;font-size:1.05em;overflow-wrap:anywhere}
+.calc-out.err{color:var(--red);font-family:var(--sans);font-weight:600;font-size:.8em;line-height:1.35}
+.calc-copy{flex:none;border:1px solid #cfe7e1;background:var(--panel);border-radius:7px;font-size:.75em;padding:3px 8px;color:var(--acc-ink)}
+.calc-k{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.calc-k button{height:40px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:.92em;font-weight:600;padding:0;transition:filter .1s,transform .05s}
+.calc-k button:hover{filter:brightness(.95)}
+.calc-k button:active{transform:scale(.95)}
+.calc-k .nm{font-family:var(--mono);font-size:1.1em}
+.calc-k .op{background:var(--soft);font-size:1.1em}
+.calc-k .fn{background:var(--blue-bg);color:var(--blue);border-color:#dfe4f7}
+.calc-k .ml{background:#f0ebfb;color:var(--purple);border-color:#e3daf7}
+.calc-k .md{background:var(--amber-bg);color:#92400e;border-color:#f3d9a8;font-size:.8em;letter-spacing:.04em}
+.calc-k .ac{background:var(--red-bg);color:var(--red);border-color:#f3cfcb}
+.calc-k .eq{grid-row:span 2;height:auto;background:var(--acc);color:#fff;border-color:var(--acc);font-size:1.4em}
+.calc-k .zero{grid-column:span 2}
+.calc-tip{font-size:.78em;color:var(--muted);margin:0;line-height:1.5}
+.calc-hh{display:flex;justify-content:space-between;align-items:center;font-size:.76em;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.calc-hh .linkbtn{text-transform:none;letter-spacing:0}
+.calc-hist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.calc-hist button{width:100%;display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:.82em;text-align:left}
+.calc-hist button:hover{background:var(--acc-bg)}
+.calc-hist span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.calc-hist b{flex:none;color:var(--acc-ink)}
+.calc-none{font-size:.82em;color:var(--muted)}
+@media (max-height:860px){.calc{gap:8px;padding-top:10px}.calc-k{gap:5px}.calc-k button{height:34px}}
+@media (max-width:700px){
+  .calcfab{right:14px;bottom:14px;width:50px;height:50px}
+  .calc,.calc.l{top:auto;left:0;right:0;width:auto;max-height:80vh;border:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -12px 34px rgba(16,24,40,.22);transform:translateY(105%)}
+  .calc-h [data-c="side"]{display:none}
+}
+@media print{.calc,.calcfab{display:none!important}}
+/* ═════════ 📘 unit notes (js/notes.js): a row under the project row, a link in the topic strip, and the viewer (styles of the notes: css/notes.css) ═════════ */
+.tp.nts{margin:-4px 0 10px 12px;border:1px dashed #d9a441;background:#fff7e6;color:#7a4b00;font-weight:600;cursor:pointer}
+.tp.nts .k{border:0;background:transparent;font-size:1em}
+.tp.nts.locked{border-color:var(--line);background:transparent;color:var(--muted);font-weight:400}
+.tp.nts.on{border-style:solid;border-color:#d9a441}
+.ntlink{background:#fff7e6;border-color:#d9a441;color:#7a4b00;margin-left:6px}
+.ntlink.lockd{background:var(--soft);border-color:var(--line);color:var(--muted)}
+#main .ntjump{max-width:none;margin:4px 0 16px}
+#main .ntview{margin-bottom:30px}
+@media print{#main .ntjump,#main .tstrip{display:none!important}}

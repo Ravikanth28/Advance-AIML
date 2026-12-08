@@ -193,6 +193,20 @@ td.nm small{color:var(--muted)}
   .units{grid-template-columns:1fr}.cell{width:42px}
   .selbar{flex-wrap:wrap}
 }
+/* 📘 unit notes tab */
+.notes h3{font-family:var(--serif);margin:0 0 6px}
+.notes p{margin:0 0 8px;font-size:.92em;line-height:1.55}
+.notes .nnote{color:var(--muted)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:14px}
+.ncard{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
+.ncard.soon{background:var(--soft)}
+.ncard .nh{display:flex;gap:10px;align-items:flex-start}
+.ncard .nb{flex:none;width:38px;height:38px;border-radius:10px;background:#fff7e6;display:grid;place-items:center;font-size:1.1em}
+.ncard.soon .nb{filter:grayscale(1);opacity:.6}
+.ncard small{display:block;color:var(--muted);font-size:.8em;margin-top:2px}
+.ncard .nacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ncard .nacts .btn{padding:6px 11px}
+.ncard .nsoon{margin-top:10px;font-size:.82em;font-weight:600;color:var(--muted)}
 @media print{header .sp,.tools,.tabs,.selbar,.rowdel,.cb{display:none!important}header.top{background:#0f4f49!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
@@ -206,8 +220,8 @@ td.nm small{color:var(--muted)}
 <div class="tip" id="tip" hidden></div>
 <main id="app"></main>
 
-<script src="js/course.js?v=54"></script>
-<script src="js/summary.js?v=54"></script>
+<script src="js/course.js?v=59"></script>
+<script src="js/summary.js?v=59"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -242,7 +256,7 @@ function gate(){
 /* ── 2 · read the Google Sheet ── */
 async function load(quiet){
   if (!COURSE.sheet){
-    $('app').innerHTML = `<div class="banner"><b>The progress sheet is not connected yet.</b> Follow <code>docs/TEACHER_SETUP.md</code>, then paste the web-app link into <code>COURSE.sheet</code> in <code>js/course.js</code>.</div>`;
+    $('app').innerHTML = `<div class="banner"><b>The progress sheet is not connected yet.</b> Follow <code>docs/TEACHER_SETUP.md</code>, then paste the web-app link into <code>COURSE.sheet</code> in <code>js/course.js</code>.</div>` + notesHTML();
     return;
   }
   if (!quiet) $('app').innerHTML = '<div class="card empty">Loading student progress…</div>';
@@ -278,7 +292,7 @@ function view(){
       <select id="sec"><option value="">All sections</option>${secs.map(s => `<option>${esc(s)}</option>`).join('')}</select>
       <button class="btn" id="refresh">↻ Refresh</button><button class="btn" id="csv">⬇ Download CSV</button><button class="btn demo" id="demo">✨ Demo data</button>
       <span class="upd" id="upd"></span></div>
-    <div class="tabs"><button data-v="students">👥 Students</button><button data-v="topics">📚 Topics: who finished what</button></div>
+    <div class="tabs"><button data-v="students">👥 Students</button><button data-v="topics">📚 Topics: who finished what</button><button data-v="notes">📘 Unit notes</button></div>
     <div id="rows"></div>`;
   document.body.classList.add('dash');
   $('demo').textContent = DEMO ? '✨ Real data' : '✨ Demo data'; $('demo').classList.toggle('on', DEMO);
@@ -289,6 +303,25 @@ function view(){
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; draw(); });
   draw();
 }
+/* ── 📘 unit notes for the semester exam (built by tools/build_notes.py; COURSE.notes lists the units that are ready) ── */
+function notesHTML(){
+  const units = COURSE.units.map((u, i) => {
+    const m = (COURSE.projects || []).find(p => p.unit === u.id), id = m ? m.id : 'u' + i, ready = (COURSE.notes || []).includes(id);
+    const ts = COURSE.list.filter(t => t.unit === u), range = ts.length ? `Topics ${ts[0].num}–${ts[ts.length - 1].num}` : '';
+    return `<div class="ncard${ready ? '' : ' soon'}"><div class="nh"><span class="nb">📘</span><div><b>Unit ${esc(u.id)} · ${esc(u.name)}</b><small>${range} · ${ts.length} topics${m ? ` · students get them after Topic ${m.after}` : ''}</small></div></div>
+      ${ready ? `<div class="nacts"><a class="btn pri" href="notes/${id}.html" target="_blank" rel="noopener">👁 View</a><a class="btn" href="notes/${id}.pdf" download>⬇ PDF</a><a class="btn" href="notes/${id}.pptx" download>⬇ PPT</a><button class="btn" type="button" data-copy="notes/${id}.html">🔗 Copy link</button></div>`
+        : '<div class="nsoon">Coming soon</div>'}</div>`;
+  }).join('');
+  return `<div class="card notes"><h3>📘 Unit notes for the semester exam</h3>
+    <p>Every topic has <b>exam notes in an easy-to-read layout</b> (definitions, formulas, a worked example, Part A and Part B questions; usually 3–4 pages), then <b>a Python program with its real output</b>. Each unit comes as a page to read or print, a PDF, and a short PowerPoint for revision (2 slides a topic).</p>
+    <p class="nnote">Share the link or the files with your class when you want. In the lab, a student sees a unit's notes when they finish the unit's last topic (the same time the unit project opens).</p>
+    <div class="ngrid">${units}</div></div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const url = new URL(b.dataset.copy, location.href).href;
+  try { await navigator.clipboard.writeText(url); toast('🔗 Link copied: ' + esc(url)); } catch { prompt('Copy this link:', url); }
+});
 function filtered(){
   const q = $('q').value.trim().toLowerCase(), sec = $('sec').value;
   return data().filter(r => (!sec || r.sec === sec) && (!q || (r.name + ' ' + r.reg).toLowerCase().includes(q)));
@@ -313,7 +346,7 @@ function draw(){
   $('upd').textContent = `Average ${avg} of ${NT} topics · updated ${new Date(LOADED).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · refreshes every 2 min`;
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === VIEW));
   const list = base.filter(r => !CARD || (CARD === 'today' ? Date.now() - r.lastT < DAY : status(r)[0] === CARD));
-  VIEW === 'topics' ? drawTopics(base) : drawStudents(list);
+  VIEW === 'notes' ? ($('rows').innerHTML = notesHTML()) : VIEW === 'topics' ? drawTopics(base) : drawStudents(list);
 }
 
 

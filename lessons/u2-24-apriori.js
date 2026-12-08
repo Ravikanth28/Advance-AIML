@@ -505,7 +505,7 @@ const SLIDES = [
       <li><b>Sampling:</b> mine a random sample with a lower minsup, then check on the full D (fast, may miss a few).</li>
       <li><b>FP-growth (preview):</b> compress D into an FP-tree in 2 scans and grow patterns from it with <b>no candidate generation</b> at all.</li>
     </ul>
-    <div class="remember"><b>Next topic (22) · ECLAT:</b> store each item with the list of transactions that contain it (vertical format). Support = size of an intersection: I1 → {T100, T400, T500, T700, T800, T900}, I2 → {T100, T200, T300, T400, T600, T800, T900}; I1 ∩ I2 = {T100, T400, T800, T900} → σ({I1, I2}) = 4, with no database scan.</div>`,
+    <div class="remember"><b>Next topic (25) · ECLAT:</b> store each item with the list of transactions that contain it (vertical format). Support = size of an intersection: I1 → {T100, T400, T500, T700, T800, T900}, I2 → {T100, T200, T300, T400, T600, T800, T900}; I1 ∩ I2 = {T100, T400, T800, T900} → σ({I1, I2}) = 4, with no database scan.</div>`,
     tb: `
     <table class="t"><tr><th>Bottleneck</th><th>Yen</th><th>Example</th></tr>
       <tr><td><b>Romba candidates</b></td><td>m frequent items-ku |C2| m²/2 maadhiri valarum; neelamaana frequent itemsets-ku romba frequent subsets.</td><td>10<sup>4</sup> frequent items → 49,995,000 candidate pairs. Oru frequent 100-itemset-ku 2<sup>100</sup> − 1 ≈ 1.27 × 10<sup>30</sup> frequent subsets.</td></tr>
@@ -519,7 +519,7 @@ const SLIDES = [
       <li><b>Sampling:</b> random sample-la kammi minsup-oda mine panni, full D-la check pannu (fast, sila miss aagalaam).</li>
       <li><b>FP-growth (preview):</b> D-a 2 scans-la FP-tree-aa compress panni, adhula irundhu patterns valarkkum; <b>candidate generation-e illa</b>.</li>
     </ul>
-    <div class="remember"><b>Adutha topic (22) · ECLAT:</b> ovvoru item-ayum adhu irukura transactions list-oda store pannu (vertical format). Support = intersection size: I1 → {T100, T400, T500, T700, T800, T900}, I2 → {T100, T200, T300, T400, T600, T800, T900}; I1 ∩ I2 = {T100, T400, T800, T900} → σ({I1, I2}) = 4, database scan illaama.</div>`,
+    <div class="remember"><b>Adutha topic (25) · ECLAT:</b> ovvoru item-ayum adhu irukura transactions list-oda store pannu (vertical format). Support = intersection size: I1 → {T100, T400, T500, T700, T800, T900}, I2 → {T100, T200, T300, T400, T600, T800, T900}; I1 ∩ I2 = {T100, T400, T800, T900} → σ({I1, I2}) = 4, database scan illaama.</div>`,
     help: { say: 'Apriori pays twice: it may create a huge number of candidates, and it reads the whole database once per level. The improvements either make fewer candidates, read less data, or avoid candidates completely.',
       steps: [['Candidate pairs for m frequent items.', R`|C_2| = \tfrac{m(m-1)}{2}`], ['For m = 10 000 items:', R`\tfrac{10^4 \times 9999}{2} = 49\,995\,000`], ['Subsets of one frequent 100-itemset (all frequent by the Apriori principle):', R`2^{100} - 1 \approx 1.27 \times 10^{30}`], ['Transaction reduction at level 3 on our table: bills with at least 3 items.', R`\{T100, T400, T800, T900\}:\ 4 \text{ of } 9`], ['ECLAT support by intersection.', R`|\text{tid}(I1) \cap \text{tid}(I2)| = |\{T100,T400,T800,T900\}| = 4`]],
       answer: 'Bottlenecks: candidates (m²/2 pairs) and scans (one per level). Fixes: hashing, transaction reduction, partitioning (2 scans), sampling, FP-growth (no candidates), ECLAT (TID-list intersections).',

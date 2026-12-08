@@ -2,8 +2,11 @@
 
 The lab has a **student version** and a **teacher version**:
 
-- **Students**: Topic 1 is open. Each next topic opens when the student finishes **70%** of the exercises
-  (Predict + Calculate + Code) of the topic before it. A finished topic stays finished, even after "Reset".
+- **Students**: **Unit 0** (the foundations, Topics 1–10) is always open, in any order. From **Unit I** on, topics
+  open one at a time, starting with Topic 11: each next topic opens when the student finishes **70%** of the exercises
+  (Predict + Calculate + Code) of the topic before it. The topic list shows the open topics and only the **next** locked
+  one; the topics after it are hidden until they come up (`COURSE.freeUnits` in `js/course.js` sets which units are free).
+  A finished topic stays finished, even after "Reset".
 - **Teacher**: press **🔓 Unlock all** at the top of any topic (or open `teacher.html`) and enter the teacher PIN.
   Every topic and every answer key opens on that device, with no rules. Press **Lock again** to go back to the student version.
 
@@ -77,3 +80,7 @@ and removes the empty "Sheet1".
   and the 4-digit PIN can be found from the page code. Do not use it for marks that matter.
 - Students' names and register numbers go to your Google Sheet only. Anyone with the web-app URL can send rows,
   but only someone with the PIN (KEY) can read them.
+- **📘 Unit notes.** The dashboard tab **📘 Unit notes** has the semester-exam notes of every unit that is ready:
+  👁 View (a page to read or print), ⬇ PDF, ⬇ PPT and 🔗 Copy link. Every topic has exam notes in an easy-to-read layout
+  (usually 3–4 pages), then a Python program with its real output; the PPT is a short revision deck (2 slides a topic). The links work for anyone who has them, so share them when you choose. In the lab,
+  a student sees a unit's notes when they finish the unit's last topic, the same time the unit project opens.

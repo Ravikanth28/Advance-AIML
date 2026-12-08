@@ -70,6 +70,7 @@ h2{font-family:var(--serif);font-size:1.5em;margin:34px 0 12px}
 .tl .st.soon{color:var(--muted);font-weight:500}
 .tl .st.go{color:var(--acc)}
 .ucount{font-size:.78em;color:var(--muted);margin-top:8px}
+.unit.far{background:var(--soft);border-style:dashed}.unit.far .uid{background:#9aa5a2}
 /* metro line: green = done, orange = the topic to do now, grey dashes = locked */
 .tl li{position:relative}
 .tl li::before{content:'';position:absolute;left:18.5px;top:0;bottom:0;width:3px;background:#dfe7e5}
@@ -168,8 +169,8 @@ footer a{color:var(--acc);font-weight:600;text-decoration:none}
   <footer><span id="fcode"></span><span>Runs in the browser · no installation · Python by Pyodide</span><a href="teacher.html">👩‍🏫 Teacher dashboard</a></footer>
 </div>
 
-<script src="js/course.js?v=54"></script>
-<script src="js/summary.js?v=54"></script>
+<script src="js/course.js?v=59"></script>
+<script src="js/summary.js?v=59"></script>
 <script>
 /* SUMMARY (js/summary.js) lists every ready lesson, so the home page does not download the lessons */
 const LESSONS = Object.keys(SUMMARY).map(n => ({ num: +n, ...SUMMARY[n] }));
@@ -209,19 +210,24 @@ $('cos').innerHTML = COS.map(([c, t, k]) => `<div class="co"><b>${c}</b><span>${
   $('facts').innerHTML = [[COURSE.units.length - 1 + ' + 1', 'syllabus units + a maths bridge unit'], [COURSE.total, 'topics in the lab'], [ready.size, ready.size === 1 ? 'topic ready now' : 'topics ready now'], [nForm, 'formulas on the formula sheet']]
     .map(([b, s]) => `<div class="fact"><b>${b}</b><span>${s}</span></div>`).join('');
 
+  /* students see the open topics and the one next locked topic; later topics are hidden until they come up */
+  const NEXT = ACCESS.nexts(prog), see = n => ready.has(n) ? ACCESS.shown(n, prog) : (ACCESS.isTeacher() || ACCESS.free(n));
   $('units').innerHTML = COURSE.units.map(u => {
-    const ts = COURSE.list.filter(t => t.unit === u), r = ts.filter(t => ready.has(t.num)).length;
-    return `<div class="unit${u.id === '0' ? ' bridge' : ''}"><div class="uh"><span class="uid">${u.id}</span><h3>${u.id === '0' ? 'Unit 0 · ' : 'Unit ' + u.id + ' · '}${u.name}</h3>${u.co !== '—' ? `<span class="tag">${u.co}</span>` : ''}<span class="tag k">${u.k}</span></div><p class="unote">${u.note}</p>
-      <ul class="tl">${ts.map(t => {
+    const all = COURSE.list.filter(t => t.unit === u), ts = all.filter(t => see(t.num)), r = all.filter(t => ready.has(t.num)).length, hid = all.length - ts.length;
+    const cnt2 = !ts.length ? `🔒 ${all.length} topics · they show up one by one as you finish the topics before them`
+      : `${all.length} topics · ${r} ready${hid ? ` · 🔒 ${hid} more show up as you go` : ''}`;
+    return `<div class="unit${u.id === '0' ? ' bridge' : ''}${ts.length ? '' : ' far'}"><div class="uh"><span class="uid">${u.id}</span><h3>${u.id === '0' ? 'Unit 0 · ' : 'Unit ' + u.id + ' · '}${u.name}</h3>${u.co !== '—' ? `<span class="tag">${u.co}</span>` : ''}<span class="tag k">${u.k}</span></div><p class="unote">${u.note}</p>
+      ${ts.length ? `<ul class="tl">${ts.map(t => {
         const hk = (COURSE.hooks || {})[t.num], nm = x => `<span class="tn2">${x}${hk ? `<small class="hk">${hk}</small>` : ''}</span>`;
         if (!ready.has(t.num)) return `<li><span class="n">${t.num}</span>${nm(t.name)}<span class="st soon">soon</span></li>`;
         const L = LESSONS.find(x => x.num === t.num), p = prog[t.num] || {}, d = cnt(p.predict) + cnt(p.numeric) + cnt(p.tryit) + cnt(p.pg), a = L.n;
         if (!ACCESS.open(t.num, prog)) return `<li class="locked" title="Finish the topic before it to open this one"><span class="n">${t.num}</span>${nm(t.name)}<span class="st soon">🔒</span></li>`;
         if (!ACCESS.isTeacher() && ACCESS.done(t.num, prog)) return `<li class="ready dn"><span class="n">✓</span><a href="lab.html?topic=${t.num}">${nm(t.name)}</a><span class="st go">✓ done</span></li>`;
-        return `<li class="ready${ACCESS.isTeacher() ? '' : ' nx'}"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${nm(t.name)}</a><span class="st go">${d ? `${d}/${a} done` : (ACCESS.isTeacher() ? 'Open ▶' : 'Start here ▶')}</span></li>`;
-      }).join('')}</ul><div class="ucount">${ts.length} topics · ${r} ready</div></div>`;
+        const nx = NEXT.includes(t.num);
+        return `<li class="ready${nx ? ' nx' : ''}"><span class="n">${t.num}</span><a href="lab.html?topic=${t.num}">${nm(t.name)}</a><span class="st go">${d ? `${d}/${a} done` : (nx ? 'Start here ▶' : 'Open ▶')}</span></li>`;
+      }).join('')}</ul>` : ''}<div class="ucount">${cnt2}</div></div>`;
   }).join('') + `<div class="unit info"><div class="uh"><span class="uid">🔓</span><h3>How topics open</h3></div>
-    <ol class="steps"><li>Start with <b>Topic 1</b>. The other topics show 🔒.</li><li>Finish <b>${Math.round(COURSE.doneAt * 100)}%</b> of a topic's exercises (Predict, Calculate, Code). The next topic opens at once.</li><li>A finished topic shows <b>✓ done</b> and stays done, even after Reset.</li><li>Your teacher sees how many topics you finished. Teachers can open every topic with the PIN.</li></ol>
+    <ol class="steps"><li><b>Unit 0</b> (the foundations) is always open: do its topics in any order.</li><li>From <b>Unit I</b>, topics open one at a time, starting with <b>Topic ${ACCESS.chain()[0] || 11}</b>. You see the topic you are on and the next one (🔒); the rest show up as you go.</li><li>Finish <b>${Math.round(COURSE.doneAt * 100)}%</b> of a topic's exercises (Predict, Calculate, Code). The next topic opens at once.</li><li>A finished topic shows <b>✓ done</b> and stays done, even after Reset.</li><li>Your teacher sees how many topics you finished. Teachers can open every topic with the PIN.</li></ol>
     ${ACCESS.isTeacher() ? '<div class="ucount">👩‍🏫 Teacher mode is on in this browser: every topic is open.</div>' : ''}</div>`;
 })();
 </script>

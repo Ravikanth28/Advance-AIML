@@ -186,15 +186,15 @@ const CM_TABLE = `<table class="t mini"><tr><th>${L2s('true ↓ / predicted →'
 
 /* the Unit IV recap table */
 const RECAP = [
-  ['32', 'The artificial neuron', 'Pazhaya neuron', R`y = f\!\left(\textstyle\sum_i w_i x_i + b\right)`, 'weighted sum + bias, then an activation', 'weighted sum + bias, appuram activation'],
-  ['33', 'Activation functions', 'Activation functions', R`\text{step},\ \sigma(z) = \tfrac{1}{1+e^{-z}},\ \tanh,\ \text{ReLU},\ \text{softmax}`, 'decide the output shape; softmax for k classes', 'output shape-a decide pannum; k classes-ku softmax'],
-  ['34', 'Network topology', 'Network topology', R`\text{input} \to \text{layer(s)} \to \text{output}`, 'single-layer vs multi-layer, feed-forward vs recurrent', 'single-layer vs multi-layer, feed-forward vs recurrent'],
-  ['35', 'The perceptron', 'Perceptron', R`y = \text{step}(w \cdot x + b),\ \Delta w = \eta (t - y) x`, 'learns any linearly separable 2-class problem', 'linearly separable 2-class problem ellam kathukkum'],
-  ['36', 'Hebbian learning', 'Hebbian learning', R`\Delta w_i = \eta\, x_i\, y`, '"fire together, wire together": no target needed', '"serndhu fire aanaa serndhu wire aagum": target thevai illa'],
-  ['37', 'Perceptron and delta rules', 'Perceptron, delta rules', R`\Delta w_i = \eta\,(t - y)\,x_i,\ \ y = w \cdot x + b`, 'gradient descent on ½(t − y)² (LMS, Widrow–Hoff)', '½(t − y)² mela gradient descent (LMS, Widrow–Hoff)'],
-  ['38', 'Single-layer network', 'Single-layer network', R`y = f(Wx + b),\ \Delta W = \eta\,(t - y)\,x^{T}`, 'k output units; softmax + cross-entropy; linear borders', 'k output units; softmax + cross-entropy; straight borders'],
+  ['35', 'The artificial neuron', 'Pazhaya neuron', R`y = f\!\left(\textstyle\sum_i w_i x_i + b\right)`, 'weighted sum + bias, then an activation', 'weighted sum + bias, appuram activation'],
+  ['36', 'Activation functions', 'Activation functions', R`\text{step},\ \sigma(z) = \tfrac{1}{1+e^{-z}},\ \tanh,\ \text{ReLU},\ \text{softmax}`, 'decide the output shape; softmax for k classes', 'output shape-a decide pannum; k classes-ku softmax'],
+  ['37', 'Network topology', 'Network topology', R`\text{input} \to \text{layer(s)} \to \text{output}`, 'single-layer vs multi-layer, feed-forward vs recurrent', 'single-layer vs multi-layer, feed-forward vs recurrent'],
+  ['38', 'The perceptron', 'Perceptron', R`y = \text{step}(w \cdot x + b),\ \Delta w = \eta (t - y) x`, 'learns any linearly separable 2-class problem', 'linearly separable 2-class problem ellam kathukkum'],
+  ['39', 'Hebbian learning', 'Hebbian learning', R`\Delta w_i = \eta\, x_i\, y`, '"fire together, wire together": no target needed', '"serndhu fire aanaa serndhu wire aagum": target thevai illa'],
+  ['40', 'Perceptron and delta rules', 'Perceptron, delta rules', R`\Delta w_i = \eta\,(t - y)\,x_i,\ \ y = w \cdot x + b`, 'gradient descent on ½(t − y)² (LMS, Widrow–Hoff)', '½(t − y)² mela gradient descent (LMS, Widrow–Hoff)'],
+  ['41', 'Single-layer network', 'Single-layer network', R`y = f(Wx + b),\ \Delta W = \eta\,(t - y)\,x^{T}`, 'k output units; softmax + cross-entropy; linear borders', 'k output units; softmax + cross-entropy; straight borders'],
 ];
-const RECAP_TABLE = `<table class="t mini"><tr><th>Topic</th><th>${L2s('Idea', 'Idea')}</th><th>${L2s('Key formula', 'Mukkiya formula')}</th><th>${L2s('Remember', 'Nyabagam vechukko')}</th></tr>${RECAP.map(([n, en, tg, f, r1, r2]) => `<tr${n === '38' ? ' style="background:#ecfdf5"' : ''}><td><b>${n}</b></td><td>${L2s(en, tg)}</td><td>${tex(f, false)}</td><td>${L2s(r1, r2)}</td></tr>`).join('')}</table>`;
+const RECAP_TABLE = `<table class="t mini"><tr><th>Topic</th><th>${L2s('Idea', 'Idea')}</th><th>${L2s('Key formula', 'Mukkiya formula')}</th><th>${L2s('Remember', 'Nyabagam vechukko')}</th></tr>${RECAP.map(([n, en, tg, f, r1, r2]) => `<tr${n === '41' ? ' style="background:#ecfdf5"' : ''}><td><b>${n}</b></td><td>${L2s(en, tg)}</td><td>${tex(f, false)}</td><td>${L2s(r1, r2)}</td></tr>`).join('')}</table>`;
 
 const SLIDES = [
   { k: 'The problem', t: 'From one neuron to a layer of k neurons', b: `
@@ -628,12 +628,12 @@ b = b - eta * G.sum(axis=0)</pre>
     <p>${L2s('The whole unit builds one idea: <b>a weighted sum, an activation, and a rule that nudges the weights to reduce the error</b>.', 'Full unit oru idea-va kattudhu: <b>oru weighted sum, oru activation, error-a korakka weights-a konjam nagatthura oru rule</b>.')}</p>
     ${RECAP_TABLE}
     <div class="remember">${L2s('<b>Where we go next (Unit V):</b> stack layers (Topic 42), choose the architecture (Topic 43), compare error metrics MSE / CE (Topic 44), and push the error signal y − t backwards through hidden layers with the chain rule: backpropagation (Topics 45–46). The output layer of every such network is exactly the single layer of this topic.', '<b>Adutha Unit V:</b> layers adukkuradhu (Topic 42), architecture choose panradhu (Topic 43), MSE / CE error metrics compare (Topic 44), error signal y − t-a chain rule vechu hidden layers vazhiyaa pinnaala thalluradhu: backpropagation (Topics 45–46). Ella network-oda output layer-um sariyaa indha topic-oda single layer dhaan.')}</div>`,
-    help: { say: 'Neuron (32) + activation (33) arranged in a topology (34); trained by the perceptron (35), Hebb (36) or delta rule (37); many output units side by side give the single-layer network (38).',
+    help: { say: 'Neuron (35) + activation (36) arranged in a topology (37); trained by the perceptron (38), Hebb (39) or delta rule (40); many output units side by side give the single-layer network (41).',
       words: [['Perceptron rule', 'Δw = η(t − y)x with a step output; stops when all examples are correct'], ['Hebb rule', 'Δw = η x y: strengthen weights between units that are active together'], ['Delta rule (LMS)', 'Δw = η(t − y)x with a linear output: gradient descent on the squared error']],
-      steps: [['Neuron (32):', R`y = f(w \cdot x + b)`], ['Learning rules (35–37):', R`\Delta w = \eta\,x\,y\ \text{(Hebb)},\ \ \Delta w = \eta\,(t - y)\,x\ \text{(perceptron, delta)}`], ['Layer (38):', R`\Delta W = \eta\,(t - y)\,x^T`], ['Limit:', R`\text{linear borders only} \Rightarrow \text{hidden layers (Unit V)}`]],
+      steps: [['Neuron (35):', R`y = f(w \cdot x + b)`], ['Learning rules (38–40):', R`\Delta w = \eta\,x\,y\ \text{(Hebb)},\ \ \Delta w = \eta\,(t - y)\,x\ \text{(perceptron, delta)}`], ['Layer (41):', R`\Delta W = \eta\,(t - y)\,x^T`], ['Limit:', R`\text{linear borders only} \Rightarrow \text{hidden layers (Unit V)}`]],
       answer: 'Unit IV = one neuron and its learning rules, ending with a layer of neurons trained by the matrix-form delta rule.',
-      tg: { say: 'Neuron (32) + activation (33) oru topology-la (34); perceptron (35), Hebb (36), delta rule (37) vechu train; pala output units pakkam pakkamaa = single-layer network (38).',
-        steps: ['Neuron (32):', 'Learning rules (35–37):', 'Layer (38):', 'Limit:'],
+      tg: { say: 'Neuron (35) + activation (36) oru topology-la (37); perceptron (38), Hebb (39), delta rule (40) vechu train; pala output units pakkam pakkamaa = single-layer network (41).',
+        steps: ['Neuron (35):', 'Learning rules (38–40):', 'Layer (41):', 'Limit:'],
         answer: 'Unit IV = oru neuron, adhoda learning rules; kadaisiya matrix-form delta rule-aal train aagura neurons layer.' } },
     check: { q: 'Which rule changes weights without any target t?', opts: [['Hebbian learning (Topic 39)', 'Hebbian learning (Topic 39)'], ['Delta rule (Topic 40)', 'Delta rule (Topic 40)'], ['Softmax + cross-entropy (Topic 41)', 'Softmax + cross-entropy (Topic 41)']], ans: 0,
       why: 'Hebb uses only Δw = η x y (input × output). The perceptron, delta rule and softmax rule all need the target in (t − y).', hint: 'Look for a rule with no (t − y).',

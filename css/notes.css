@@ -1,0 +1,95 @@
+/* ═════════ 📘 Unit notes for the semester exam (tools/build_notes.py writes notes/<unit>.html and notes/<unit>.js) ═════════
+   One stylesheet for three places: the A4 page that Chrome prints to notes/<unit>.pdf, the same page opened in a browser
+   (a shareable link), and the notes viewer inside the lab (lab.html?notes=<unit>). Everything is scoped under .nt.
+   The layout is open on purpose (11 pt text, wide spacing): the notes may take as many pages as they need. */
+.nt{--nt-acc:#0f766e;--nt-acc-bg:#e7f4f1;--nt-ink:#1d2430;--nt-muted:#5f6b68;--nt-line:#dfe5e3;--nt-amber:#b45309;--nt-amber-bg:#fdf3e1;--nt-code:#1b1f3b;
+  color:var(--nt-ink);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:11pt;line-height:1.62}
+.nt *{box-sizing:border-box}
+.nt .page{background:#fff}
+.nt .band{display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid var(--nt-acc);padding:0 0 8px;margin:0 0 18px}
+.nt .band .kick{font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--nt-acc);white-space:nowrap}
+.nt .band h2{font-family:'Source Serif 4',Cambria,Georgia,serif;font-size:21pt;line-height:1.15;margin:0;flex:1;text-wrap:balance}
+.nt .band .tags{font-size:8.5pt;font-weight:700;color:var(--nt-muted);white-space:nowrap}
+.nt .band.code h2{font-size:16pt}
+/* a section: its heading with a thin rule under it, and clear space before it */
+.nt h3{font-family:'Source Serif 4',Cambria,Georgia,serif;font-size:14pt;line-height:1.3;color:var(--nt-acc);margin:26px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--nt-line);break-after:avoid}
+.nt .band + h3{margin-top:4px}
+.nt h4{font-size:11.5pt;margin:16px 0 6px;break-after:avoid}
+.nt p{margin:0 0 10px;text-align:justify;hyphens:auto;orphans:3;widows:3}
+.nt ul,.nt ol{margin:0 0 12px;padding-left:22px}
+.nt li{margin:0 0 6px;padding-left:2px}
+.nt li::marker{color:var(--nt-acc);font-weight:700}
+.nt b,.nt strong{font-weight:700}
+.nt code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.86em;background:#f1f4f3;border-radius:3px;padding:1px 4px}
+.nt .mathd{margin:12px 0 16px;text-align:center;break-inside:avoid}
+.nt .mathd .katex-display{margin:0}
+.nt .katex{font-size:1.1em}
+.nt table.ntt{border-collapse:collapse;margin:10px 0 16px;font-size:10pt;line-height:1.45;break-inside:avoid}
+.nt table.ntt th,.nt table.ntt td{border:1px solid var(--nt-line);padding:5px 10px;text-align:left;vertical-align:top}
+.nt table.ntt th{background:var(--nt-acc-bg);color:#134e4a;font-weight:700}
+.nt table.ntt tr.hl td{background:#fff7e0;font-weight:700}
+.nt .note{background:var(--nt-amber-bg);border-left:4px solid #e3a33b;border-radius:6px;padding:11px 15px;margin:14px 0 18px;break-inside:avoid}
+.nt .note p:last-child{margin:0}
+.nt .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;margin:6px 0 8px}
+.nt .cols > div{min-width:0}
+.nt .tree{display:block;margin:10px auto 18px;max-width:100%;height:auto;break-inside:avoid}
+.nt pre{font-family:'JetBrains Mono',Consolas,monospace;margin:0;white-space:pre-wrap;word-break:break-word;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}   /* print >= as typed, not as ≥ */
+.nt code{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+/* the program: 8.3 pt keeps lines of 100 characters whole on the program page (12 mm side margins); more space between lines */
+.nt pre.src{background:#f6f8f7;border:1px solid var(--nt-line);border-radius:6px;padding:12px 14px;font-size:8.3pt;line-height:1.6}
+.nt pre.out{background:var(--nt-code);color:#e5f4ef;border-radius:6px;padding:12px 16px;font-size:9.2pt;line-height:1.6;break-inside:avoid}
+.nt pre.plain{background:#f6f8f7;border-radius:6px;padding:10px 14px;font-size:9.2pt;line-height:1.55;margin:10px 0 16px}
+.nt .lab{font-size:8.5pt;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--nt-muted);margin:18px 0 6px}
+.nt .band + .lab{margin-top:0}
+.nt .src .kw{color:#7c3aed;font-weight:700}.nt .src .st{color:#047857}.nt .src .cm{color:#8a8f98;font-style:italic}.nt .src .nu{color:#b45309}.nt .src .bi{color:#1d4ed8}
+.nt .outblock{break-inside:avoid}
+.nt .readout{break-inside:avoid;margin-top:18px}
+.nt .lab{break-after:avoid}
+.nt .qa li{margin-bottom:6px}
+/* cover of the unit */
+.nt .cover{display:flex;flex-direction:column;justify-content:center;min-height:240mm;padding:0 6mm}
+.nt .cover .col{display:flex;align-items:center;gap:12px;margin-bottom:28mm}
+.nt .cover .col img{width:58px}
+.nt .cover .col b{display:block;font-family:'Source Serif 4',Cambria,serif;font-size:15pt}
+.nt .cover .col span{font-size:9pt;color:var(--nt-muted)}
+.nt .cover .ck{font-size:9pt;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--nt-acc)}
+.nt .cover h1{font-family:'Source Serif 4',Cambria,serif;font-size:30pt;line-height:1.1;margin:6px 0 8px}
+.nt .cover .cs{font-size:11pt;color:var(--nt-muted);margin:0 0 14mm}
+.nt .cover ol{font-size:11.5pt;line-height:1.8;padding-left:22px}
+.nt .cover ol li::marker{color:var(--nt-acc)}
+.nt .cover .how{margin-top:12mm;font-size:9.5pt;color:var(--nt-muted);border-top:1px solid var(--nt-line);padding-top:4mm}
+
+/* ── on paper (Chrome prints notes/<unit>.html to the PDF; its @page rules, with the footer and the "prog" page, are in that page, so the lab's own printing is not changed) ── */
+@media print{
+  .nt .page{break-before:page}
+  .nt .page:first-child{break-before:auto}
+  .nt .page.prog{page:prog}
+  .ntbar{display:none!important}
+}
+/* ── on screen: every page is a white sheet ── */
+@media screen{
+  .nt{font-size:11.5pt}
+  .nt .page{max-width:210mm;margin:0 auto 18px;padding:18mm 18mm 18mm;border:1px solid var(--nt-line);border-radius:6px;box-shadow:0 8px 24px rgba(16,40,36,.07)}
+  .nt .page.prog{padding:16mm 12mm}
+  .nt .cover{min-height:0;padding:10mm 6mm}
+  .nt .cover .col{margin-bottom:12mm}
+}
+@media screen and (max-width:700px){
+  .nt .page,.nt .page.prog{padding:18px 14px;border-radius:10px}
+  .nt .cols{grid-template-columns:1fr}
+  .nt .band{flex-wrap:wrap}
+  .nt table.ntt{display:block;overflow-x:auto;max-width:100%}
+  .nt .mathd{overflow-x:auto;overflow-y:hidden}
+  .nt pre.src,.nt pre.out{overflow-x:auto;white-space:pre}
+}
+/* the bar on top of the shareable page (notes/<unit>.html), not printed */
+.ntbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:210mm;margin:0 auto 14px;padding:10px 12px;background:rgba(247,246,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--nt-line,#dfe5e3);font-family:'Inter',sans-serif}
+.ntbar b{font-family:'Source Serif 4',Cambria,serif;font-size:1.05em}
+.ntbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.ntbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid #dfe5e3;background:#fff;color:#1d2430;font:600 .9em 'Inter',sans-serif;text-decoration:none;cursor:pointer}
+.ntbtn.pri{background:#0f766e;border-color:#0f766e;color:#fff}
+.ntbtn:hover{filter:brightness(.96)}
+.ntjump{display:flex;flex-wrap:wrap;gap:6px;max-width:210mm;margin:0 auto 14px}
+.ntjump a{font:600 .8em 'Inter',sans-serif;padding:4px 10px;border-radius:999px;background:#e7f4f1;color:#134e4a;text-decoration:none}
+.ntjump a:hover{background:#cfe9e3}
+@media print{.ntjump{display:none!important}}

@@ -339,19 +339,19 @@ const SLIDES = [
   { k: 'Worked example', t: 'The forward pass, written the exam way', b: `
     <p class="big">Write each neuron in three moves: <b>formula → substitute → value</b>. Keep at least 6 decimals; rounding early changes the later digits.</p>
     ${FWD_TABLE(true)}
-    <div class="fbox">${tex(R`out_{h1} = \frac{1}{1 + e^{-0.3775}} = \frac{1}{1 + 0.685627} = ${f9(M.h1)}`)}</div>
+    <div class="fbox">${tex(R`out_{h1} = \frac{1}{1 + e^{-0.3775}} = \frac{1}{1 + 0.685573} = ${f9(M.h1)}`)}</div>
     <div class="fbox">${tex(R`net_{o1} = 0.40(${f6(M.h1)}) + 0.45(${f6(M.h2)}) + 0.60 = ${f6(M.no1)},\quad out_{o1} = \frac{1}{1 + e^{-${f6(M.no1)}}} = ${f6(M.o1)}`)}</div>
-    <div class="remember"><b>Calculator tip:</b> e<sup>−0.3775</sup> = 0.685627 (press 0.3775, ±, e<sup>x</sup>). Then 1 ÷ (1 + 0.685627) = 0.593270. Store out_h1 and out_h2 in the calculator memory: they are used six more times.</div>`,
+    <div class="remember"><b>Calculator tip:</b> e<sup>−0.3775</sup> = 0.685573 (press 0.3775, ±, e<sup>x</sup>). Then 1 ÷ (1 + 0.685573) = 0.593270. Store out_h1 and out_h2 in the calculator memory: they are used six more times.</div>`,
     tb: `
     <p class="big">Ovvoru neuron-aiyum moonu moves-la ezhudhunga: <b>formula → substitute → value</b>. Kuraindhadhu 6 decimals vechukkonga; seekiram round panna appuram varra digits maarum.</p>
     ${FWD_TABLE(false)}
-    <div class="fbox">${tex(R`out_{h1} = \frac{1}{1 + e^{-0.3775}} = \frac{1}{1 + 0.685627} = ${f9(M.h1)}`)}</div>
+    <div class="fbox">${tex(R`out_{h1} = \frac{1}{1 + e^{-0.3775}} = \frac{1}{1 + 0.685573} = ${f9(M.h1)}`)}</div>
     <div class="fbox">${tex(R`net_{o1} = 0.40(${f6(M.h1)}) + 0.45(${f6(M.h2)}) + 0.60 = ${f6(M.no1)},\quad out_{o1} = \frac{1}{1 + e^{-${f6(M.no1)}}} = ${f6(M.o1)}`)}</div>
-    <div class="remember"><b>Calculator tip:</b> e<sup>−0.3775</sup> = 0.685627 (0.3775, ±, e<sup>x</sup> press pannunga). Appuram 1 ÷ (1 + 0.685627) = 0.593270. out_h1, out_h2-a calculator memory-la vechukkonga: innum aaru thadava use aagum.</div>`,
+    <div class="remember"><b>Calculator tip:</b> e<sup>−0.3775</sup> = 0.685573 (0.3775, ±, e<sup>x</sup> press pannunga). Appuram 1 ÷ (1 + 0.685573) = 0.593270. out_h1, out_h2-a calculator memory-la vechukkonga: innum aaru thadava use aagum.</div>`,
     help: { say: 'The hidden layer uses the inputs; the output layer uses the hidden outputs. Same two lines for every neuron.',
       formula: [[R`net = \sum w\cdot in + b,\quad out = \sigma(net)`, L2s('two lines per neuron', 'neuron-ku rendu lines')]],
       symbols: [[T('net_{h1}'), L2s('net input of h1', 'h1-oda net input'), '0.3775'], [T('out_{h1}'), L2s('output of h1', 'h1-oda output'), f6(M.h1)], [T('out_{o1}'), L2s('output of o1', 'o1-oda output'), f6(M.o1)]],
-      steps: [['e to the power −net_h1.', R`e^{-0.3775} = 0.685627`], ['out_h1.', R`1/1.685627 = ${f6(M.h1)}`], ['e^{−net_h2}.', R`e^{-0.3925} = ${f6(Math.exp(-M.nh2))},\ out_{h2} = ${f6(M.h2)}`], ['net_o2.', R`0.50(${f6(M.h1)}) + 0.55(${f6(M.h2)}) + 0.60 = ${f6(M.no2)}`], ['out_o2.', R`1/(1 + e^{-${f6(M.no2)}}) = 1/(1 + ${f6(Math.exp(-M.no2))}) = ${f6(M.o2)}`]],
+      steps: [['e to the power −net_h1.', R`e^{-0.3775} = 0.685573`], ['out_h1.', R`1/1.685573 = ${f6(M.h1)}`], ['e^{−net_h2}.', R`e^{-0.3925} = ${f6(Math.exp(-M.nh2))},\ out_{h2} = ${f6(M.h2)}`], ['net_o2.', R`0.50(${f6(M.h1)}) + 0.55(${f6(M.h2)}) + 0.60 = ${f6(M.no2)}`], ['out_o2.', R`1/(1 + e^{-${f6(M.no2)}}) = 1/(1 + ${f6(Math.exp(-M.no2))}) = ${f6(M.o2)}`]],
       answer: `Hidden: ${f6(M.h1)}, ${f6(M.h2)}. Outputs: ${f6(M.o1)}, ${f6(M.o2)}.`,
       tg: { say: 'Hidden layer inputs-a use pannum; output layer hidden outputs-a use pannum. Ovvoru neuron-kkum adhe rendu lines.', steps: ['−net_h1 power-ku e.', 'out_h1.', 'e^{−net_h2}.', 'net_o2.', 'out_o2.'], answer: `Hidden: ${f6(M.h1)}, ${f6(M.h2)}. Outputs: ${f6(M.o1)}, ${f6(M.o2)}.` } },
     check: { q: 'net_h2 = 0.25 × 0.05 + 0.30 × 0.10 + 0.35 = ?', opts: ['0.3775', '0.3925', '0.4250'], ans: 1,
@@ -1150,8 +1150,8 @@ plt.show()`,
 const PREDICT = [
   { lv: 'b', code: `import math
 print(round(1 / (1 + math.exp(-0.3775)), 4))`, opts: ['0.5933', '0.4067', '0.3775'], ans: '0.5933',
-    why: 'This is out_h1 = σ(0.3775) = 1 / (1 + 0.685627) = 0.5933. (0.4067 = 1 − σ, 0.3775 is the net input itself.)',
-    why_tg: 'Idhu out_h1 = σ(0.3775) = 1 / (1 + 0.685627) = 0.5933. (0.4067 = 1 − σ, 0.3775 net input-e.)' },
+    why: 'This is out_h1 = σ(0.3775) = 1 / (1 + 0.685573) = 0.5933. (0.4067 = 1 − σ, 0.3775 is the net input itself.)',
+    why_tg: 'Idhu out_h1 = σ(0.3775) = 1 / (1 + 0.685573) = 0.5933. (0.4067 = 1 − σ, 0.3775 net input-e.)' },
   { lv: 'b', code: `t, o = 0.01, 0.8
 print(round((t - o) * o * (1 - o), 4))`, opts: ['-0.1264', '-0.79', '0.1264'], ans: '-0.1264',
     why: 'Output delta: (0.01 − 0.8) × 0.8 × 0.2 = −0.79 × 0.16 = −0.1264. −0.79 forgets the derivative; +0.1264 has the sign flipped.',
@@ -1175,10 +1175,10 @@ print(np.outer(d, h).shape)`, opts: ['(2, 2)', '(2,)', '(4,)'], ans: '(2, 2)',
 ];
 
 const NUMERIC = [
-  { lv: 'b', q: `A hidden neuron has net input 0.3775. Find its output ${T(R`out = \sigma(0.3775)`)}. Use ${T(R`e^{-0.3775} = 0.685627`)}. Give 6 decimals.`, ans: 0.593270, tol: 0.0005, unit: '', hint: '1 ÷ (1 + 0.685627).',
+  { lv: 'b', q: `A hidden neuron has net input 0.3775. Find its output ${T(R`out = \sigma(0.3775)`)}. Use ${T(R`e^{-0.3775} = 0.685573`)}. Give 6 decimals.`, ans: 0.593270, tol: 0.0005, unit: '', hint: '1 ÷ (1 + 0.685573).',
     trap: v => Math.abs(v - 0.406730) < 0.001 ? 'That is 1 − σ(0.3775). The sigmoid is 1 / (1 + e^(−net)).' : '',
-    steps: [['Denominator.', R`1 + 0.685627 = 1.685627`], ['Divide.', R`out_{h1} = 1/1.685627 = 0.593270`]], answer: 'out_h1 = 0.593270',
-    tg: { q: `Oru hidden neuron-oda net input 0.3775. Adhoda output ${T(R`out = \sigma(0.3775)`)} kandupidinga. ${T(R`e^{-0.3775} = 0.685627`)} use pannunga. 6 decimals.`, hint: '1 ÷ (1 + 0.685627).', steps: ['Denominator.', 'Divide.'], answer: 'out_h1 = 0.593270', trap: 'Adhu 1 − σ(0.3775). Sigmoid = 1 / (1 + e^(−net)).' } },
+    steps: [['Denominator.', R`1 + 0.685573 = 1.685573`], ['Divide.', R`out_{h1} = 1/1.685573 = 0.593270`]], answer: 'out_h1 = 0.593270',
+    tg: { q: `Oru hidden neuron-oda net input 0.3775. Adhoda output ${T(R`out = \sigma(0.3775)`)} kandupidinga. ${T(R`e^{-0.3775} = 0.685573`)} use pannunga. 6 decimals.`, hint: '1 ÷ (1 + 0.685573).', steps: ['Denominator.', 'Divide.'], answer: 'out_h1 = 0.593270', trap: 'Adhu 1 − σ(0.3775). Sigmoid = 1 / (1 + e^(−net)).' } },
   { lv: 'b', q: 'Outputs o1 = 0.751365 and o2 = 0.772928, targets 0.01 and 0.99. Find the total error E = ½Σ(t − o)².', ans: 0.298371, tol: 0.0005, unit: '', hint: 'Half of each squared difference, then add.',
     trap: v => Math.abs(v - 0.596742) < 0.001 ? 'You forgot the ½: that is 2E.' : '',
     steps: [['First output.', R`\tfrac12(0.01 - 0.751365)^2 = 0.274811`], ['Second output.', R`\tfrac12(0.99 - 0.772928)^2 = 0.023560`], ['Add.', R`E = 0.298371`]], answer: 'E = 0.298371',
@@ -1568,7 +1568,7 @@ const EXAM = {
       a: `Backpropagation is the algorithm that trains a multilayer network by gradient descent: it computes ${T(R`\partial E/\partial w`)} for every weight by applying the chain rule backwards from the output layer. Phases: (1) forward pass (compute outputs and error), (2) backward pass (output deltas, then hidden deltas), (3) weight update ${T(R`w \leftarrow w - \eta\,\partial E/\partial w`)}.`,
       tg: { q: 'Backpropagation na enna? Adhoda moonu phases sollunga.', a: 'Chain rule-a output-la irundhu pinnaadi apply panni ovvoru weight-kkum gradient kandupidichu gradient descent pannura algorithm; forward, backward, update.' } },
     { q: 'For the 2-2-2 network with x = (0.05, 0.10), w1 = 0.15, w2 = 0.20, b1 = 0.35, find net_h1 and out_h1.', co: CO, k: 'K3',
-      a: `${T(R`net_{h1} = 0.15(0.05) + 0.20(0.10) + 0.35 = 0.3775`)}; ${T(R`out_{h1} = \frac{1}{1 + e^{-0.3775}} = \frac{1}{1.685627} = ${f6(M.h1)}`)}.`,
+      a: `${T(R`net_{h1} = 0.15(0.05) + 0.20(0.10) + 0.35 = 0.3775`)}; ${T(R`out_{h1} = \frac{1}{1 + e^{-0.3775}} = \frac{1}{1.685573} = ${f6(M.h1)}`)}.`,
       tg: { q: 'x = (0.05, 0.10), w1 = 0.15, w2 = 0.20, b1 = 0.35 irukura 2-2-2 network-ku net_h1, out_h1 kandupidinga.', a: 'Weighted sum + bias = 0.3775, appuram sigmoid = 0.593270.' } },
     { q: 'The outputs are o1 = 0.751365, o2 = 0.772928 and the targets 0.01, 0.99. Compute the total error.', co: CO, k: 'K3',
       a: `${T(R`E = \tfrac12(0.01 - 0.751365)^2 + \tfrac12(0.99 - 0.772928)^2 = 0.274811 + 0.023560 = 0.298371`)}.`,
@@ -1718,7 +1718,7 @@ const ANIMS = {
     const VARS = [
       [V('x', L2s('inputs', 'inputs'), '(0.05, 0.10)', G), V('w1…w4', L2s('input → hidden weights', 'input → hidden weights'), '0.15, 0.20, 0.25, 0.30', G), V('w5…w8', L2s('hidden → output weights', 'hidden → output weights'), '0.40, 0.45, 0.50, 0.55', G), V('b1, b2', L2s('biases', 'biases'), '0.35, 0.60', G)],
       [V('net_h1', L2s('weighted sum into h1', 'h1-kulla weighted sum'), '0.3775', '0.0075 + 0.02 + 0.35', true)],
-      [V('net_h1', '', '0.3775', ''), V('out_h1', L2s('output of h1', 'h1 output'), f6(M.h1), '1 / (1 + e^−0.3775) = 1 / 1.685627', true)],
+      [V('net_h1', '', '0.3775', ''), V('out_h1', L2s('output of h1', 'h1 output'), f6(M.h1), '1 / (1 + e^−0.3775) = 1 / 1.685573', true)],
       [V('out_h1', '', f6(M.h1), ''), V('net_h2', L2s('weighted sum into h2', 'h2-kulla weighted sum'), '0.3925', '0.0125 + 0.03 + 0.35', true)],
       [V('out_h1', '', f6(M.h1), ''), V('out_h2', L2s('output of h2', 'h2 output'), f6(M.h2), `1 / (1 + ${f6(Math.exp(-M.nh2))})`, true)],
       [V('out_h1, out_h2', L2s('inputs of the output layer', 'output layer inputs'), `${f6(M.h1)}, ${f6(M.h2)}`, ''), V('net_o1', L2s('weighted sum into o1', 'o1-kulla weighted sum'), f6(M.no1), `${f6(0.4 * M.h1)} + ${f6(0.45 * M.h2)} + 0.60`, true)],
